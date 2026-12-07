@@ -1,0 +1,4064 @@
+{
+ "about": "Content bank for synthetic resumes, written with an AI assistant (Claude) for this project. Every person, university, company and link it implies is fictional. Each project/role/certification lists its 'stack': exactly the skills its text shows. The generator combines entries, and a resume's ground-truth skills are the union of the stacks it uses plus its skills section. tools/check_bank.py verifies every entry.",
+ "families": {
+  "backend": {
+   "projects": [
+    {
+     "title": "URL Shortener with Rate Limiting",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "url-shortener",
+     "bullets": [
+      "Built a URL shortening service in Python with FastAPI that issues 7-character base62 codes, supports custom aliases and link expiry, and redirects with a 301 in under 20 ms",
+      "Introduced a Redis read-through cache for the top 5% most-clicked links with a 24-hour TTL, cutting p95 redirect latency from 48 ms to 19 ms under a 1,000 req/s load test",
+      "Stored click events in an append-only PostgreSQL table partitioned by month, so the analytics page summarises 2 million clicks in under a second",
+      "Added a token-bucket rate limiter per user and per IP, and packaged the service and its dependencies with Docker for a one-command local setup"
+     ],
+     "stack": [
+      "Python",
+      "FastAPI",
+      "Redis",
+      "PostgreSQL",
+      "Docker"
+     ],
+     "highlight": "cut p95 redirect latency from 48 ms to 19 ms by adding a Redis cache for the most-clicked links"
+    },
+    {
+     "title": "Library Management Backend",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 3,
+     "repo": "library-backend",
+     "bullets": [
+      "Designed REST APIs in Java with Spring Boot for books, members, loans and fines, with role-based access so only librarians can issue or close loans",
+      "Modelled 8 tables in MySQL with foreign keys, composite indexes on (member_id, due_date) and a nightly job that calculates late fines",
+      "Wrote JUnit unit tests for the loan rules and reached 78% line coverage; the tests caught 3 off-by-one errors in fine calculation before the demo",
+      "Worked with feature branches and pull requests on Git in a 3-member team and wrote the API reference used by the frontend team"
+     ],
+     "stack": [
+      "Java",
+      "Spring Boot",
+      "REST APIs",
+      "MySQL",
+      "Unit Testing",
+      "Git"
+     ],
+     "highlight": "designed the loan and fine rules and covered them with unit tests that caught 3 bugs before the demo"
+    },
+    {
+     "title": "Event Ticket Booking System",
+     "kind": "Personal project",
+     "team": 2,
+     "months": 2,
+     "repo": "ticket-booking",
+     "bullets": [
+      "Built the booking backend in Node.js with Express.js and MongoDB for concerts with up to 2,000 seats and tiered pricing",
+      "Prevented double booking during limited-time drops by holding seats with Redis locks that expire after 5 minutes if payment is not completed",
+      "Handled payment-gateway webhooks idempotently using a unique payment reference, so retries never created duplicate tickets",
+      "Published booking events to Kafka so a separate notification worker sends confirmation emails without slowing down the checkout request"
+     ],
+     "stack": [
+      "Redis",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Kafka"
+     ],
+     "highlight": "prevented double booking during ticket drops with Redis seat locks that expire after 5 minutes"
+    },
+    {
+     "title": "Expense Splitter API",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "expense-splitter",
+     "bullets": [
+      "Created a Django and Django REST Framework (DRF) backend where groups log shared expenses and the app suggests the fewest transfers to settle up",
+      "Implemented the settlement step as a greedy match between the largest creditor and largest debtor, reducing transfers by 40% compared with pairwise settling",
+      "Used Python and PostgreSQL through an ORM layer for 6 related models, and wrote pytest suites covering rounding, multi-currency and partial-payment cases",
+      "Deployed the API on AWS EC2 behind Nginx with environment-based settings and a daily database backup"
+     ],
+     "stack": [
+      "Django",
+      "DRF",
+      "Python",
+      "PostgreSQL",
+      "ORM",
+      "Unit Testing",
+      "AWS"
+     ],
+     "highlight": "reduced the number of settle-up transfers by 40% with a greedy matching step"
+    },
+    {
+     "title": "College Placement Portal Backend",
+     "kind": "Academic project",
+     "team": 4,
+     "months": 4,
+     "repo": "placement-portal",
+     "bullets": [
+      "Built the backend of a placement portal in PHP with Laravel used by 1,200 students and 40 hiring companies during one placement season",
+      "Wrote MySQL queries and migrations for eligibility filters on CGPA, branch, batch and active backlogs, so each drive shows only eligible students",
+      "Followed OOP principles with service classes and a repository layer, keeping controllers under 50 lines each",
+      "Generated shortlists as downloadable spreadsheets for the placement cell, replacing a manual process that took two days per drive"
+     ],
+     "stack": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "OOP"
+     ],
+     "highlight": "built eligibility filters that 1,200 students and 40 companies relied on for a full placement season"
+    },
+    {
+     "title": "Real-time Chat Service",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "go-chat",
+     "bullets": [
+      "Developed a chat server in Golang using WebSockets with rooms, typing indicators and read receipts",
+      "Stored message history in MongoDB with an index on (room_id, sent_at) so the last 50 messages of a room load in under 30 ms",
+      "Used Redis pub/sub to fan out messages across 2 server instances, and verified 500 concurrent users in a load test",
+      "Containerised both services with Docker and wrote a Bash script that starts the full setup and seeds demo users"
+     ],
+     "stack": [
+      "Go",
+      "MongoDB",
+      "Redis",
+      "Docker",
+      "Bash"
+     ],
+     "highlight": "spread message delivery across 2 server instances with Redis pub/sub and tested it with 500 concurrent users"
+    },
+    {
+     "title": "Inventory Microservices",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 3,
+     "repo": "inventory-services",
+     "bullets": [
+      "Split a monolithic inventory app into 3 microservices (catalogue, stock and orders) in Java with Spring Boot, each owning its own data",
+      "Connected the services through Kafka topics so a placed order reserves stock asynchronously and rolls back if stock runs out",
+      "Exposed REST APIs for the warehouse dashboard and documented request and response formats for each endpoint",
+      "Ran all services and their data stores with Docker Compose on Linux, with health checks that restart a failed service automatically"
+     ],
+     "stack": [
+      "Microservices",
+      "Java",
+      "Spring Boot",
+      "Kafka",
+      "REST APIs",
+      "Docker",
+      "Linux"
+     ],
+     "highlight": "split a monolithic app into 3 microservices that talk through Kafka and roll back an order when stock runs out"
+    },
+    {
+     "title": "Report Generation Job Queue",
+     "kind": "Internship project",
+     "team": 1,
+     "months": 2,
+     "repo": "report-queue",
+     "bullets": [
+      "Built a background job runner in Python with Flask that turns uploaded CSV files of up to 50,000 rows into formatted PDF reports",
+      "Queued jobs in Redis with priorities and retries with back-off, and tracked their status in SQL tables visible on an admin page",
+      "Streamed large files in chunks instead of loading them fully, cutting peak memory use from 1.2 GB to 180 MB",
+      "Reduced the time users wait for a report from 40 seconds to under 5 seconds by moving generation off the request path"
+     ],
+     "stack": [
+      "Python",
+      "Flask",
+      "Redis",
+      "SQL"
+     ],
+     "highlight": "cut the wait for a report from 40 seconds to under 5 by moving generation to a background queue"
+    },
+    {
+     "title": "Hospital Appointment Scheduler",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 3,
+     "repo": "clinic-scheduler",
+     "bullets": [
+      "Developed appointment booking APIs with Node.js, Express.js and PostgreSQL for 3 clinics and 25 doctors with different working hours",
+      "Returned JSON responses with consistent error codes and documented every endpoint so the mobile and web teams could work in parallel",
+      "Found and fixed a double-booking race condition through debugging with request logs, then prevented it with a unique constraint on (doctor_id, slot)",
+      "Sent SMS reminders 24 hours before each appointment, which reduced no-shows in the pilot clinic by 22%"
+     ],
+     "stack": [
+      "REST APIs",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "JSON",
+      "Debugging"
+     ],
+     "highlight": "tracked down a double-booking race condition, and my reminder feature reduced no-shows in the pilot clinic by 22%"
+    },
+    {
+     "title": "gRPC Price Lookup Service",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": "price-lookup",
+     "bullets": [
+      "Built a price lookup service in Golang exposed over gRPC for a mock trading app, with streaming updates for watched symbols",
+      "Kept the latest prices in memory with a read-write lock and served 3,000 requests per second on a laptop",
+      "Benchmarked the service against an equivalent HTTP version and documented a 2x lower median latency"
+     ],
+     "stack": [
+      "Go",
+      "gRPC"
+     ],
+     "highlight": "served 3,000 requests per second over gRPC with half the median latency of the HTTP version"
+    },
+    {
+     "title": "Smart Parking Sensor Backend",
+     "kind": "Hackathon project",
+     "team": 4,
+     "months": 1,
+     "repo": "smart-parking",
+     "bullets": [
+      "Built the backend for an IoT parking prototype in which ultrasonic sensors on an ESP32 post slot status every 10 seconds",
+      "Used Python with FastAPI to receive readings and MySQL to keep slot history for 40 parking slots on campus",
+      "Added a simple occupancy forecast from the last 4 weeks of history, shown on a map page; the team finished 2nd of 36 teams"
+     ],
+     "stack": [
+      "IoT",
+      "Python",
+      "FastAPI",
+      "MySQL"
+     ],
+     "highlight": "built the backend for an IoT parking prototype that finished 2nd of 36 teams"
+    },
+    {
+     "title": "Competitive Programming Toolkit",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 6,
+     "repo": "cp-templates",
+     "bullets": [
+      "Solved 400+ problems on online judges and maintained a C++ template library for graphs, segment trees, union-find and dynamic programming",
+      "Wrote topic-wise notes on data structures and algorithms with 120 solved examples, used by 60 juniors in the college coding club",
+      "Ran weekly practice contests for the club and tracked participants' progress over one semester"
+     ],
+     "stack": [
+      "C++",
+      "DSA"
+     ],
+     "highlight": "solved 400+ problems and wrote topic-wise notes that 60 juniors in the coding club now use"
+    }
+   ],
+   "roles": [
+    {
+     "title": "Backend Developer Intern",
+     "bullets": [
+      "Built 6 REST APIs in Python with Django for an internal HR tool used by 120 employees, covering leave requests, approvals and balances",
+      "Replaced N+1 queries on the approvals page with select_related and prefetch_related, cutting its load time from 2.4 s to 0.6 s",
+      "Wrote unit tests with pytest for leave-balance rules and took part in weekly code reviews with two senior engineers"
+     ],
+     "stack": [
+      "REST APIs",
+      "Python",
+      "Django",
+      "Unit Testing",
+      "Code Review"
+     ],
+     "highlight": "cut the approvals page load time from 2.4 s to 0.6 s by removing N+1 queries"
+    },
+    {
+     "title": "Java Developer Intern",
+     "bullets": [
+      "Added pagination, filtering and search endpoints to a Java Spring Boot service, reducing the average page load time by 35%",
+      "Profiled slow requests and added MySQL indexes, bringing the slowest report query down from 9 s to 1.2 s",
+      "Fixed 12 issues from the bug tracker and documented the changes for the release notes"
+     ],
+     "stack": [
+      "Java",
+      "Spring Boot",
+      "MySQL"
+     ],
+     "highlight": "brought the slowest report query down from 9 s to 1.2 s through profiling and better indexing"
+    },
+    {
+     "title": "Software Engineering Intern",
+     "bullets": [
+      "Fixed 15+ production bugs in a Node.js service through debugging with logs and reproducing each issue locally before patching it",
+      "Moved hard-coded configuration to environment variables and containerised the service with Docker, so new developers could run it in 10 minutes",
+      "Added request IDs to every log line, which made it possible to trace a failing request across 3 services"
+     ],
+     "stack": [
+      "Node.js",
+      "Debugging",
+      "Docker"
+     ],
+     "highlight": "fixed 15+ production bugs and cut the setup time for new developers to 10 minutes"
+    },
+    {
+     "title": "Associate Software Engineer",
+     "bullets": [
+      "Maintained 2 Java microservices for order processing and handled on-call issues in a rotation with 4 engineers",
+      "Built a Kafka consumer that replaced a nightly batch job with near real-time updates, so customers see order status within seconds",
+      "Followed the team's SDLC with design reviews, testing and staged releases, and shipped 9 features across 3 quarterly releases"
+     ],
+     "stack": [
+      "Java",
+      "Microservices",
+      "Kafka",
+      "SDLC"
+     ],
+     "highlight": "replaced a nightly batch job with a Kafka consumer, so customers now see order status within seconds"
+    },
+    {
+     "title": "Backend Engineer",
+     "bullets": [
+      "Owned the payments service in Golang with PostgreSQL, processing about 20,000 transactions a day with 99.95% success",
+      "Introduced idempotency keys and a reconciliation job that flags mismatches with the payment gateway every hour",
+      "Deployed services on AWS and reduced the monthly infrastructure cost by 18% by right-sizing instances and removing idle resources"
+     ],
+     "stack": [
+      "Go",
+      "PostgreSQL",
+      "AWS"
+     ],
+     "highlight": "ran a payments service handling about 20,000 transactions a day at 99.95% success and cut infrastructure cost by 18%"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} with a strong interest in backend engineering and a habit of measuring before optimising; most comfortable with {top3}.",
+     "Backend-focused {degree} {stage} who likes turning loose requirements into clean, well-tested services, mainly using {top3}.",
+     "{degree} {stage} who enjoys the server side of software: data models, service design and making slow things fast, with hands-on work in {top3}.",
+     "Detail-oriented {degree} {stage} who reads the logs before guessing and keeps code simple enough for the next person, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for a backend developer role where I can build reliable services, own features end to end and learn from experienced engineers.",
+     "Keen to join a product team where correctness, performance and readable code matter as much as shipping quickly.",
+     "Looking to grow as a backend engineer in a team that values careful design, good monitoring and steady improvement.",
+     "Open to backend and software engineering roles where I can take ownership of a service and keep raising its quality."
+    ]
+   }
+  },
+  "fullstack": {
+   "projects": [
+    {
+     "title": "Job Board Web App",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 3,
+     "repo": "job-board",
+     "bullets": [
+      "Built a job board where recruiters post openings and students filter them by skill, location and stipend, using React on the frontend and Node.js with Express.js on the backend",
+      "Designed REST APIs for jobs, applications and saved searches, and stored listings in MongoDB with a text index for keyword search",
+      "Wrote the search filters in plain JavaScript on the server so a filtered page of 20 results loads in under 200 ms",
+      "Shared it with 150 classmates during placement season and fixed 14 issues they reported in the first two weeks"
+     ],
+     "stack": [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JavaScript",
+      "REST APIs"
+     ],
+     "highlight": "built a job board with resume upload and saved searches that 150 classmates used during placement season"
+    },
+    {
+     "title": "Food Ordering Platform",
+     "kind": "Academic project",
+     "team": 4,
+     "months": 4,
+     "repo": "food-order",
+     "bullets": [
+      "Built a food ordering platform for the college canteen in React, with a customer app, a kitchen screen and an admin panel, in a team of 4",
+      "Managed the cart, coupons and checkout state with Redux so the cart survives page reloads and works across tabs",
+      "Wrote the order APIs in Node.js with Express.js and MongoDB, exchanging JSON events so the kitchen screen updates within 2 seconds of a new order",
+      "Ran a 2-week pilot with the canteen that handled 600+ orders and cut the lunch-hour queue noticeably"
+     ],
+     "stack": [
+      "React",
+      "Redux",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JSON",
+      "REST APIs"
+     ],
+     "highlight": "built the cart and live order tracking for a food ordering app used in a 2-week pilot at the college canteen"
+    },
+    {
+     "title": "Blogging Platform with Markdown Editor",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 3,
+     "repo": "md-blog",
+     "bullets": [
+      "Built a multi-author blogging platform in Next.js and TypeScript with a live Markdown editor, drafts and scheduled publishing",
+      "Modelled users, posts, tags and comments in PostgreSQL through Prisma ORM, with slugs and pagination for 1,000+ seeded posts",
+      "Styled every page with Tailwind CSS and used server-side rendering for post pages, reaching a Lighthouse performance score of 95+",
+      "Added image upload with automatic resizing and lazy loading, which cut the average page weight by 60%"
+     ],
+     "stack": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "ORM",
+      "Tailwind CSS"
+     ],
+     "highlight": "shipped a blogging platform with server-side rendering that scores 95+ on Lighthouse performance"
+    },
+    {
+     "title": "College Events Portal",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 4,
+     "repo": "events-portal",
+     "bullets": [
+      "Built a portal for the annual technical fest where students browse 40+ events, register as teams and download passes",
+      "Wrote the pages in HTML, CSS and vanilla JavaScript with a responsive layout that works on low-end phones",
+      "Handled registrations and team limits in PHP with MySQL transactions, so no event was ever over-booked",
+      "Handled 1,800 registrations during the fest week and generated attendance sheets for each event coordinator"
+     ],
+     "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "PHP",
+      "MySQL"
+     ],
+     "highlight": "built an events portal that handled 1,800 registrations for the annual fest without a single double booking"
+    },
+    {
+     "title": "Real-time Collaborative Whiteboard",
+     "kind": "Hackathon project",
+     "team": 3,
+     "months": 1,
+     "repo": "live-board",
+     "bullets": [
+      "Built a shared whiteboard in React and TypeScript where several users draw, add sticky notes and see each other's cursors live",
+      "Synchronised strokes through a Node.js WebSocket server, sending only the changes instead of the whole board",
+      "Used Redis pub/sub so two server instances could share rooms, and tested 20 simultaneous users with under 100 ms of lag",
+      "Built in 36 hours at a college hackathon and finished in the top 5 of 50 teams"
+     ],
+     "stack": [
+      "React",
+      "Node.js",
+      "TypeScript",
+      "Redis"
+     ],
+     "highlight": "built a real-time whiteboard in 36 hours that kept 20 users in sync with under 100 ms of lag"
+    },
+    {
+     "title": "Expense Tracker with Monthly Reports",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "spend-wise",
+     "bullets": [
+      "Built an expense tracker in React where users log spends, set category budgets and get a monthly summary by email",
+      "Wrote the API in Node.js and Express.js with MySQL through Sequelize ORM, including recurring expenses and multiple currencies",
+      "Covered the budget and report logic with unit tests in Jest, catching a month-end rounding bug before release",
+      "Added CSV import from bank statements, which saved about 10 minutes of manual entry per month for each user"
+     ],
+     "stack": [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MySQL",
+      "ORM",
+      "Unit Testing"
+     ],
+     "highlight": "built an expense tracker whose monthly report generation is covered by unit tests for every edge case I could find"
+    },
+    {
+     "title": "Hostel Complaint Management System",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 3,
+     "repo": "hostel-desk",
+     "bullets": [
+      "Built a web app where hostel residents raise complaints with photos and wardens assign and close them, for 3 hostels with 900 residents",
+      "Designed REST APIs with role-based access for residents, wardens and maintenance staff, in Node.js and Express.js backed by MongoDB",
+      "Built status timelines and email alerts in React, so residents always see who is handling their complaint",
+      "Worked through pull requests on Git with 2 teammates; the hostel office reported resolution time falling from 6 days to 2"
+     ],
+     "stack": [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "REST APIs",
+      "Git"
+     ],
+     "highlight": "built a complaint tracker for 3 hostels that cut the average resolution time from 6 days to 2"
+    },
+    {
+     "title": "E-commerce Store with Payments",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 3,
+     "repo": "shop-lite",
+     "bullets": [
+      "Built a small online store in Next.js and TypeScript with product search, a cart, wishlists and order history",
+      "Integrated a payment gateway in test mode with webhook verification, so an order is confirmed only after the payment succeeds",
+      "Kept products, stock and orders in PostgreSQL, with an admin dashboard for adding products and tracking low stock",
+      "Ran the app, database and a Node.js worker for emails with Docker Compose, so the whole store starts with one command"
+     ],
+     "stack": [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Docker"
+     ],
+     "highlight": "built an online store with a test-mode payment flow and an admin dashboard for stock and orders"
+    },
+    {
+     "title": "Online Quiz and Exam Platform",
+     "kind": "Final-year project",
+     "team": 4,
+     "months": 6,
+     "repo": "exam-hub",
+     "bullets": [
+      "Built an online exam platform where faculty create timed tests from a question bank and students attempt them in the browser",
+      "Wrote the frontend in Angular and TypeScript with a timer that keeps running across page refreshes",
+      "Built the backend in Java with Spring Boot and MySQL, with randomised question order and auto-grading for objective questions",
+      "Used it for 3 internal tests with 240 students; faculty saved about 6 hours of checking per test"
+     ],
+     "stack": [
+      "Angular",
+      "TypeScript",
+      "Java",
+      "Spring Boot",
+      "MySQL"
+     ],
+     "highlight": "built an online exam platform that ran 3 internal tests for 240 students with auto-grading"
+    },
+    {
+     "title": "URL-to-PDF Resume Builder",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "resume-forge",
+     "bullets": [
+      "Built a resume builder in React with live preview, 4 print-ready CSS templates and one-click PDF export",
+      "Stored each resume as JSON so users can switch templates without retyping anything",
+      "Wrote a Node.js and Express.js service that renders the PDF on the server, so the layout looks the same on every device",
+      "Shared it in college groups, where 300+ students used it to prepare their placement resumes"
+     ],
+     "stack": [
+      "React",
+      "Node.js",
+      "Express.js",
+      "JSON",
+      "CSS"
+     ],
+     "highlight": "built a resume builder with 4 templates that 300+ students used to make their placement resumes"
+    },
+    {
+     "title": "Clinic Appointment Booking App",
+     "kind": "Internship project",
+     "team": 2,
+     "months": 3,
+     "repo": "clinic-book",
+     "bullets": [
+      "Built an appointment booking app in React for a chain of 4 clinics where patients pick a doctor, a date and a free slot",
+      "Wrote the slot logic in Node.js with PostgreSQL, including doctor leaves and 10-minute buffers between visits",
+      "Deployed the app on AWS with a managed database and automated backups; it handled 2,000 bookings in the first month",
+      "Did most of the debugging after launch, fixing a timezone bug that showed wrong slots to users outside India"
+     ],
+     "stack": [
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "AWS",
+      "Debugging"
+     ],
+     "highlight": "built a clinic booking app whose deployment on AWS handled 2,000 bookings in its first month"
+    },
+    {
+     "title": "Personal Finance Dashboard",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "finance-dash",
+     "bullets": [
+      "Built a personal finance dashboard in Vue and JavaScript that tracks income, expenses and savings goals",
+      "Used Firebase for sign-in and real-time sync, so a change made on the phone appears on the laptop instantly",
+      "Drew monthly trends and category splits with Chart.js, with filters for any date range",
+      "Added offline support so entries made without internet sync automatically once the connection returns"
+     ],
+     "stack": [
+      "Vue",
+      "JavaScript",
+      "Firebase"
+     ],
+     "highlight": "built a finance dashboard with real-time sync across devices and charts of spending trends"
+    }
+   ],
+   "roles": [
+    {
+     "title": "Full Stack Developer Intern",
+     "bullets": [
+      "Built 8 admin screens in React for a fitness startup to manage members, plans and trainer schedules",
+      "Added REST APIs in Node.js with MongoDB for bulk member updates and exports used by the support team",
+      "Cut the support team's manual work by about 5 hours a week by replacing spreadsheet steps with these screens"
+     ],
+     "stack": [
+      "React",
+      "Node.js",
+      "MongoDB",
+      "REST APIs"
+     ],
+     "highlight": "built the admin panel for a fitness startup, which cut the support team's manual work by about 5 hours a week"
+    },
+    {
+     "title": "Web Developer Intern",
+     "bullets": [
+      "Rebuilt 12 pages of a manufacturing company's website in HTML, CSS and JavaScript with a mobile-first layout",
+      "Added an enquiry form in PHP with MySQL storage and spam checks, which brought in 40+ leads in the first month",
+      "Compressed images and removed unused scripts, bringing the mobile load time down from 7 s to 2.5 s"
+     ],
+     "stack": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "PHP",
+      "MySQL"
+     ],
+     "highlight": "rebuilt 12 pages of a client website and brought its mobile load time down from 7 s to 2.5 s"
+    },
+    {
+     "title": "Software Engineering Intern",
+     "bullets": [
+      "Worked on the checkout screens of an e-commerce web app in React and TypeScript in a team of 6 engineers",
+      "Wrote unit tests with Jest and React Testing Library, raising coverage of the checkout module from 35% to 80%",
+      "Took part in code reviews every day and fixed 9 bugs that the new tests exposed"
+     ],
+     "stack": [
+      "TypeScript",
+      "React",
+      "Unit Testing",
+      "Code Review"
+     ],
+     "highlight": "raised test coverage of the checkout screens from 35% to 80% and fixed 9 bugs found along the way"
+    },
+    {
+     "title": "Associate Software Engineer",
+     "bullets": [
+      "Build and maintain features of a B2B invoicing product using React, Node.js and PostgreSQL",
+      "Shipped a self-serve sign-up flow with progress saving, which reduced drop-off by 18%",
+      "Moved 3 services to Docker containers on AWS and wrote the runbook the team now uses for releases"
+     ],
+     "stack": [
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "AWS",
+      "Docker"
+     ],
+     "highlight": "shipped a self-serve sign-up flow that reduced drop-off by 18%"
+    },
+    {
+     "title": "Full Stack Engineer",
+     "bullets": [
+      "Own the customer dashboard of a shipment-tracking platform built with Next.js, TypeScript and Node.js",
+      "Led the rebuild of the dashboard with server-side rendering and Redis caching, cutting load time from 4 s to 1.2 s",
+      "Designed PostgreSQL tables for shipment events and mentored 2 interns through their first features"
+     ],
+     "stack": [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Redis"
+     ],
+     "highlight": "led the rebuild of the customer dashboard in Next.js, cutting its load time from 4 s to 1.2 s"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} who enjoys building complete web products, from the database to the last pixel, with hands-on work in {top3}.",
+     "Full stack {degree} {stage} who likes shipping features that real users touch, mainly using {top3}.",
+     "{degree} {stage} comfortable on both sides of a web app and happiest when a feature works end to end, with practical experience in {top3}.",
+     "Product-minded {degree} {stage} who builds web apps people actually use, most comfortable with {top3}."
+    ],
+    "goals": [
+     "Looking for a full stack developer role where I can own features from design to deployment.",
+     "Keen to join a product team that ships often and listens to its users.",
+     "Looking to grow as a full stack engineer in a team that cares about clean code and about the people who use the product.",
+     "Open to full stack and web developer roles where I can learn fast and take ownership early."
+    ]
+   }
+  },
+  "frontend": {
+   "projects": [
+    {
+     "title": "Movie Discovery App",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "movie-finder",
+     "bullets": [
+      "Built a movie discovery app in React that pulls data from a public movie API, with search, genre filters and a watchlist",
+      "Wrote debounced search and infinite scroll in plain JavaScript, cutting API calls by 70% while typing",
+      "Designed a responsive grid in CSS with skeleton loaders, so the first screen appears in under a second on 4G",
+      "Cached REST APIs responses in memory and in local storage so revisiting a page needs no network call"
+     ],
+     "stack": [
+      "React",
+      "JavaScript",
+      "CSS",
+      "REST APIs"
+     ],
+     "highlight": "built a movie discovery app with infinite scroll and instant search that loads its first screen in under a second"
+    },
+    {
+     "title": "Admin Dashboard UI Kit",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 3,
+     "repo": "admin-kit",
+     "bullets": [
+      "Designed an admin dashboard in Figma and built it as a kit of 25 reusable components in React and TypeScript",
+      "Styled the components with Tailwind CSS, including dark mode and a theme that can be changed from one file",
+      "Built sortable, paginated tables and form components with validation and clear error messages",
+      "Reused the kit in 3 later projects, which cut the time to build a new admin screen to about an hour"
+     ],
+     "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Figma"
+     ],
+     "highlight": "built a reusable dashboard kit of 25 components that I later reused in 3 other projects"
+    },
+    {
+     "title": "Weather Dashboard",
+     "kind": "Academic project",
+     "team": 2,
+     "months": 2,
+     "repo": "sky-view",
+     "bullets": [
+      "Built a weather dashboard in HTML, CSS and vanilla JavaScript showing current conditions, a 7-day forecast and air quality",
+      "Parsed the JSON from a public weather service and drew hourly temperature charts on a canvas element",
+      "Added geolocation, saved cities and offline support with a service worker",
+      "Made the layout fully responsive from a 320 px phone screen to a 1440 px desktop"
+     ],
+     "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "JSON"
+     ],
+     "highlight": "built a weather dashboard in vanilla JavaScript that works offline and handles 3 units and 5 languages"
+    },
+    {
+     "title": "E-commerce Product Pages",
+     "kind": "Internship project",
+     "team": 3,
+     "months": 3,
+     "repo": "shop-ui",
+     "bullets": [
+      "Rebuilt the product listing and detail pages of an online clothing store in Next.js and TypeScript",
+      "Moved the cart and wishlist state to Redux Toolkit and removed 4 duplicated data-fetching paths",
+      "Used image optimisation and static generation for category pages, lifting the Lighthouse performance score from 52 to 91",
+      "Wrote unit tests for the size selector and price logic, which caught a discount bug before release"
+     ],
+     "stack": [
+      "Next.js",
+      "TypeScript",
+      "Redux",
+      "Unit Testing"
+     ],
+     "highlight": "rebuilt the product pages of a store in Next.js and lifted its Lighthouse performance score from 52 to 91"
+    },
+    {
+     "title": "Portfolio Website Builder",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "folio-builder",
+     "bullets": [
+      "Built a portfolio website builder in Vue where students fill a form and get a ready-to-host personal site",
+      "Offered 5 layouts written in CSS with custom fonts and colours, and live preview while editing",
+      "Exported the site as static files with a small JavaScript script and a guide for free hosting, and kept the project open on Git",
+      "Shared it in the college coding club; 120 students published their portfolios with it"
+     ],
+     "stack": [
+      "Vue",
+      "JavaScript",
+      "CSS",
+      "Git"
+     ],
+     "highlight": "built a portfolio builder that 120 students used to publish their own sites"
+    },
+    {
+     "title": "Accessible Form Library",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "a11y-forms",
+     "bullets": [
+      "Built a small form library in React and TypeScript with text, select, date and file inputs that follow accessibility guidelines",
+      "Used semantic HTML, proper labels and keyboard navigation, and checked every component with a screen reader",
+      "Covered validation rules and error messages with unit tests, reaching 90% coverage",
+      "Published the documentation page with live examples for every component"
+     ],
+     "stack": [
+      "React",
+      "TypeScript",
+      "HTML",
+      "Unit Testing"
+     ],
+     "highlight": "built a form library that passes screen-reader checks and has 90% unit test coverage"
+    },
+    {
+     "title": "Kanban Task Board",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": "kanban-lite",
+     "bullets": [
+      "Built a Kanban board in React with drag-and-drop cards, labels, due dates and checklists",
+      "Styled it with Tailwind CSS and kept the board state in a single reducer written in JavaScript",
+      "Used Firebase for sign-in and real-time sync, so team members see each other's changes instantly",
+      "My 4-member project team used it to plan our work for a full semester"
+     ],
+     "stack": [
+      "React",
+      "JavaScript",
+      "Tailwind CSS",
+      "Firebase"
+     ],
+     "highlight": "built a drag-and-drop task board with real-time sync that my project team used for a whole semester"
+    },
+    {
+     "title": "News Reader Progressive Web App",
+     "kind": "Academic project",
+     "team": 2,
+     "months": 3,
+     "repo": "news-pwa",
+     "bullets": [
+      "Built a news reader in Angular and TypeScript with category tabs, bookmarks and a reading mode",
+      "Made it an installable progressive web app with offline reading of the last 50 articles",
+      "Wrote clean, responsive HTML and CSS with a font-size control for easier reading",
+      "Scored 100 on the PWA checks and 94 on performance in Lighthouse"
+     ],
+     "stack": [
+      "Angular",
+      "TypeScript",
+      "HTML",
+      "CSS"
+     ],
+     "highlight": "built an installable news reader that keeps working offline and scored 100 on PWA checks"
+    },
+    {
+     "title": "Landing Page Redesign",
+     "kind": "Freelance project",
+     "team": 1,
+     "months": 1,
+     "repo": "coaching-landing",
+     "bullets": [
+      "Redesigned the landing page of a local coaching institute, starting from wireframes and mock-ups in Figma",
+      "Built it in semantic HTML and CSS with a mobile-first layout and lazily loaded images",
+      "Added a short enquiry form with JavaScript validation and a WhatsApp click-to-chat button",
+      "Enquiry form submissions doubled in the month after launch, according to the institute"
+     ],
+     "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Figma",
+      "Wireframing"
+     ],
+     "highlight": "redesigned a coaching institute's landing page, which doubled its enquiry form submissions"
+    },
+    {
+     "title": "Recipe Finder with Filters",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": "recipe-finder",
+     "bullets": [
+      "Built a recipe finder in React that searches by ingredients, cuisine, cooking time and diet",
+      "Stored filters and favourites in Redux and wrote the filter matching in plain JavaScript so it runs without a server",
+      "Fetched results from REST APIs with request cancellation, so a slow old search never overwrites a newer one",
+      "Spent a full day debugging a stale-state issue that hid results and wrote down the fix for the team wiki"
+     ],
+     "stack": [
+      "React",
+      "Redux",
+      "JavaScript",
+      "REST APIs",
+      "Debugging"
+     ],
+     "highlight": "built a recipe finder with combined filters and fixed a stale-state bug that hid search results"
+    }
+   ],
+   "roles": [
+    {
+     "title": "Frontend Developer Intern",
+     "bullets": [
+      "Built 10 screens of an HR dashboard in React, including leave calendars and attendance reports",
+      "Replaced 3 heavy libraries with small JavaScript helpers and CSS, cutting the bundle size by 30%",
+      "Followed a pull-request workflow on Git with reviews from the lead developer"
+     ],
+     "stack": [
+      "React",
+      "JavaScript",
+      "CSS",
+      "Git"
+     ],
+     "highlight": "built 10 screens of an HR dashboard and cut its bundle size by 30%"
+    },
+    {
+     "title": "Web Developer Intern",
+     "bullets": [
+      "Built 6 responsive landing pages for marketing campaigns of client companies using HTML, CSS and Bootstrap",
+      "Added form validation and simple animations in JavaScript, keeping each page under 1 MB",
+      "Delivered each page within 3 days and fixed layout issues reported on older, low-end phones"
+     ],
+     "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Bootstrap"
+     ],
+     "highlight": "built 6 responsive landing pages for client campaigns, each delivered within 3 days"
+    },
+    {
+     "title": "UI Developer Intern",
+     "bullets": [
+      "Turned 15 Figma screens of an insurance portal into Angular components written in TypeScript",
+      "Worked closely with the designer to match spacing, colours and states exactly",
+      "Wrote unit tests for every component and kept the build free of lint warnings"
+     ],
+     "stack": [
+      "TypeScript",
+      "Angular",
+      "Figma",
+      "Unit Testing"
+     ],
+     "highlight": "turned 15 Figma screens into Angular components and wrote unit tests for each of them"
+    },
+    {
+     "title": "Frontend Engineer",
+     "bullets": [
+      "Develop customer-facing pages of a lending platform in React, TypeScript and Next.js",
+      "Led the migration of the customer portal from a client-only app to Next.js, improving the first page load by 45%",
+      "Simplified the Redux store from 40 slices to 18 and wrote the guide the team uses for new state"
+     ],
+     "stack": [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "Redux"
+     ],
+     "highlight": "led the migration of a customer portal to Next.js, improving its first page load by 45%"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} who cares about how an interface feels to use, with hands-on work in {top3}.",
+     "Frontend-focused {degree} {stage} who likes turning designs into fast, accessible pages, mainly using {top3}.",
+     "Detail-oriented {degree} {stage} who notices misaligned pixels and slow pages, with practical experience in {top3}.",
+     "{degree} {stage} who enjoys building interfaces that work well on cheap phones and big screens alike, most comfortable with {top3}."
+    ],
+    "goals": [
+     "Looking for a frontend developer role where I can build polished user interfaces and learn from experienced designers and engineers.",
+     "Keen to join a product team that cares about how its pages feel to use as much as about clean code.",
+     "Open to frontend and web developer roles where I can own screens from design hand-off to release.",
+     "Looking to grow as a frontend engineer in a team that takes performance and accessibility seriously."
+    ]
+   }
+  },
+  "data_science": {
+   "projects": [
+    {
+     "title": "Customer Churn Prediction",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 3,
+     "repo": "churn-model",
+     "bullets": [
+      "Built a churn prediction model in Python on 7,000 telecom customer records with 20 features",
+      "Cleaned and encoded the data with Pandas, handling missing tenure values and heavy class imbalance",
+      "Compared logistic regression, random forest and gradient boosting in scikit-learn; the tuned gradient boosting model reached 0.86 ROC-AUC",
+      "Explained the top churn drivers with data visualization in Seaborn and turned the machine learning predictions into a ranked call list"
+     ],
+     "stack": [
+      "Python",
+      "Pandas",
+      "scikit-learn",
+      "Machine Learning",
+      "Data Visualization"
+     ],
+     "highlight": "built a churn model with 0.86 ROC-AUC and turned it into a ranked call list for the retention team"
+    },
+    {
+     "title": "Resume Question Answering with RAG",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "resume-rag",
+     "bullets": [
+      "Built a question answering assistant over 500 sample resumes using RAG with LangChain and an open-source embedding model",
+      "Split documents by section, stored the chunks in a vector database and added metadata filters for skills and graduation year",
+      "Evaluated answers on 60 hand-written questions; tuning chunk size and re-ranking raised correct answers from 64% to 82%",
+      "Served it through a small Python web app that shows the source passage under every answer, which made the generative AI output easy to verify"
+     ],
+     "stack": [
+      "Python",
+      "RAG",
+      "LangChain",
+      "Vector Databases",
+      "Generative AI"
+     ],
+     "highlight": "built a RAG assistant that answers questions about 500 resumes with sources and 82% correct answers on my test set"
+    },
+    {
+     "title": "Plant Disease Detection from Leaf Images",
+     "kind": "Final-year project",
+     "team": 4,
+     "months": 6,
+     "repo": "leaf-doctor",
+     "bullets": [
+      "Trained a deep learning model to detect 38 plant diseases from leaf photos using 54,000 images",
+      "Fine-tuned a pretrained convolutional network in PyTorch with augmentation for lighting and blur, reaching 94% test accuracy",
+      "Applied computer vision preprocessing to crop the leaf from cluttered backgrounds, which cut errors on field photos by a third",
+      "Exported a quantised model that classifies a photo in under 300 ms on a mid-range phone, with the training pipeline in Python"
+     ],
+     "stack": [
+      "Deep Learning",
+      "Computer Vision",
+      "PyTorch",
+      "Python"
+     ],
+     "highlight": "trained a leaf disease classifier that reached 94% accuracy on 38 classes and runs on a mid-range phone"
+    },
+    {
+     "title": "Sentiment Analysis of Product Reviews",
+     "kind": "Academic project",
+     "team": 2,
+     "months": 3,
+     "repo": "review-sentiment",
+     "bullets": [
+      "Built an NLP pipeline that labels 40,000 e-commerce reviews as positive, negative or neutral",
+      "Prepared the text with Pandas and Python, including emoji handling and Hinglish words written in English letters",
+      "Compared TF-IDF with linear models in scikit-learn against a fine-tuned small transformer; the transformer reached 89% accuracy",
+      "Grouped negative reviews into topics such as delivery and sizing, which gave a simple machine learning view of complaints"
+     ],
+     "stack": [
+      "NLP",
+      "Python",
+      "scikit-learn",
+      "Machine Learning",
+      "Pandas"
+     ],
+     "highlight": "built a review sentiment classifier with 89% accuracy that also handles Hinglish reviews"
+    },
+    {
+     "title": "House Price Prediction",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "house-prices",
+     "bullets": [
+      "Predicted house prices for 21,000 past transactions with Python, Pandas and NumPy, using area, location, age and amenities",
+      "Used statistics to check skew and outliers, applied a log transform to prices and removed 120 data-entry errors",
+      "Tuned a gradient boosting model in scikit-learn with cross-validation, reaching a mean absolute percentage error of 11%",
+      "Wrote up which features moved the price most, with partial dependence plots for location and area"
+     ],
+     "stack": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "scikit-learn",
+      "Statistics"
+     ],
+     "highlight": "built a house price model with 11% mean error and explained which features moved the price most"
+    },
+    {
+     "title": "Exam Doubt-Solving Chatbot",
+     "kind": "Hackathon project",
+     "team": 3,
+     "months": 1,
+     "repo": "doubt-bot",
+     "bullets": [
+      "Built a chatbot in 36 hours that answers students' doubts from uploaded class notes and previous papers",
+      "Used RAG over the notes with an open-weight generative AI model, so answers cite the page they came from",
+      "Wrote the logic in Python as AI agents: one finds relevant pages and another checks the draft answer against them",
+      "Won 2nd place out of 45 teams; judges liked that it says when the notes do not contain an answer"
+     ],
+     "stack": [
+      "Generative AI",
+      "Python",
+      "RAG",
+      "AI Agents"
+     ],
+     "highlight": "built a study chatbot in 36 hours that answers from class notes and checks its own answers before replying"
+    },
+    {
+     "title": "Handwritten Digit Recognition from Scratch",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": "nn-from-scratch",
+     "bullets": [
+      "Wrote a small neural network from scratch in Python and NumPy, including forward pass, backpropagation and mini-batch updates",
+      "Reached 97% accuracy on the MNIST handwritten digits after adding momentum and weight initialisation",
+      "Compared the results with the same network in a deep learning framework to verify my gradients",
+      "Wrote a short note explaining each machine learning step for juniors in the college club"
+     ],
+     "stack": [
+      "Python",
+      "NumPy",
+      "Deep Learning",
+      "Machine Learning"
+     ],
+     "highlight": "wrote a neural network from scratch in NumPy that reaches 97% accuracy on handwritten digits"
+    },
+    {
+     "title": "Demand Forecasting for a Retail Chain",
+     "kind": "Internship project",
+     "team": 2,
+     "months": 3,
+     "repo": "demand-forecast",
+     "bullets": [
+      "Built weekly machine learning demand forecasts for 45 stores and 300 products from 3 years of transaction data pulled with SQL",
+      "Created lag, holiday and promotion features in Pandas and trained a gradient boosting model in Python",
+      "Cut the forecast error by 18% compared with the moving average the planners were using",
+      "Built data visualization of forecast versus actual demand for each store so planners could spot problems quickly"
+     ],
+     "stack": [
+      "Python",
+      "Pandas",
+      "Machine Learning",
+      "SQL",
+      "Data Visualization"
+     ],
+     "highlight": "built a weekly demand forecast for 45 stores that cut forecast error by 18% compared with the old moving average"
+    },
+    {
+     "title": "Face Mask Detection on CCTV Feed",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 3,
+     "repo": "mask-watch",
+     "bullets": [
+      "Built a computer vision system that detects people without masks in a CCTV feed at a college entrance",
+      "Trained a lightweight deep learning detector with TensorFlow on 6,000 labelled images, reaching 0.91 mAP",
+      "Processed the live feed at 15 frames per second on a laptop GPU using Python and batched inference",
+      "Logged events with timestamps and blurred faces in saved clips to respect privacy"
+     ],
+     "stack": [
+      "Computer Vision",
+      "Deep Learning",
+      "TensorFlow",
+      "Python"
+     ],
+     "highlight": "built a mask detection system that processes a CCTV feed at 15 frames per second on a laptop GPU"
+    },
+    {
+     "title": "Text Summariser for Research Papers",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "paper-tldr",
+     "bullets": [
+      "Fine-tuned a small sequence-to-sequence NLP model in PyTorch to summarise research papers into 5 lines",
+      "Built a Python pipeline that extracts text from PDFs, removes references and splits long papers into sections",
+      "Measured quality with ROUGE and a 30-paper human check; the summaries kept the main result in 26 of 30 cases",
+      "Compared the output with a larger generative AI model and documented where each one failed"
+     ],
+     "stack": [
+      "NLP",
+      "Python",
+      "PyTorch",
+      "Generative AI"
+     ],
+     "highlight": "fine-tuned a small summarisation model that writes 5-line abstracts of research papers"
+    },
+    {
+     "title": "Credit Card Fraud Detection",
+     "kind": "Academic project",
+     "team": 2,
+     "months": 2,
+     "repo": "fraud-detect",
+     "bullets": [
+      "Built a fraud detection model on 280,000 card transactions where only 0.17% are fraudulent",
+      "Used statistics to study the imbalance and compared undersampling, class weights and SMOTE in scikit-learn",
+      "Tuned the machine learning decision threshold for business cost, catching 85% of frauds at a 1% false alarm rate",
+      "Wrote the feature pipeline in Python with Pandas so the same steps run in training and scoring"
+     ],
+     "stack": [
+      "Python",
+      "scikit-learn",
+      "Machine Learning",
+      "Statistics",
+      "Pandas"
+     ],
+     "highlight": "built a fraud detector that catches 85% of frauds at a 1% false alarm rate on heavily imbalanced data"
+    },
+    {
+     "title": "Document Q&A Agent with Tools",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "doc-agent",
+     "bullets": [
+      "Built AI agents with LangGraph that answer questions over company policy documents and spreadsheets",
+      "Connected tools through MCP servers for file search and calculations, so the agent can work out leave balances and fees",
+      "Combined RAG retrieval with a plan-then-act loop written in Python, and logged every tool call for review",
+      "Tested it on 40 questions; it answered 33 correctly and refused 5 that the documents did not cover"
+     ],
+     "stack": [
+      "AI Agents",
+      "LangGraph",
+      "Python",
+      "MCP",
+      "RAG"
+     ],
+     "highlight": "built an agent that reads company documents, calls a calculator and a search tool, and cites every step"
+    }
+   ],
+   "roles": [
+    {
+     "title": "Machine Learning Intern",
+     "bullets": [
+      "Built a lead scoring model in Python for an ed-tech company using 2 years of enquiry data pulled with SQL",
+      "Cleaned and joined 4 data sources with Pandas and engineered 30 features from website activity",
+      "Shipped the machine learning model as a daily batch job; the top-scored leads converted 2.3 times more often"
+     ],
+     "stack": [
+      "Python",
+      "Machine Learning",
+      "Pandas",
+      "SQL"
+     ],
+     "highlight": "built a lead scoring model that helped counsellors call the most promising enquiries first"
+    },
+    {
+     "title": "Data Science Intern",
+     "bullets": [
+      "Analysed an A/B test of a new pricing page with 60,000 visitors using Python and statistics",
+      "Found that the uplift was significant only for first-time buyers and presented it with data visualization in Plotly to the product team",
+      "Built a scikit-learn model that flags at-risk subscriptions, used by the support team every week"
+     ],
+     "stack": [
+      "Python",
+      "Statistics",
+      "Data Visualization",
+      "scikit-learn"
+     ],
+     "highlight": "analysed an A/B test of a new pricing page and found the uplift was real only for first-time buyers"
+    },
+    {
+     "title": "AI Engineer Intern",
+     "bullets": [
+      "Built an internal assistant over 2,000 support articles using RAG with LangChain and a vector database",
+      "Wrote an evaluation set of 150 questions in Python and used it to compare prompts, chunking and re-ranking",
+      "Reduced wrong answers from 22% to 9%; the generative AI assistant now answers about 300 employee questions a day"
+     ],
+     "stack": [
+      "Generative AI",
+      "RAG",
+      "LangChain",
+      "Python",
+      "Vector Databases"
+     ],
+     "highlight": "built an internal RAG assistant over 2,000 support articles that now answers about 300 questions a day"
+    },
+    {
+     "title": "Associate Data Scientist",
+     "bullets": [
+      "Build and maintain forecasting and pricing models for a grocery chain using Python and SQL",
+      "Put a demand forecasting model into production with Docker and scheduled retraining, cutting stock-outs by 12% across 60 stores",
+      "Keep all model code and experiment notes on Git and review other team members' machine learning code"
+     ],
+     "stack": [
+      "Python",
+      "Machine Learning",
+      "SQL",
+      "Docker",
+      "Git"
+     ],
+     "highlight": "put a demand forecasting model into production that cut stock-outs by 12% across 60 stores"
+    },
+    {
+     "title": "Data Scientist",
+     "bullets": [
+      "Lead NLP projects for a ticketing software company, working with Python, PyTorch and Databricks",
+      "Built a deep learning model that routes 15,000 support tickets a month to the right team with 91% accuracy",
+      "Mentor 2 junior data scientists and run the monthly model review"
+     ],
+     "stack": [
+      "Python",
+      "Deep Learning",
+      "NLP",
+      "PyTorch",
+      "Databricks"
+     ],
+     "highlight": "led a ticket classification model that routes 15,000 support tickets a month with 91% accuracy"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} who enjoys turning messy data into models that people actually use, with hands-on work in {top3}.",
+     "{degree} {stage} with a habit of checking results before trusting them, most comfortable with {top3}.",
+     "Curious {degree} {stage} who likes building and testing models end to end, from raw data to a working demo, mainly using {top3}.",
+     "{degree} {stage} interested in applied AI and careful evaluation, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for a data science or AI role where my models can make a measurable difference.",
+     "Keen to join a team that ships AI features to real users and measures them honestly.",
+     "Open to data scientist and AI engineer roles where I can learn from experienced practitioners.",
+     "Looking to grow in a team that values clean experiments, good data and clear explanations."
+    ]
+   }
+  },
+  "data_analyst": {
+   "projects": [
+    {
+     "title": "Revenue Performance Dashboard",
+     "kind": "Internship project",
+     "team": 1,
+     "months": 3,
+     "repo": null,
+     "bullets": [
+      "Built a Power BI dashboard tracking revenue, margin and target achievement for 12 regions and 400 products",
+      "Wrote SQL queries to combine order, product and target tables, and cleaned old Excel files with inconsistent region names",
+      "Designed drill-down pages from region to store to product with clear data visualization of targets",
+      "Replaced a weekly 6-hour manual report; regional managers now check the dashboard every Monday"
+     ],
+     "stack": [
+      "Power BI",
+      "SQL",
+      "Excel",
+      "Data Visualization"
+     ],
+     "highlight": "built a revenue dashboard for 12 regional managers that replaced a weekly 6-hour manual report"
+    },
+    {
+     "title": "Zomato Restaurant Data Analysis",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": "restaurant-eda",
+     "bullets": [
+      "Performed data analysis on 9,000 restaurant listings from 8 Indian cities using Python and Pandas",
+      "Cleaned cost, rating and cuisine fields and created features such as price band and number of cuisines",
+      "Found that mid-priced restaurants with online ordering had 0.3 higher average ratings in 6 of 8 cities",
+      "Presented the findings with data visualization in Seaborn and a one-page summary of recommendations"
+     ],
+     "stack": [
+      "Python",
+      "Pandas",
+      "Data Analysis",
+      "Data Visualization"
+     ],
+     "highlight": "analysed 9,000 restaurant listings and found which cuisines and price bands get the best ratings in each city"
+    },
+    {
+     "title": "Student Placement Analysis",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Analysed 5 years of placement records for 2,400 students using Excel pivot tables and lookups",
+      "Used statistics to compare offer rates by branch, CGPA band and internship experience",
+      "Showed that students with at least one internship had a 21% higher offer rate, even at the same CGPA",
+      "Built a Tableau story of this data analysis for the placement cell that is now part of the yearly report"
+     ],
+     "stack": [
+      "Excel",
+      "Statistics",
+      "Data Analysis",
+      "Tableau"
+     ],
+     "highlight": "analysed 5 years of placement records and showed the placement cell which skills raised offer rates the most"
+    },
+    {
+     "title": "HR Attrition Analysis",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": "attrition-analysis",
+     "bullets": [
+      "Studied attrition in a dataset of 1,500 employees with SQL queries for tenure, salary band and department",
+      "Did the data analysis in steps: cleaning, overall attrition rate, then drivers by department and job level",
+      "Found that overtime, low job level and long commutes were the 3 biggest drivers of attrition",
+      "Built a Power BI dashboard and an Excel summary that a non-technical HR team could use"
+     ],
+     "stack": [
+      "SQL",
+      "Power BI",
+      "Data Analysis",
+      "Excel"
+     ],
+     "highlight": "found the 3 biggest drivers of employee attrition in a 1,500-person dataset and built a dashboard for HR"
+    },
+    {
+     "title": "E-commerce Funnel Analysis",
+     "kind": "Internship project",
+     "team": 2,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Analysed the purchase funnel of an online store using Google Analytics data for 3 months",
+      "Pulled order data with SQL and matched it with sessions in Google Sheets to measure each funnel step",
+      "Found that 38% of users dropped at a forced sign-up step; removing it lifted conversion by 9%",
+      "Shared a weekly funnel data analysis report with the founders for the rest of the internship"
+     ],
+     "stack": [
+      "Google Analytics",
+      "SQL",
+      "Google Sheets",
+      "Data Analysis"
+     ],
+     "highlight": "found a checkout drop-off caused by a forced sign-up step; removing it lifted conversion by 9%"
+    },
+    {
+     "title": "Air Quality Trends in Indian Cities",
+     "kind": "Academic project",
+     "team": 2,
+     "months": 2,
+     "repo": "aqi-trends",
+     "bullets": [
+      "Analysed 6 years of daily air quality readings from 25 cities using Python and Pandas",
+      "Filled gaps in the readings carefully and used statistics to compare seasons, lockdown weeks and festival weeks",
+      "Showed that PM2.5 fell by 45% in the strict lockdown weeks and rose sharply in the week after Diwali",
+      "Presented the results with maps and seasonal data visualization to the environmental club"
+     ],
+     "stack": [
+      "Python",
+      "Pandas",
+      "Statistics",
+      "Data Visualization"
+     ],
+     "highlight": "analysed 6 years of air quality data and showed how much lockdown and festival weeks changed pollution levels"
+    },
+    {
+     "title": "Bank Loan Default Analysis",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Analysed 30,000 personal loan records with SQL to find patterns behind defaults",
+      "Used Excel to build summary tables by income band, loan purpose and credit history",
+      "Applied basic statistics to check which differences were significant and not just noise",
+      "Turned the data analysis into a simple risk score; the riskiest 15% of applicants held half of all defaults"
+     ],
+     "stack": [
+      "Excel",
+      "SQL",
+      "Data Analysis",
+      "Statistics"
+     ],
+     "highlight": "analysed 30,000 loan records and built a simple risk score that flags half of the defaults in the riskiest 15%"
+    },
+    {
+     "title": "Cricket Match Insights Dashboard",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Built a Tableau dashboard of 15 seasons of T20 cricket with batting, bowling and venue records",
+      "Prepared and cleaned the ball-by-ball data in Excel before loading it",
+      "Designed the data visualization around simple questions such as which venues favour chasing teams"
+     ],
+     "stack": [
+      "Tableau",
+      "Data Visualization",
+      "Excel"
+     ],
+     "highlight": "built a Tableau dashboard of 15 seasons of T20 matches that friends used to settle debates about players"
+    },
+    {
+     "title": "Inventory Reorder Analysis",
+     "kind": "Internship project",
+     "team": 1,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Analysed 12 months of stock movement for 600 items at a distribution company in Excel",
+      "Calculated reorder points from average demand and supplier lead times and flagged slow-moving stock",
+      "Built a shared Google Sheets tracker with colour alerts that cut emergency purchases by about a third",
+      "Did the data analysis with the warehouse team so the reorder rules matched how they actually work"
+     ],
+     "stack": [
+      "Excel",
+      "Google Sheets",
+      "Data Analysis"
+     ],
+     "highlight": "built a reorder sheet for 600 items that cut emergency purchases by about a third"
+    },
+    {
+     "title": "Hotel Booking Cancellation Study",
+     "kind": "Academic project",
+     "team": 2,
+     "months": 2,
+     "repo": "hotel-cancel",
+     "bullets": [
+      "Studied 100,000 hotel bookings in Python with Pandas to understand why guests cancel",
+      "Used statistics and data visualization to compare cancellation rates by lead time, deposit type and channel",
+      "Showed that bookings made over 90 days ahead were cancelled twice as often",
+      "Suggested a small non-refundable deposit for long lead-time bookings"
+     ],
+     "stack": [
+      "Python",
+      "Pandas",
+      "Data Visualization",
+      "Statistics"
+     ],
+     "highlight": "studied 100,000 hotel bookings and showed that long lead times doubled the chance of cancellation"
+    }
+   ],
+   "roles": [
+    {
+     "title": "Data Analyst Intern",
+     "bullets": [
+      "Wrote SQL queries on order and delivery tables for a quick-commerce startup",
+      "Built 4 Power BI reports for the delivery team, replacing manual weekly Excel reporting",
+      "Answered 30+ ad-hoc data questions from managers during the internship"
+     ],
+     "stack": [
+      "SQL",
+      "Power BI",
+      "Excel"
+     ],
+     "highlight": "built 4 Power BI reports for the delivery head that replaced manual weekly reporting"
+    },
+    {
+     "title": "Business Analyst Intern",
+     "bullets": [
+      "Did data analysis on 8,000 customer complaints in Excel to find the most common root causes",
+      "Presented findings to the service head and helped design fixes for the top 3 causes",
+      "Used clear communication with 4 teams to track the fixes; repeat complaints fell by 15%"
+     ],
+     "stack": [
+      "Excel",
+      "Data Analysis",
+      "Communication"
+     ],
+     "highlight": "analysed customer complaints and helped the team cut repeat complaints by 15%"
+    },
+    {
+     "title": "MIS Executive",
+     "bullets": [
+      "Prepare daily and monthly MIS reports for billing and collections using Excel and Google Sheets",
+      "Automated 6 daily reports with SQL extracts and formulas, saving about 2 hours of manual work every day",
+      "Maintain data checks that catch mismatched totals before reports go to management"
+     ],
+     "stack": [
+      "Excel",
+      "Google Sheets",
+      "SQL"
+     ],
+     "highlight": "automated 6 daily MIS reports and saved about 2 hours of manual work every day"
+    },
+    {
+     "title": "Data Analyst",
+     "bullets": [
+      "Own the customer analytics for a subscription business, working with SQL, Tableau and Python",
+      "Built the first customer retention dashboard, now reviewed in every monthly leadership meeting",
+      "Design and read A/B tests with sound statistics for the growth team"
+     ],
+     "stack": [
+      "SQL",
+      "Tableau",
+      "Python",
+      "Statistics"
+     ],
+     "highlight": "built the company's first customer retention dashboard, now reviewed in every monthly leadership meeting"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} who enjoys finding the story in a spreadsheet and explaining it simply, with hands-on work in {top3}.",
+     "Detail-oriented {degree} {stage} who checks the numbers twice before sharing them, most comfortable with {top3}.",
+     "{degree} {stage} who likes turning business questions into clear reports and dashboards, mainly using {top3}.",
+     "Curious {degree} {stage} who asks why the numbers moved, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for a data analyst role where my reports help teams make better decisions every week.",
+     "Keen to join a team that makes decisions from data and wants clear, honest reporting.",
+     "Open to data analyst, business analyst and MIS roles where I can learn the business quickly.",
+     "Looking to grow as an analyst in a team that values accuracy and plain-language explanations."
+    ]
+   }
+  },
+  "qa": {
+   "projects": [
+    {
+     "title": "Test Automation Framework for an E-commerce Site",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 3,
+     "repo": "shop-autotest",
+     "bullets": [
+      "Built an automation testing framework with Selenium WebDriver and Java for a demo e-commerce site, using the Page Object Model",
+      "Automated 60 test cases covering login, search, cart and checkout, with test data read from spreadsheet files",
+      "Ran tests in parallel with TestNG and cut the full suite from 35 minutes to 9 minutes",
+      "Wrote unit tests for the framework's own helper classes so broken utilities are caught early"
+     ],
+     "stack": [
+      "Selenium",
+      "Java",
+      "Automation Testing",
+      "Unit Testing",
+      "Manual Testing"
+     ],
+     "highlight": "built a Selenium framework with 60 automated test cases that runs the full checkout suite in 9 minutes"
+    },
+    {
+     "title": "API Test Suite for a Booking Service",
+     "kind": "Academic project",
+     "team": 2,
+     "months": 2,
+     "repo": "booking-api-tests",
+     "bullets": [
+      "Did API testing for a hotel booking service, writing 85 tests in Postman collections with environment variables",
+      "Checked status codes, JSON response formats and error messages for valid, invalid and boundary inputs",
+      "Verified the data written by each call with SQL queries on the test database",
+      "Found 7 bugs, including a double-booking issue when two requests arrived at the same moment"
+     ],
+     "stack": [
+      "API Testing",
+      "JSON",
+      "SQL"
+     ],
+     "highlight": "wrote 85 API tests that found 7 bugs in a booking service, including a double-booking issue"
+    },
+    {
+     "title": "Manual Test Plan for a Banking App",
+     "kind": "Internship project",
+     "team": 3,
+     "months": 3,
+     "repo": null,
+     "bullets": [
+      "Did manual testing of the fund transfer and bill payment modules of a mobile banking app",
+      "Wrote 220 test cases with clear steps and expected results, and logged 41 defects in JIRA with screenshots",
+      "Followed every SDLC stage with the developers, from requirement review to the final regression round",
+      "Worked in 2-week Agile sprints and joined the daily stand-up with the development team"
+     ],
+     "stack": [
+      "Manual Testing",
+      "JIRA",
+      "SDLC",
+      "Agile"
+     ],
+     "highlight": "wrote 220 test cases for a banking app and logged 41 defects, 6 of them critical, before release"
+    },
+    {
+     "title": "Cross-browser Tests with Playwright",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "pw-crossbrowser",
+     "bullets": [
+      "Wrote Playwright tests in TypeScript for a sample web app across Chrome, Firefox and Safari engines",
+      "Added visual comparison checks that flag layout changes larger than 1% of the page",
+      "Ran the automation testing suite in a CI/CD pipeline on every pull request, with reports attached",
+      "Kept the suite stable by replacing fixed waits with proper element checks, bringing flaky failures close to zero"
+     ],
+     "stack": [
+      "Playwright",
+      "TypeScript",
+      "Automation Testing",
+      "CI/CD"
+     ],
+     "highlight": "built Playwright tests that run on 3 browsers in every pull request and catch layout bugs before merge"
+    },
+    {
+     "title": "Cypress Tests for a Task Manager",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": "cypress-tasks",
+     "bullets": [
+      "Wrote 40 end-to-end tests with Cypress in JavaScript for an open-source task manager",
+      "Covered creating, editing, filtering and deleting tasks, including slow network conditions",
+      "Found and reported a data loss bug when a task was edited while offline",
+      "Shared the automation testing setup in the project's documentation for new contributors"
+     ],
+     "stack": [
+      "Cypress",
+      "JavaScript",
+      "Automation Testing"
+     ],
+     "highlight": "wrote 40 Cypress tests for a task manager and found a data loss bug when editing offline"
+    },
+    {
+     "title": "Bug Hunt for a College App",
+     "kind": "Academic project",
+     "team": 5,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Led a 5-person manual testing drive on the college's attendance and results app before the new semester",
+      "Split the app into areas, wrote checklists and tested on 6 different phones",
+      "Helped the developers with debugging by sharing exact steps, device details and logs for each issue",
+      "Found 58 issues and kept clear communication with the developers until 51 were fixed"
+     ],
+     "stack": [
+      "Manual Testing",
+      "Debugging",
+      "Communication"
+     ],
+     "highlight": "led a 5-person bug hunt on the college app that found 58 issues before the new semester"
+    },
+    {
+     "title": "Performance Test of a Login Service",
+     "kind": "Internship project",
+     "team": 1,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Load-tested the login and profile services of a web portal with JMeter, simulating up to 1,000 users",
+      "Combined load runs with API testing of response codes so errors under load were counted correctly",
+      "Showed that response times rose sharply beyond 400 users and traced it with SQL to a missing index",
+      "After the fix, the service handled 1,000 users with responses under 800 ms"
+     ],
+     "stack": [
+      "API Testing",
+      "SQL"
+     ],
+     "highlight": "load-tested a login service with JMeter and showed it slowed sharply beyond 400 users"
+    },
+    {
+     "title": "Test Cases for a Food Delivery App",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Wrote 150 manual testing cases for ordering, payments, tracking and refunds in a food delivery app",
+      "Grouped them into smoke, sanity and regression sets so a regression round takes under 2 hours",
+      "Tracked test runs and defects on a JIRA board set up the way Agile teams use it"
+     ],
+     "stack": [
+      "Manual Testing",
+      "Agile",
+      "JIRA"
+     ],
+     "highlight": "wrote 150 test cases for a food delivery app and organised them for quick regression rounds"
+    }
+   ],
+   "roles": [
+    {
+     "title": "QA Intern",
+     "bullets": [
+      "Did manual testing for 3 releases of an attendance and leave product used by 200 companies",
+      "Logged 60+ defects in JIRA with clear steps, screenshots and expected results",
+      "Started API testing of the leave calculation service with Postman"
+     ],
+     "stack": [
+      "Manual Testing",
+      "JIRA",
+      "API Testing"
+     ],
+     "highlight": "tested 3 releases of an attendance and leave product and logged 60+ defects with clear reproduction steps"
+    },
+    {
+     "title": "Software Testing Intern",
+     "bullets": [
+      "Automated 45 regression checks with Selenium and Java for a shipment-tracking web portal",
+      "Saved the team about a day of manual work per release through this automation testing",
+      "Worked in 2-week Agile sprints and demoed test results at every sprint review"
+     ],
+     "stack": [
+      "Selenium",
+      "Java",
+      "Automation Testing",
+      "Agile",
+      "Manual Testing"
+     ],
+     "highlight": "automated 45 regression checks, saving the team about a day of repetitive work per release"
+    },
+    {
+     "title": "Test Engineer",
+     "bullets": [
+      "Own manual testing of the claims module of an insurance platform across the full SDLC",
+      "Validate back-end data with SQL queries and write test plans for every new feature",
+      "Track defects in JIRA; escaped defects in the claims module fell by 40% over two quarters"
+     ],
+     "stack": [
+      "Manual Testing",
+      "SQL",
+      "SDLC",
+      "JIRA"
+     ],
+     "highlight": "took over testing of the claims module and saw escaped defects fall by 40% over two quarters"
+    },
+    {
+     "title": "QA Automation Engineer",
+     "bullets": [
+      "Built and maintain a Playwright suite of 300 tests in TypeScript for a SaaS billing product",
+      "Run the suite in the CI/CD pipeline on every pull request, with results posted to the team channel",
+      "Added API testing for 40 endpoints, which cut the time to find the cause of a failure by half"
+     ],
+     "stack": [
+      "Playwright",
+      "TypeScript",
+      "CI/CD",
+      "API Testing"
+     ],
+     "highlight": "built the team's Playwright suite of 300 tests that now runs on every pull request"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} who enjoys finding the bug nobody else noticed, with hands-on work in {top3}.",
+     "Detail-oriented {degree} {stage} who writes clear checks and clearer bug reports, most comfortable with {top3}.",
+     "{degree} {stage} interested in software quality, from careful exploratory checks to stable automated suites, mainly using {top3}.",
+     "Patient and methodical {degree} {stage} who likes breaking software before users do, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for a QA or test engineer role where I can help a team release with confidence.",
+     "Keen to join a team that treats quality as everyone's job and invests in good test suites.",
+     "Open to QA and tester roles where I can keep learning new tools.",
+     "Looking to grow from careful tester into a strong automation engineer."
+    ]
+   }
+  },
+  "devops": {
+   "projects": [
+    {
+     "title": "CI/CD Pipeline for a Multi-service App",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "cicd-demo",
+     "bullets": [
+      "Built a CI/CD pipeline with GitHub Actions for a demo app of 3 services: tests, image build, security scan and deploy",
+      "Packaged each service with Docker using multi-stage builds, cutting image sizes from 900 MB to 140 MB",
+      "Deployed to a small Kubernetes cluster on AWS with rolling updates and automatic rollback on failed health checks",
+      "Brought the time from merge to running in production down to under 8 minutes"
+     ],
+     "stack": [
+      "CI/CD",
+      "Docker",
+      "Kubernetes",
+      "AWS"
+     ],
+     "highlight": "built a CI/CD pipeline that tests, builds and deploys 3 services to Kubernetes in under 8 minutes"
+    },
+    {
+     "title": "Infrastructure as Code for a Web App",
+     "kind": "Academic project",
+     "team": 2,
+     "months": 2,
+     "repo": "tf-webstack",
+     "bullets": [
+      "Wrote Terraform modules for a web application on AWS: network, load balancer, auto-scaling servers and database",
+      "Designed the networking with public and private subnets, security groups and a bastion host",
+      "Configured the Linux servers with a startup script that installs the app and its monitoring agent",
+      "Rebuilt the whole stack from scratch in 12 minutes, which made testing changes safe and quick"
+     ],
+     "stack": [
+      "Terraform",
+      "AWS",
+      "Linux",
+      "Networking"
+     ],
+     "highlight": "wrote Terraform for a complete web stack that can be rebuilt from scratch in 12 minutes"
+    },
+    {
+     "title": "Server Monitoring and Alerting Setup",
+     "kind": "Internship project",
+     "team": 1,
+     "months": 3,
+     "repo": null,
+     "bullets": [
+      "Set up Prometheus and Grafana to monitor CPU, memory, disk and service health on 25 Linux servers",
+      "Wrote alert rules and a Bash script that cleans old logs when disk usage crosses 85%",
+      "Built dashboards for each team and wrote a one-page guide on reading them",
+      "The alerts caught 2 disk-full incidents before users noticed anything"
+     ],
+     "stack": [
+      "Linux",
+      "Bash"
+     ],
+     "highlight": "set up monitoring for 25 servers that caught 2 disk-full incidents before users noticed"
+    },
+    {
+     "title": "Automated Backup and Restore Scripts",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": "backup-kit",
+     "bullets": [
+      "Wrote Bash scripts for nightly database and file backups on Linux servers, with compression and encryption",
+      "Uploaded backups to AWS S3 with a 30-day retention rule to control storage cost",
+      "Wrote a Python script that restores the latest backup into a test server every week and checks the row counts",
+      "Documented the restore steps so anyone on the team can recover data in under 20 minutes"
+     ],
+     "stack": [
+      "Bash",
+      "Linux",
+      "Python",
+      "AWS"
+     ],
+     "highlight": "wrote backup scripts that take nightly database backups to cloud storage and test a restore every week"
+    },
+    {
+     "title": "Containerising a Legacy PHP Application",
+     "kind": "Internship project",
+     "team": 2,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Moved a 10-year-old PHP application and its dependencies into Docker containers with Nginx in front",
+      "Wrote health checks and log rotation, and moved secrets out of the code into environment files",
+      "Added a simple CI/CD job that builds and pushes the image on every merge",
+      "Cut the time to set up a new Linux server for the app from a full day to 15 minutes"
+     ],
+     "stack": [
+      "Docker",
+      "Linux",
+      "CI/CD",
+      "PHP"
+     ],
+     "highlight": "moved a legacy PHP app into Docker and cut new-server setup time from a day to 15 minutes"
+    },
+    {
+     "title": "Home Lab Kubernetes Cluster",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "homelab-k8s",
+     "bullets": [
+      "Built a Kubernetes cluster of 3 old laptops running Ubuntu Linux, set up with Ansible playbooks",
+      "Configured cluster networking, an ingress controller and persistent storage for a sample app",
+      "Practised machine failures, version upgrades and backup restores, and wrote notes for each exercise"
+     ],
+     "stack": [
+      "Kubernetes",
+      "Linux",
+      "Networking"
+     ],
+     "highlight": "built a 3-machine Kubernetes cluster on old laptops to practise upgrades, networking and recovery"
+    },
+    {
+     "title": "Log Analysis Pipeline with Splunk",
+     "kind": "Academic project",
+     "team": 2,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Forwarded system and web server logs from 10 Linux machines into Splunk",
+      "Built searches and dashboards for errors, slow requests and repeated failed logins",
+      "Created information security alerts for brute-force patterns and tested them with simulated attacks"
+     ],
+     "stack": [
+      "Splunk",
+      "Linux",
+      "Information Security"
+     ],
+     "highlight": "built Splunk searches and alerts that spot repeated failed logins across 10 servers"
+    },
+    {
+     "title": "Cost Report for Cloud Resources",
+     "kind": "Internship project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Wrote a Python script that lists every AWS resource with its owner tag, size and last-used date",
+      "Found idle volumes, oversized servers and forgotten test environments worth about 22% of the monthly bill",
+      "Shared a ranked Excel report with owners and helped them clean up safely"
+     ],
+     "stack": [
+      "AWS",
+      "Python",
+      "Excel"
+     ],
+     "highlight": "found idle cloud resources worth about 22% of the monthly AWS bill"
+    }
+   ],
+   "roles": [
+    {
+     "title": "DevOps Intern",
+     "bullets": [
+      "Moved 4 internal services to Docker and wrote their CI/CD pipelines",
+      "Cut deployment time from 40 minutes of manual steps to a 6-minute automated run",
+      "Managed Linux build servers and cleaned up Git branching rules for the team"
+     ],
+     "stack": [
+      "Docker",
+      "CI/CD",
+      "Linux",
+      "Git"
+     ],
+     "highlight": "moved 4 services to Docker and built their CI/CD pipelines, cutting deployment time from 40 minutes to 6"
+    },
+    {
+     "title": "Cloud Engineer Intern",
+     "bullets": [
+      "Wrote Terraform for the staging environment on AWS, which can now be recreated in 15 minutes",
+      "Set up networking for staging with private subnets and a VPN for developers",
+      "Tagged all resources by team, making the monthly cloud bill easy to split"
+     ],
+     "stack": [
+      "AWS",
+      "Terraform",
+      "Networking"
+     ],
+     "highlight": "wrote Terraform for the company's staging environment so it can be recreated in 15 minutes"
+    },
+    {
+     "title": "Site Reliability Intern",
+     "bullets": [
+      "Joined the on-call shadow rotation for a payments platform running on 60 Linux servers",
+      "Wrote Bash and Python scripts for the 10 most common alerts, which cut the average resolution time by 30%",
+      "Helped with debugging 2 production incidents and wrote their timelines for the post-incident review"
+     ],
+     "stack": [
+      "Linux",
+      "Bash",
+      "Python",
+      "Debugging"
+     ],
+     "highlight": "wrote runbooks and scripts that cut the average time to resolve common alerts by 30%"
+    },
+    {
+     "title": "DevOps Engineer",
+     "bullets": [
+      "Run the Kubernetes platform on AWS for a fintech product with 20 services",
+      "Migrated all services from virtual machines to Kubernetes with zero downtime, cutting hosting cost by 25%",
+      "Maintain the CI/CD pipelines, Terraform code and Docker base images used by every team"
+     ],
+     "stack": [
+      "Kubernetes",
+      "AWS",
+      "CI/CD",
+      "Terraform",
+      "Docker"
+     ],
+     "highlight": "migrated 20 services to Kubernetes on AWS with zero downtime and cut hosting cost by 25%"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} who likes making deployments boring and servers predictable, with hands-on work in {top3}.",
+     "{degree} {stage} who enjoys automating anything done twice by hand, most comfortable with {top3}.",
+     "Calm, methodical {degree} {stage} interested in cloud infrastructure and reliability, mainly using {top3}.",
+     "{degree} {stage} who reads logs and metrics before guessing, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for a DevOps or cloud engineer role where I can help teams release faster and more safely.",
+     "Keen to join a team that values automation, monitoring and blameless reviews.",
+     "Open to DevOps, cloud and site reliability roles where I can learn from experienced engineers.",
+     "Looking to grow as an infrastructure engineer in a team that runs real production systems."
+    ]
+   }
+  },
+  "mobile": {
+   "projects": [
+    {
+     "title": "Expense Tracker Android App",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 3,
+     "repo": "pocket-ledger",
+     "bullets": [
+      "Built an Android expense tracker in Kotlin with Jetpack Compose, budgets per category and monthly charts",
+      "Stored data locally with Room so the app works offline, and synced it to Firebase when the user signs in",
+      "Wrote unit tests for budget and report calculations and published the app with 1,000+ downloads",
+      "Kept the app under 8 MB and its cold start under 1 second on a budget phone"
+     ],
+     "stack": [
+      "Android",
+      "Kotlin",
+      "Firebase",
+      "Unit Testing"
+     ],
+     "highlight": "built an Android expense tracker with offline sync that has 1,000+ downloads"
+    },
+    {
+     "title": "Campus Navigation App",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 4,
+     "repo": "campus-nav",
+     "bullets": [
+      "Built a cross-platform campus app in Flutter and Dart with building maps, room search and walking directions",
+      "Stored the timetable and events in Firebase and pulled notices from the college website through REST APIs",
+      "Added offline maps so the app works in buildings with poor signal",
+      "900 first-year students installed it during orientation week"
+     ],
+     "stack": [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "REST APIs"
+     ],
+     "highlight": "built a Flutter campus map with indoor directions that 900 first-year students installed"
+    },
+    {
+     "title": "Recipe App with Offline Mode",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "recipe-box",
+     "bullets": [
+      "Built an Android recipe app in Kotlin that fetches recipes from REST APIs and saves favourites",
+      "Parsed JSON responses with a typed model and cached 500 recipes for offline use",
+      "Used paging so long lists load in under 300 ms and scroll smoothly",
+      "Added a step-by-step cooking mode with timers that keeps the screen awake"
+     ],
+     "stack": [
+      "Android",
+      "Kotlin",
+      "REST APIs",
+      "JSON"
+     ],
+     "highlight": "built a recipe app that caches 500 recipes for offline cooking and loads lists in under 300 ms"
+    },
+    {
+     "title": "Bus Pass Booking App",
+     "kind": "Final-year project",
+     "team": 4,
+     "months": 6,
+     "repo": "bus-pass",
+     "bullets": [
+      "Built a bus pass app in Flutter and Dart where students apply, pay in test mode and show a QR pass to the conductor",
+      "Used Firebase for sign-in, pass records and push reminders before a pass expires",
+      "Spent a week debugging slow QR scans on older phones and fixed it by lowering the camera resolution",
+      "Replaced paper passes for 1,200 students and staff in a one-semester pilot"
+     ],
+     "stack": [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "Debugging"
+     ],
+     "highlight": "built a bus pass app that replaced paper passes for 1,200 students and staff"
+    },
+    {
+     "title": "React Native Habit Tracker",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": "habit-loop",
+     "bullets": [
+      "Built a habit tracker in React Native with JavaScript that runs on both Android and iPhone",
+      "Added streaks, weekly goals and local reminders that work without an internet connection",
+      "Backed up user data to Firebase and kept the app usable without an account"
+     ],
+     "stack": [
+      "React Native",
+      "JavaScript",
+      "Firebase",
+      "Android"
+     ],
+     "highlight": "built a habit tracker for Android and iPhone from one codebase, with streaks and reminders"
+    },
+    {
+     "title": "Medicine Reminder App for Elderly Users",
+     "kind": "Hackathon project",
+     "team": 3,
+     "months": 1,
+     "repo": "pill-pal",
+     "bullets": [
+      "Built an Android medicine reminder in Kotlin with large buttons, voice alerts and a missed-dose message to family",
+      "Reused a Java library for text-to-speech in two Indian languages",
+      "Tested it with 5 elderly relatives and simplified the main screen to 3 buttons after their feedback",
+      "Finished 3rd of 40 teams in a 24-hour hackathon"
+     ],
+     "stack": [
+      "Android",
+      "Kotlin",
+      "Java"
+     ],
+     "highlight": "built a medicine reminder with large text and voice alerts in 24 hours, finishing 3rd of 40 teams"
+    },
+    {
+     "title": "SwiftUI Notes App",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": "swift-notes",
+     "bullets": [
+      "Built a notes app for iOS in Swift with SwiftUI, including folders, pinned notes and full-text search",
+      "Synced notes across devices with iCloud and handled conflicts by keeping both versions",
+      "Supported dark mode and dynamic text sizes for easier reading"
+     ],
+     "stack": [
+      "Swift",
+      "iOS"
+     ],
+     "highlight": "built an iOS notes app in SwiftUI with folders, search and iCloud sync"
+    }
+   ],
+   "roles": [
+    {
+     "title": "Android Developer Intern",
+     "bullets": [
+      "Built the order history and live tracking screens of a grocery delivery Android app in Kotlin",
+      "Connected the screens to REST APIs with proper loading, error and empty states",
+      "Worked through pull requests on Git and fixed 15 crash reports from the previous release"
+     ],
+     "stack": [
+      "Android",
+      "Kotlin",
+      "REST APIs",
+      "Git"
+     ],
+     "highlight": "built the order history and tracking screens of a grocery app used by 50,000 customers"
+    },
+    {
+     "title": "Flutter Developer Intern",
+     "bullets": [
+      "Rebuilt the sign-up and first-run screens of a fitness app in Flutter and Dart",
+      "Moved user settings to Firebase so they follow the user across phones",
+      "Sign-up completion rose by 14% after the new screens went live"
+     ],
+     "stack": [
+      "Flutter",
+      "Dart",
+      "Firebase"
+     ],
+     "highlight": "rebuilt the sign-up screens of a fitness app in Flutter, raising sign-up completion by 14%"
+    },
+    {
+     "title": "Mobile App Developer",
+     "bullets": [
+      "Maintain 2 Android apps for a retail chain, written in Kotlin with older Java modules",
+      "Cut the crash rate from 2.1% to 0.4% through careful debugging of crash reports and better unit tests",
+      "Own the release process, from beta testing to staged rollout on the Play Store"
+     ],
+     "stack": [
+      "Android",
+      "Kotlin",
+      "Java",
+      "Unit Testing",
+      "Debugging"
+     ],
+     "highlight": "cut the app crash rate from 2.1% to 0.4% and own the release process for 2 apps"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} who loves building apps people keep on their home screen, with hands-on work in {top3}.",
+     "Mobile-focused {degree} {stage} who cares about smooth scrolling, small app sizes and fast start-up, mainly using {top3}.",
+     "{degree} {stage} who enjoys turning everyday problems into simple phone apps, most comfortable with {top3}."
+    ],
+    "goals": [
+     "Looking for a mobile developer role where I can ship features to real users every few weeks.",
+     "Keen to join a team that cares about app quality, crash-free sessions and good reviews.",
+     "Open to mobile developer roles where I can learn from experienced engineers."
+    ]
+   }
+  },
+  "support": {
+   "projects": [
+    {
+     "title": "IT Helpdesk Knowledge Base",
+     "kind": "Internship project",
+     "team": 1,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Wrote 45 step-by-step how-to articles for the company's technical support helpdesk, with screenshots",
+      "Covered the most common issues such as VPN access, printer setup and password resets, formatted in MS Office templates",
+      "Cut repeat tickets by about 25% in two months, with clear communication to staff about where to find answers"
+     ],
+     "stack": [
+      "Technical Support",
+      "MS Office",
+      "Communication"
+     ],
+     "highlight": "wrote 45 how-to articles that cut repeat helpdesk tickets by about 25%"
+    },
+    {
+     "title": "Customer Complaint Analysis",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Analysed 3,000 customer complaints of an online store in Excel by category, product and resolution time",
+      "Found that delivery delays, wrong sizes and refund status questions made up 70% of all customer support contacts",
+      "Proposed 3 fixes through structured problem solving, including an automatic refund status message"
+     ],
+     "stack": [
+      "Excel",
+      "Customer Support",
+      "Problem Solving"
+     ],
+     "highlight": "analysed 3,000 complaints and proposed fixes for the 3 most common causes"
+    },
+    {
+     "title": "Small Office Network Setup",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Set up the networking for a 15-person office: router, switch, Wi-Fi access points and a shared printer",
+      "Created user accounts and group policies in Active Directory and set up shared folders with access rules",
+      "Gave the staff a short session on basic fixes and handled their technical support for 3 months"
+     ],
+     "stack": [
+      "Networking",
+      "Active Directory",
+      "Technical Support"
+     ],
+     "highlight": "set up the network and user accounts for a 15-person office and trained staff on basic fixes"
+    },
+    {
+     "title": "Ticket Triage Spreadsheet",
+     "kind": "Internship project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Built a ticket triage tracker in Google Sheets that pulls new tickets from the CRM every hour",
+      "Added priority rules and colour codes so urgent customer support tickets get answered within 2 hours",
+      "Shared a daily summary of open and overdue tickets with the team lead"
+     ],
+     "stack": [
+      "Google Sheets",
+      "Customer Support",
+      "CRM"
+     ],
+     "highlight": "built a ticket triage sheet that helped the team answer urgent tickets within 2 hours"
+    },
+    {
+     "title": "Linux Troubleshooting Lab Guide",
+     "kind": "Academic project",
+     "team": 2,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Wrote a Linux troubleshooting guide covering disk space, services that fail to start, permissions and network checks",
+      "Built 10 broken practice machines for debugging exercises, each with a hidden fault",
+      "80 juniors used the guide in the system administration lab, which reduced lab technical support questions"
+     ],
+     "stack": [
+      "Linux",
+      "Technical Support",
+      "Debugging"
+     ],
+     "highlight": "wrote a Linux troubleshooting guide used by 80 juniors in the system administration lab"
+    }
+   ],
+   "roles": [
+    {
+     "title": "Customer Support Executive",
+     "bullets": [
+      "Handle 60+ customer chats and calls a day for an online electronics store in fluent English and Hindi",
+      "Log every case in the CRM with clear notes so other agents can pick it up without asking the customer again",
+      "Keep a 92% customer satisfaction score and train new joiners on returns and warranty cases"
+     ],
+     "stack": [
+      "Customer Support",
+      "CRM",
+      "English Proficiency",
+      "Hindi Proficiency"
+     ],
+     "highlight": "handled 60+ chats and calls a day with a 92% customer satisfaction score"
+    },
+    {
+     "title": "Technical Support Intern",
+     "bullets": [
+      "Resolved 400+ technical support tickets in 3 months for 250 employees: laptops, email, VPN and printers",
+      "Managed user accounts and password resets in Active Directory and installed MS Office for new joiners",
+      "Cut the average first-response time on tickets from 2 hours to 20 minutes"
+     ],
+     "stack": [
+      "Technical Support",
+      "Active Directory",
+      "MS Office"
+     ],
+     "highlight": "resolved 400+ helpdesk tickets in 3 months and cut average first-response time to 20 minutes"
+    },
+    {
+     "title": "Customer Success Intern",
+     "bullets": [
+      "Called 120 inactive accounts of a billing software company as part of customer support, to understand why they stopped using it",
+      "Tracked reasons and follow-ups in Excel and shared common problems with the product team",
+      "Brought 30 accounts back to regular use through steady communication and short training calls"
+     ],
+     "stack": [
+      "Customer Support",
+      "Excel",
+      "Communication"
+     ],
+     "highlight": "called 120 inactive accounts and brought 30 of them back to regular use"
+    },
+    {
+     "title": "Technical Support Engineer",
+     "bullets": [
+      "Handle level-2 technical support tickets for a SaaS product used by 300 companies",
+      "Investigate issues with SQL queries and Linux server logs, and resolve 80% of them without escalation",
+      "Do the first round of debugging on bugs and hand developers clear steps and evidence"
+     ],
+     "stack": [
+      "Technical Support",
+      "SQL",
+      "Linux",
+      "Debugging"
+     ],
+     "highlight": "handled level-2 tickets for a SaaS product and resolved 80% of them without escalating to developers"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "Patient {degree} {stage} who enjoys solving people's problems and explaining fixes simply, with hands-on work in {top3}.",
+     "{degree} {stage} who stays calm with upset users and keeps clear notes on every case, most comfortable with {top3}.",
+     "{degree} {stage} who likes getting to the root of a problem rather than just closing the ticket, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for a role where I can help users quickly and make each problem less likely to happen again.",
+     "Keen to join a team that measures itself by how well it treats users.",
+     "Open to user-facing roles where I can grow into a team lead."
+    ]
+   }
+  },
+  "operations": {
+   "projects": [
+    {
+     "title": "Warehouse Picking Time Study",
+     "kind": "Summer internship project",
+     "team": 1,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Timed 400 order picks in a 3,000 sq. ft. warehouse to understand where pickers lost time",
+      "Did the data analysis in Excel and found that fast-moving items were stored farthest from the packing desk",
+      "Proposed a new layout and picking route that cut the average time per order by 22% in a two-week trial",
+      "Presented the results to the operations head with a simple before-and-after comparison"
+     ],
+     "stack": [
+      "Operations",
+      "Excel",
+      "Data Analysis"
+     ],
+     "highlight": "redesigned the picking route in a warehouse and cut the average time per order by 22%"
+    },
+    {
+     "title": "Vendor Delivery Tracker",
+     "kind": "Live project",
+     "team": 2,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Built a shared Google Sheets tracker for deliveries from 35 vendors with promised and actual dates",
+      "Sent each vendor a monthly scorecard and followed up on repeated delays through regular communication",
+      "On-time deliveries rose from 78% to 91% in one quarter, which steadied the supply chain for the plant"
+     ],
+     "stack": [
+      "Google Sheets",
+      "Operations",
+      "Communication"
+     ],
+     "highlight": "built a vendor delivery tracker that raised on-time deliveries from 78% to 91% in one quarter"
+    },
+    {
+     "title": "Inventory Audit of a Retail Store",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Audited 1,200 items in a retail store, comparing shelf counts with system records in Excel",
+      "Found mismatches worth ₹1.8 lakh, mostly from unrecorded returns and damaged goods",
+      "Wrote a short report in MS Office with 5 changes to store operations, 3 of which the manager adopted"
+     ],
+     "stack": [
+      "Excel",
+      "Operations",
+      "MS Office"
+     ],
+     "highlight": "audited 1,200 items in a retail store and found stock mismatches worth ₹1.8 lakh"
+    },
+    {
+     "title": "Delivery Route Planning for a Bakery",
+     "kind": "Live project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Mapped the daily deliveries of a bakery to 28 outlets and the time window each outlet needed",
+      "Used problem solving and a simple Google Sheets model to group outlets into 3 routes",
+      "The new logistics plan saved about 60 km of driving a day without missing any delivery window"
+     ],
+     "stack": [
+      "Operations",
+      "Google Sheets",
+      "Problem Solving"
+     ],
+     "highlight": "planned delivery routes for a bakery's 28 outlets and saved about 60 km of driving a day"
+    },
+    {
+     "title": "Process Map for Customer Returns",
+     "kind": "Summer internship project",
+     "team": 1,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Mapped the full returns process of an online store, from pickup request to refund, across 4 teams",
+      "Found 3 hand-offs where requests waited for days and wrote the new process in MS Office",
+      "The operations team adopted the new steps, cutting the average refund time from 9 days to 5"
+     ],
+     "stack": [
+      "Operations",
+      "MS Office"
+     ],
+     "highlight": "mapped the returns process of an online store and cut refund time from 9 days to 5"
+    }
+   ],
+   "roles": [
+    {
+     "title": "Operations Intern",
+     "bullets": [
+      "Supported daily operations at a fulfilment centre handling 2,000 orders a day",
+      "Built dispatch and backlog reports in Excel and Google Sheets that the shift leads used every morning",
+      "Helped the team cut late shipments by 15% by flagging stuck orders before noon"
+     ],
+     "stack": [
+      "Operations",
+      "Excel",
+      "Google Sheets"
+     ],
+     "highlight": "built daily dispatch reports that helped the team cut late shipments by 15%"
+    },
+    {
+     "title": "Operations Executive",
+     "bullets": [
+      "Coordinate inbound and outbound for a packaging plant with 3 shifts",
+      "Keep stock and dispatch records in SAP accurate and reconcile them in Excel every week",
+      "Handle communication between production, stores and transporters to keep dispatches on time"
+     ],
+     "stack": [
+      "Operations",
+      "SAP",
+      "Excel",
+      "Communication"
+     ],
+     "highlight": "coordinated daily inbound and outbound for a plant and kept stock records in SAP accurate"
+    },
+    {
+     "title": "Supply Chain Executive",
+     "bullets": [
+      "Tracked purchase orders and supplier lead times for 150 raw materials",
+      "Did data analysis in Excel to set better reorder levels for slow and fast items",
+      "Helped reduce safety stock by 10% across the supply chain without causing stock-outs"
+     ],
+     "stack": [
+      "Operations",
+      "Excel",
+      "Data Analysis"
+     ],
+     "highlight": "analysed supplier lead times and helped reduce safety stock by 10% without stock-outs"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} who enjoys making everyday processes run smoothly, with hands-on work in {top3}.",
+     "Organised and detail-oriented {degree} {stage} who likes fixing the small delays that add up, most comfortable with {top3}.",
+     "{degree} {stage} who is happiest on the floor, finding out why things are late and fixing it, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for an entry-level role where I can improve how work gets done day to day.",
+     "Keen to join a growing company where I can learn the business from the ground up.",
+     "Open to coordinator and executive roles where I can take ownership early."
+    ]
+   }
+  },
+  "sales": {
+   "projects": [
+    {
+     "title": "Lead Generation Campaign for an Ed-tech Startup",
+     "kind": "Summer internship project",
+     "team": 1,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Built a list of 1,500 schools and coaching centres for an ed-tech startup's lead generation drive",
+      "Did 40+ calls a day of cold calling to principals and owners, and recorded every call outcome in the CRM",
+      "Generated 320 qualified leads in 6 weeks and booked 45 product demos for the senior team"
+     ],
+     "stack": [
+      "Lead Generation",
+      "Cold Calling",
+      "CRM"
+     ],
+     "highlight": "generated 320 qualified leads in 6 weeks and booked 45 product demos"
+    },
+    {
+     "title": "Market Study for a New Snack Brand",
+     "kind": "Academic project",
+     "team": 4,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Ran market research for a new snack brand with a survey of 200 shoppers and interviews with 50 shopkeepers",
+      "Analysed price, pack size and shelf placement preferences in Excel",
+      "Presented a launch plan with a clear recommendation on price; good communication with the founders got it adopted"
+     ],
+     "stack": [
+      "Product Research",
+      "Excel",
+      "Communication"
+     ],
+     "highlight": "surveyed 250 shopkeepers and shoppers and recommended a launch price that the founders adopted"
+    },
+    {
+     "title": "College Fest Sponsorship Drive",
+     "kind": "Live project",
+     "team": 6,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Led business development for the annual college fest with a team of 6, approaching 80 local and national brands",
+      "Prepared sponsorship decks and handled negotiation on packages, branding space and payment terms",
+      "Raised ₹4.2 lakh, 40% more than the previous year, and kept up regular communication with every sponsor"
+     ],
+     "stack": [
+      "Negotiation",
+      "Business Development",
+      "Communication"
+     ],
+     "highlight": "raised ₹4.2 lakh in sponsorships for the college fest, 40% more than the previous year"
+    },
+    {
+     "title": "Dealer Visit Programme",
+     "kind": "Summer internship project",
+     "team": 1,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Visited 60 paint dealers across 3 districts with the area manager to understand their needs and complaints",
+      "Pitched new product lines in Hindi and local languages, and handled first-round negotiation on schemes",
+      "Opened 9 new dealer accounts and added ₹6 lakh to the region's monthly sales"
+     ],
+     "stack": [
+      "Sales",
+      "Negotiation",
+      "Hindi Proficiency"
+     ],
+     "highlight": "visited 60 dealers in 8 weeks and opened 9 new accounts for a paint company"
+    },
+    {
+     "title": "CRM Clean-up and Pipeline Report",
+     "kind": "Live project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Removed duplicates and filled missing fields in 4,000 CRM records of a software company",
+      "Built a weekly pipeline report in Excel by stage, owner and expected closing month",
+      "Found 120 old leads from past lead generation drives worth calling again; 14 of them turned into meetings"
+     ],
+     "stack": [
+      "CRM",
+      "Excel",
+      "Lead Generation"
+     ],
+     "highlight": "cleaned 4,000 CRM records and built a pipeline report that the team now reviews every Monday"
+    }
+   ],
+   "roles": [
+    {
+     "title": "Business Development Intern",
+     "bullets": [
+      "Supported business development for a SaaS startup selling to clinics and pharmacies",
+      "Did 50+ calls a day of cold calling and kept every conversation and follow-up date in the CRM",
+      "Booked 38 product demos in 2 months, 7 of which turned into paying customers"
+     ],
+     "stack": [
+      "Business Development",
+      "Cold Calling",
+      "CRM"
+     ],
+     "highlight": "booked 38 demos in 2 months through cold calling and follow-ups"
+    },
+    {
+     "title": "Inside Sales Executive",
+     "bullets": [
+      "Handle inbound enquiries and outbound calls for a B2B software product in fluent English",
+      "Manage a pipeline of 120 accounts in the CRM and handle negotiation on plans and discounts",
+      "Met monthly targets in 8 of 9 months and closed the largest deal in my team"
+     ],
+     "stack": [
+      "Sales",
+      "CRM",
+      "Negotiation",
+      "English Proficiency",
+      "Cold Calling"
+     ],
+     "highlight": "met monthly targets for 8 of 9 months and closed the largest deal in my team"
+    },
+    {
+     "title": "Sales Intern",
+     "bullets": [
+      "Did field visits to shops and offices for a water purifier company",
+      "Ran lead generation at local events and tracked every lead in Excel",
+      "Brought in 85 new retail customers during the internship"
+     ],
+     "stack": [
+      "Sales",
+      "Lead Generation",
+      "Excel"
+     ],
+     "highlight": "brought in 85 new retail customers during a 2-month field internship"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "Energetic {degree} {stage} who enjoys meeting people and turning conversations into results, with hands-on work in {top3}.",
+     "{degree} {stage} who is comfortable picking up the phone and following up until there is a clear answer, most comfortable with {top3}.",
+     "Target-driven {degree} {stage} who keeps careful notes and never misses a follow-up, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for a growth-focused role with clear targets and room to grow quickly.",
+     "Keen to join a fast-growing company where results are rewarded.",
+     "Open to client-facing roles where I can build long-term relationships."
+    ]
+   }
+  },
+  "product": {
+   "projects": [
+    {
+     "title": "Redesign Proposal for a Food Delivery App's Reorder Flow",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Did product research with 15 regular users of a food delivery app to understand how they reorder",
+      "Found that most reorders were the same 3 dishes and that users found the old flow slow",
+      "Proposed a one-tap reorder flow, starting with wireframing on paper and then a clickable prototype in Figma",
+      "Tested the prototype with 8 users; 7 completed a reorder in under 10 seconds"
+     ],
+     "stack": [
+      "Product Research",
+      "Wireframing",
+      "Figma"
+     ],
+     "highlight": "interviewed 15 users and proposed a one-tap reorder flow, tested with a clickable prototype"
+    },
+    {
+     "title": "Product Requirements Document for a Hostel App",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Wrote product specifications for a hostel management app after user research with 120 residents and 4 wardens",
+      "Prioritised features by impact and effort and wrote clear acceptance criteria for each",
+      "Turned the document into 40 user stories in JIRA and tracked them through 3 sprints with the student developers"
+     ],
+     "stack": [
+      "Product Specifications",
+      "Product Research",
+      "JIRA"
+     ],
+     "highlight": "wrote the requirements for a hostel app and turned them into 40 user stories for the development team"
+    },
+    {
+     "title": "Feature Adoption Analysis",
+     "kind": "Summer internship project",
+     "team": 1,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Studied why a new 'saved carts' feature in a shopping app had only 6% weekly usage",
+      "Pulled usage data with SQL and checked user journeys in Google Analytics",
+      "The data analysis showed the feature was hidden behind 3 taps; moving it to the cart page lifted usage to 15%"
+     ],
+     "stack": [
+      "SQL",
+      "Data Analysis",
+      "Google Analytics"
+     ],
+     "highlight": "found why a new feature had low adoption and helped lift its weekly usage from 6% to 15%"
+    },
+    {
+     "title": "Competitor Teardown of Fitness Apps",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Did product research on 6 fitness apps, comparing first-run experience, pricing and 30 features",
+      "Recorded the comparison in Excel with screenshots and notes for each app",
+      "Found that none offered a simple plan for complete beginners and wrote a one-page product pitch around it"
+     ],
+     "stack": [
+      "Product Research",
+      "Excel"
+     ],
+     "highlight": "compared 6 fitness apps on 30 features and pricing and found a gap in plans for beginners"
+    }
+   ],
+   "roles": [
+    {
+     "title": "Product Intern",
+     "bullets": [
+      "Wrote product specifications for 3 features of a payments app, including edge cases and error messages",
+      "Ran sprint planning notes and kept the JIRA board up to date for an Agile team of 7",
+      "All 3 features shipped within the internship and one became the most used new feature of the quarter"
+     ],
+     "stack": [
+      "Product Specifications",
+      "Agile",
+      "JIRA"
+     ],
+     "highlight": "wrote specifications for 3 features of a payments app, all shipped within the internship"
+    },
+    {
+     "title": "Product Analyst Intern",
+     "bullets": [
+      "Wrote SQL queries for sign-ups, activation and retention of a language learning app",
+      "Built a weekly product health report in Excel that the founders now read every Monday",
+      "Did data analysis on a drop in day-7 retention and traced it to a broken reminder"
+     ],
+     "stack": [
+      "SQL",
+      "Data Analysis",
+      "Excel"
+     ],
+     "highlight": "built a weekly product health report that the founders now read every Monday"
+    },
+    {
+     "title": "Associate Product Manager",
+     "bullets": [
+      "Own the first-week experience of a B2B invoicing product, working in Agile sprints with 6 engineers and a designer",
+      "Run product research calls with new customers and write product specifications with clear success metrics",
+      "Led the launch of a new setup checklist, designed with the team in Figma, which improved first-week activation by 12%"
+     ],
+     "stack": [
+      "Product Research",
+      "Product Specifications",
+      "Agile",
+      "Figma"
+     ],
+     "highlight": "led the launch of a new setup checklist that improved first-week activation by 12%"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} who enjoys understanding users and turning their problems into clear product decisions, with hands-on work in {top3}.",
+     "Curious {degree} {stage} who asks why before what, most comfortable with {top3}.",
+     "{degree} {stage} who likes working between users, designers and engineers, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for an associate product manager or product analyst role where I can ship things users love.",
+     "Keen to join a product team that talks to users often and measures what it ships.",
+     "Open to entry-level product roles where I can learn from experienced product managers."
+    ]
+   }
+  },
+  "hr": {
+   "projects": [
+    {
+     "title": "Campus Hiring Drive Coordination",
+     "kind": "Summer internship project",
+     "team": 1,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Coordinated recruitment drives at 4 colleges for 26 trainee positions, from job posts to offer letters",
+      "Tracked 900 applicants through tests and interviews in Excel and scheduled 150 interviews",
+      "Kept clear communication with colleges and candidates, and all 26 positions were filled on time"
+     ],
+     "stack": [
+      "Recruitment",
+      "Excel",
+      "Communication"
+     ],
+     "highlight": "coordinated a campus hiring drive across 4 colleges that filled 26 trainee positions"
+    },
+    {
+     "title": "Employee Engagement Survey",
+     "kind": "Live project",
+     "team": 2,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Designed and ran an employee engagement survey for 220 staff of a manufacturing company",
+      "Did the data analysis in Google Sheets by department and tenure, keeping responses anonymous",
+      "Presented the 3 lowest-scoring areas to HR, which then started monthly team meetings and a training calendar"
+     ],
+     "stack": [
+      "HR Operations",
+      "Google Sheets",
+      "Data Analysis"
+     ],
+     "highlight": "ran an engagement survey of 220 employees and helped HR act on the 3 lowest-scoring areas"
+    },
+    {
+     "title": "New Joiner Onboarding Kit",
+     "kind": "Summer internship project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Created an onboarding kit for new joiners: welcome note, first-week plan, policy summary and contact list",
+      "Built the kit in MS Office templates so HR can update it in minutes",
+      "Cut the time new joiners needed to get set up from 3 days to 1, based on feedback from 20 joiners"
+     ],
+     "stack": [
+      "HR Operations",
+      "MS Office"
+     ],
+     "highlight": "built an onboarding kit that cut the time new joiners needed to get set up from 3 days to 1"
+    },
+    {
+     "title": "Attrition Study for a BPO",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Studied exit data of 300 employees at a BPO as part of an HR operations course project",
+      "Analysed reasons, tenure and team in Excel and interviewed 12 team leaders",
+      "Found that 60% of exits happened in the first 90 days and suggested a buddy programme; the findings were shared through a short communication to managers"
+     ],
+     "stack": [
+      "Excel",
+      "HR Operations",
+      "Communication"
+     ],
+     "highlight": "studied exit data of 300 employees and found that most early exits happened in the first 90 days"
+    }
+   ],
+   "roles": [
+    {
+     "title": "HR Intern",
+     "bullets": [
+      "Supported recruitment for customer-facing roles: screened 600 resumes and scheduled 120 interviews",
+      "Maintained employee records and helped with HR operations such as joining paperwork and leave records",
+      "Prepared offer letters and policy documents in MS Office"
+     ],
+     "stack": [
+      "Recruitment",
+      "HR Operations",
+      "MS Office"
+     ],
+     "highlight": "screened 600 resumes and scheduled 120 interviews in 2 months"
+    },
+    {
+     "title": "Talent Acquisition Intern",
+     "bullets": [
+      "Sourced candidates for 8 technical roles through job portals and LinkedIn",
+      "Did first-round phone screens and kept a clear tracker of every candidate in Excel",
+      "Kept candidates informed with timely communication; 5 of the 8 roles were filled during the internship"
+     ],
+     "stack": [
+      "Recruitment",
+      "Communication",
+      "Excel"
+     ],
+     "highlight": "sourced and screened candidates for 8 tech roles, leading to 5 hires"
+    },
+    {
+     "title": "HR Executive",
+     "bullets": [
+      "Handle HR operations for a company of 350 employees across 2 offices",
+      "Prepare monthly payroll inputs in Excel and run onboarding for every new joiner",
+      "Zero payroll errors in the last 6 months after adding a two-step check"
+     ],
+     "stack": [
+      "HR Operations",
+      "Excel"
+     ],
+     "highlight": "ran payroll inputs and onboarding for 350 employees with zero payroll errors for 6 months"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "People-focused {degree} {stage} who enjoys helping teams find and keep good people, with hands-on work in {top3}.",
+     "Organised {degree} {stage} who handles confidential information carefully and follows up on every detail, most comfortable with {top3}.",
+     "{degree} {stage} who likes making the employee experience smoother from the first call to the first day, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for an HR role in a growing company.",
+     "Keen to join a team that treats people well and wants processes that are fair and simple.",
+     "Open to entry-level HR roles where I can learn every part of the function."
+    ]
+   }
+  },
+  "finance": {
+   "projects": [
+    {
+     "title": "GST Return Preparation for a Small Business",
+     "kind": "Live project",
+     "team": 1,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Prepared monthly GST returns for a small electrical goods trader for 6 months",
+      "Recorded purchases and invoices in Tally and matched them with supplier filings",
+      "Found ₹38,000 of missed input tax credit and fixed the accounting entries behind it"
+     ],
+     "stack": [
+      "GST",
+      "Tally",
+      "Accounting"
+     ],
+     "highlight": "prepared 6 months of GST returns for a small trader and found ₹38,000 of missed input credit"
+    },
+    {
+     "title": "Financial Statement Analysis of Two FMCG Companies",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Compared 5 years of annual reports of two listed FMCG companies",
+      "Built ratio tables in Excel for margins, working capital, debt and return on equity",
+      "Used financial analysis to show that faster inventory turnover explained most of the difference in returns"
+     ],
+     "stack": [
+      "Financial Analysis",
+      "Excel"
+     ],
+     "highlight": "compared 5 years of results of two FMCG companies and explained why one earned higher returns"
+    },
+    {
+     "title": "Monthly Budget Tracker for a Coaching Centre",
+     "kind": "Live project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Built a monthly budget tracker in Excel for a coaching centre with 3 branches",
+      "Set up simple accounting categories and matched bank statements every month",
+      "Showed the owner where 18% of spending could be cut and summarised it in an MS Office report"
+     ],
+     "stack": [
+      "Excel",
+      "Accounting",
+      "MS Office"
+     ],
+     "highlight": "built a budget tracker that showed a coaching centre where 18% of its spending could be cut"
+    },
+    {
+     "title": "Loan Eligibility Calculator",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Built a loan calculator in Excel that works out EMI, total interest and eligibility from income and existing debts",
+      "Added basic risk management checks such as debt-to-income limits and a stress test for rate increases",
+      "Used it for a financial analysis of 3 common home loan offers for a classmate's family"
+     ],
+     "stack": [
+      "Excel",
+      "Financial Analysis",
+      "Risk Management"
+     ],
+     "highlight": "built a loan eligibility calculator with EMI, debt-to-income and risk checks"
+    }
+   ],
+   "roles": [
+    {
+     "title": "Accounts Intern",
+     "bullets": [
+      "Posted 1,500+ purchase, invoice and expense entries in Tally for a distributor",
+      "Helped with monthly accounting closing and bank reconciliation",
+      "Prepared data for GST returns and matched invoices with supplier statements"
+     ],
+     "stack": [
+      "Tally",
+      "Accounting",
+      "GST"
+     ],
+     "highlight": "posted 1,500+ entries in Tally and helped close the books on time for 3 months"
+    },
+    {
+     "title": "Finance Intern",
+     "bullets": [
+      "Built a monthly cost report in Excel for a mid-sized manufacturer",
+      "Did financial analysis of overheads by department and shared findings in MS Office reports",
+      "Management used the report to cut overheads by 7% over two quarters"
+     ],
+     "stack": [
+      "Financial Analysis",
+      "Excel",
+      "MS Office"
+     ],
+     "highlight": "built a monthly cost report that helped management cut overheads by 7%"
+    },
+    {
+     "title": "Accounts Executive",
+     "bullets": [
+      "Handle accounts payable for 120 vendors, including invoice checks and payment runs",
+      "Record entries in SAP and Tally and file GST returns on time every month",
+      "Prepare the monthly accounting reconciliation for the auditors"
+     ],
+     "stack": [
+      "Accounting",
+      "Tally",
+      "GST",
+      "SAP"
+     ],
+     "highlight": "handled accounts payable for 120 vendors and filed GST returns on time every month"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} who enjoys working with numbers and keeping records accurate, with hands-on work in {top3}.",
+     "Careful and organised {degree} {stage} who double-checks every figure, most comfortable with {top3}.",
+     "{degree} {stage} interested in how businesses earn and spend money, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for an accounts or finance role where accuracy and deadlines matter.",
+     "Keen to join a finance team where I can learn reporting, tax filing and audits.",
+     "Open to entry-level finance roles with room to grow."
+    ]
+   }
+  },
+  "design": {
+   "projects": [
+    {
+     "title": "Mobile Banking App Redesign",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Redesigned the money transfer flow of a mobile banking app as a UI/UX design case study",
+      "Started with product research: 10 user interviews and a review of 200 app store reviews",
+      "Moved from wireframing to a high-fidelity prototype in Figma with a small design system",
+      "Usability tests with 6 users showed the steps falling from 7 to 4 and fewer errors"
+     ],
+     "stack": [
+      "Figma",
+      "UI/UX Design",
+      "Wireframing",
+      "Product Research"
+     ],
+     "highlight": "redesigned a banking app's money transfer flow and cut its steps from 7 to 4 in usability tests"
+    },
+    {
+     "title": "Brand Identity for a Local Café",
+     "kind": "Freelance project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Designed a logo and colour palette for a new café in Adobe Illustrator",
+      "Created the menu, signage and packaging stickers, and edited product photos in Adobe Photoshop",
+      "Made 20 editable Instagram post templates in Canva so the owner can post without a designer"
+     ],
+     "stack": [
+      "Adobe Illustrator",
+      "Adobe Photoshop",
+      "Canva"
+     ],
+     "highlight": "designed the logo, menu and Instagram post templates for a café that opened with a consistent brand"
+    },
+    {
+     "title": "Campus Event App Design",
+     "kind": "Academic project",
+     "team": 3,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Designed a campus events app with discovery, registration and reminders in a team of 3",
+      "Led wireframing and user flows, then built the final screens and components in Figma",
+      "Won the best UI award at a college design sprint with 60 participants for this UI/UX design work"
+     ],
+     "stack": [
+      "Figma",
+      "Wireframing",
+      "UI/UX Design"
+     ],
+     "highlight": "designed a campus events app that won best UI at a college design sprint"
+    },
+    {
+     "title": "Promo Video for the College Fest",
+     "kind": "Live project",
+     "team": 2,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Did the video editing for a 60-second promo of the annual college fest from 3 hours of footage",
+      "Designed the title cards and posters in Adobe Photoshop and Canva",
+      "The video reached 40,000 views across college pages in the week before the fest"
+     ],
+     "stack": [
+      "Video Editing",
+      "Adobe Photoshop",
+      "Canva"
+     ],
+     "highlight": "edited the fest promo video that reached 40,000 views across college pages"
+    }
+   ],
+   "roles": [
+    {
+     "title": "UI/UX Design Intern",
+     "bullets": [
+      "Designed 18 screens of a clinic booking app in Figma, from wireframing to final UI",
+      "Ran quick usability checks with 5 users and improved the booking flow based on their feedback",
+      "Handed off specs and assets to developers and reviewed the built screens for UI/UX design accuracy"
+     ],
+     "stack": [
+      "Figma",
+      "UI/UX Design",
+      "Wireframing"
+     ],
+     "highlight": "designed 18 screens of a clinic booking app that went live with the next release"
+    },
+    {
+     "title": "Graphic Designer",
+     "bullets": [
+      "Create 40+ Instagram posts, banners and print designs a month for 6 client brands",
+      "Work mainly in Adobe Photoshop and Adobe Illustrator, keeping each brand consistent",
+      "Built Canva templates so clients can make quick edits themselves"
+     ],
+     "stack": [
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "Canva"
+     ],
+     "highlight": "created 40+ Instagram and print designs a month for 6 client brands"
+    },
+    {
+     "title": "Product Design Intern",
+     "bullets": [
+      "Did product research with new users of a learning app to find where they dropped off",
+      "Redesigned the first-run screens in Figma and tested two versions with real users",
+      "The new UI/UX design lifted completion of the first lesson by 11%"
+     ],
+     "stack": [
+      "Figma",
+      "Product Research",
+      "UI/UX Design"
+     ],
+     "highlight": "redesigned the first-run screens of a learning app and lifted completion of the first lesson by 11%"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} who enjoys designing simple, friendly screens, with hands-on work in {top3}.",
+     "{degree} {stage} who starts with users and ends with polished visuals, most comfortable with {top3}.",
+     "Visual thinker and {degree} {stage} who cares about every spacing and colour choice, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for a design role where I can work closely with users, product managers and developers.",
+     "Keen to join a team that tests designs with real users before shipping them.",
+     "Open to entry-level design roles where I can build a strong portfolio."
+    ]
+   }
+  },
+  "content": {
+   "projects": [
+    {
+     "title": "Tech Blog with 20 Articles",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 6,
+     "repo": null,
+     "bullets": [
+      "Did the blog writing for 20 long-form articles on beginner programming topics on my own site",
+      "Researched keywords for each article and applied basic SEO to titles, headings and links",
+      "The blog now gets about 3,000 visitors a month from search engines"
+     ],
+     "stack": [
+      "Content Writing",
+      "SEO"
+     ],
+     "highlight": "wrote 20 tech articles that bring in about 3,000 visitors a month from search"
+    },
+    {
+     "title": "Website Copy for a Startup",
+     "kind": "Freelance project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Rewrote the homepage, pricing and about pages of a small HR software startup",
+      "Kept the copywriting short and specific, focusing on the problems customers mentioned in calls",
+      "Demo requests rose by 30% in the month after the new content writing went live"
+     ],
+     "stack": [
+      "Content Writing"
+     ],
+     "highlight": "rewrote the website copy of a startup, after which its demo requests rose by 30%"
+    },
+    {
+     "title": "College Magazine Editing",
+     "kind": "Live project",
+     "team": 5,
+     "months": 4,
+     "repo": null,
+     "bullets": [
+      "Edited 35 articles for the annual college magazine as part of a 5-member editorial team",
+      "Set a style guide and shared templates in MS Office so contributors submitted cleaner drafts",
+      "Kept clear communication with writers and the printer, cutting production time from 10 weeks to 6"
+     ],
+     "stack": [
+      "MS Office",
+      "Communication"
+     ],
+     "highlight": "edited the college magazine and cut the production time from 10 weeks to 6"
+    },
+    {
+     "title": "Instagram Explainer Series",
+     "kind": "Personal project",
+     "team": 1,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Created a 30-post explainer series on personal finance basics for a new Instagram page",
+      "Did the content writing for every script and designed every carousel in Canva",
+      "Used simple social media marketing tactics such as weekly themes and collaborations to reach 4,500 followers"
+     ],
+     "stack": [
+      "Social Media Marketing",
+      "Canva",
+      "Content Writing"
+     ],
+     "highlight": "made a 30-post explainer series on personal finance that grew a new page to 4,500 followers"
+    }
+   ],
+   "roles": [
+    {
+     "title": "Content Writer Intern",
+     "bullets": [
+      "Did the content writing for 45 blog posts and guides for an online learning platform in fluent English",
+      "Followed SEO briefs for keywords, headings and internal links",
+      "12 of the articles reached the first page of search results within 3 months"
+     ],
+     "stack": [
+      "Content Writing",
+      "SEO",
+      "English Proficiency"
+     ],
+     "highlight": "wrote 45 blog posts and guides, 12 of which reached the first page of search results"
+    },
+    {
+     "title": "Copywriter Intern",
+     "bullets": [
+      "Wrote ad copy, captions and email subject lines for 5 consumer brands",
+      "Worked with the social media marketing team on monthly content calendars and Canva creatives",
+      "One copywriting test doubled the click-through rate of a festive campaign"
+     ],
+     "stack": [
+      "Content Writing",
+      "Social Media Marketing",
+      "Canva"
+     ],
+     "highlight": "wrote ad and social copy for 5 brands, with one campaign doubling its click-through rate"
+    },
+    {
+     "title": "Content Associate",
+     "bullets": [
+      "Plan the content writing for a fintech company's blog and newsletter",
+      "Do the editing for 30 pieces a month from writers and subject experts",
+      "Maintain the style guide and content calendar in MS Office"
+     ],
+     "stack": [
+      "Content Writing",
+      "MS Office"
+     ],
+     "highlight": "managed a calendar of 30 pieces a month and edited every piece before it went live"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} who loves explaining things clearly in writing, with hands-on work in {top3}.",
+     "{degree} {stage} who writes for readers first and search engines second, most comfortable with {top3}.",
+     "Curious {degree} {stage} who researches carefully and writes simply, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for a content role where my writing helps a brand earn trust.",
+     "Keen to join a team that values clear writing and measures what works.",
+     "Open to writer and editor roles where I can grow my range."
+    ]
+   }
+  },
+  "marketing": {
+   "projects": [
+    {
+     "title": "Instagram Growth for the College Fest",
+     "kind": "Live project",
+     "team": 3,
+     "months": 3,
+     "repo": null,
+     "bullets": [
+      "Ran social media marketing for the annual college fest with a team of 3",
+      "Planned a 3-month content calendar and designed posts and reels in Canva",
+      "Handled the content writing for captions and stories that grew the page from 1,200 to 9,000 followers"
+     ],
+     "stack": [
+      "Social Media Marketing",
+      "Canva",
+      "Content Writing"
+     ],
+     "highlight": "grew the college fest Instagram page from 1,200 to 9,000 followers in 3 months"
+    },
+    {
+     "title": "SEO Audit of a Local Business Website",
+     "kind": "Freelance project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Did an SEO audit of a dental clinic's website: page speed, titles, local listings and broken links",
+      "Set up Google Analytics goals for calls and appointment requests",
+      "Search traffic doubled in 3 months and the clinic started tracking digital marketing results for the first time"
+     ],
+     "stack": [
+      "SEO",
+      "Google Analytics",
+      "Digital Marketing"
+     ],
+     "highlight": "audited a clinic's website for SEO and doubled its search traffic in 3 months"
+    },
+    {
+     "title": "Email Campaign for an Online Store",
+     "kind": "Summer internship project",
+     "team": 1,
+     "months": 2,
+     "repo": null,
+     "bullets": [
+      "Planned an email marketing series for an online store's abandoned carts and inactive customers",
+      "Tested subject lines and timing, and tracked opens, clicks and orders in Excel",
+      "The campaign reached 12,000 customers and recovered ₹2.3 lakh in orders, a key digital marketing win for the quarter"
+     ],
+     "stack": [
+      "Email Marketing",
+      "Excel",
+      "Digital Marketing"
+     ],
+     "highlight": "ran an email campaign to 12,000 customers that recovered ₹2.3 lakh from abandoned carts"
+    },
+    {
+     "title": "Search Ads for a Coaching Institute",
+     "kind": "Live project",
+     "team": 1,
+     "months": 1,
+     "repo": null,
+     "bullets": [
+      "Ran Google Ads campaigns for a coaching institute's admissions season with a monthly budget of ₹40,000",
+      "Removed wasted keywords and tracked enquiries with Google Analytics",
+      "Cut the cost per enquiry by 35% in 4 weeks and reported results weekly in Excel"
+     ],
+     "stack": [
+      "SEM",
+      "Google Analytics",
+      "Excel"
+     ],
+     "highlight": "ran search ads for a coaching institute and cut the cost per enquiry by 35%"
+    }
+   ],
+   "roles": [
+    {
+     "title": "Digital Marketing Intern",
+     "bullets": [
+      "Worked on digital marketing for a home services startup in 3 cities",
+      "Fixed on-page SEO issues on 60 pages and helped launch 8 new city landing pages",
+      "Tracked results in Google Analytics; organic traffic rose by 40% in 3 months"
+     ],
+     "stack": [
+      "Digital Marketing",
+      "SEO",
+      "Google Analytics"
+     ],
+     "highlight": "helped lift organic traffic by 40% in 3 months through SEO fixes and new landing pages"
+    },
+    {
+     "title": "Social Media Intern",
+     "bullets": [
+      "Created 70+ posts and reels for 3 client brands as part of their social media marketing",
+      "Designed graphics in Canva and did basic video editing for reels",
+      "One reel crossed 200,000 views and brought 1,500 new followers to the brand"
+     ],
+     "stack": [
+      "Social Media Marketing",
+      "Canva",
+      "Video Editing"
+     ],
+     "highlight": "made 70+ posts and reels for 3 brands, with one reel crossing 200,000 views"
+    },
+    {
+     "title": "Marketing Associate",
+     "bullets": [
+      "Manage Google Ads campaigns and email marketing for a direct-to-consumer skincare brand",
+      "Plan monthly digital marketing budgets and report results to the founders",
+      "Grew repeat orders by 18% in two quarters through a new email journey"
+     ],
+     "stack": [
+      "Digital Marketing",
+      "Email Marketing",
+      "SEM"
+     ],
+     "highlight": "managed paid search and email for a D2C brand and grew repeat orders by 18%"
+    }
+   ],
+   "summary": {
+    "openers": [
+     "{degree} {stage} who enjoys building audiences and measuring what works, with hands-on work in {top3}.",
+     "Creative but numbers-minded {degree} {stage}, most comfortable with {top3}.",
+     "{degree} {stage} who likes testing ideas quickly and keeping the ones that work, with practical experience in {top3}."
+    ],
+    "goals": [
+     "Looking for a marketing role where I can own campaigns and their results.",
+     "Keen to join a brand that values creativity backed by data.",
+     "Open to entry-level marketing roles with room to learn every channel."
+    ]
+   }
+  }
+ },
+ "certifications": [
+  {
+   "name": "AWS Certified Cloud Practitioner",
+   "issuer": "Amazon Web Services",
+   "families": [
+    "backend",
+    "fullstack",
+    "devops",
+    "data_science"
+   ],
+   "stack": [
+    "AWS"
+   ]
+  },
+  {
+   "name": "Microsoft Certified: Azure Fundamentals (AZ-900)",
+   "issuer": "Microsoft",
+   "families": [
+    "devops",
+    "backend",
+    "support"
+   ],
+   "stack": [
+    "Azure"
+   ]
+  },
+  {
+   "name": "Google Cloud Digital Leader",
+   "issuer": "Google Cloud",
+   "families": [
+    "devops",
+    "data_science",
+    "data_analyst"
+   ],
+   "stack": [
+    "GCP"
+   ]
+  },
+  {
+   "name": "Programming, Data Structures and Algorithms using Python",
+   "issuer": "NPTEL (IIT Madras), Elite",
+   "families": [
+    "backend",
+    "fullstack",
+    "data_science",
+    "qa",
+    "frontend"
+   ],
+   "stack": [
+    "Python",
+    "DSA"
+   ]
+  },
+  {
+   "name": "Database Management Systems",
+   "issuer": "NPTEL, Elite + Silver",
+   "families": [
+    "backend",
+    "fullstack",
+    "data_analyst"
+   ],
+   "stack": [
+    "DBMS"
+   ]
+  },
+  {
+   "name": "Java Programming Masterclass",
+   "issuer": "Udemy",
+   "families": [
+    "backend",
+    "fullstack",
+    "qa",
+    "mobile"
+   ],
+   "stack": [
+    "Java"
+   ]
+  },
+  {
+   "name": "Meta Front-End Developer Professional Certificate",
+   "issuer": "Coursera",
+   "families": [
+    "frontend",
+    "fullstack"
+   ],
+   "stack": []
+  },
+  {
+   "name": "Machine Learning Specialization",
+   "issuer": "Coursera",
+   "families": [
+    "data_science"
+   ],
+   "stack": [
+    "Machine Learning"
+   ]
+  },
+  {
+   "name": "Deep Learning Specialization",
+   "issuer": "Coursera",
+   "families": [
+    "data_science"
+   ],
+   "stack": [
+    "Deep Learning"
+   ]
+  },
+  {
+   "name": "Google Data Analytics Professional Certificate",
+   "issuer": "Coursera (Google)",
+   "families": [
+    "data_analyst",
+    "product"
+   ],
+   "stack": [
+    "Data Analysis"
+   ]
+  },
+  {
+   "name": "Microsoft Power BI Data Analyst (PL-300)",
+   "issuer": "Microsoft",
+   "families": [
+    "data_analyst"
+   ],
+   "stack": [
+    "Power BI"
+   ]
+  },
+  {
+   "name": "ISTQB Certified Tester Foundation Level (CTFL)",
+   "issuer": "ISTQB",
+   "families": [
+    "qa"
+   ],
+   "stack": []
+  },
+  {
+   "name": "Selenium WebDriver with Java",
+   "issuer": "Udemy",
+   "families": [
+    "qa"
+   ],
+   "stack": [
+    "Selenium",
+    "Java"
+   ]
+  },
+  {
+   "name": "Docker and Kubernetes: The Complete Guide",
+   "issuer": "Udemy",
+   "families": [
+    "devops",
+    "backend"
+   ],
+   "stack": [
+    "Docker",
+    "Kubernetes"
+   ]
+  },
+  {
+   "name": "Red Hat Certified System Administrator (RHCSA)",
+   "issuer": "Red Hat",
+   "families": [
+    "devops",
+    "support"
+   ],
+   "stack": []
+  },
+  {
+   "name": "CompTIA Security+",
+   "issuer": "CompTIA",
+   "families": [
+    "devops",
+    "support"
+   ],
+   "stack": []
+  },
+  {
+   "name": "ServiceNow Certified System Administrator",
+   "issuer": "ServiceNow",
+   "families": [
+    "support"
+   ],
+   "stack": [
+    "ServiceNow"
+   ]
+  },
+  {
+   "name": "Associate Android Developer",
+   "issuer": "Google",
+   "families": [
+    "mobile"
+   ],
+   "stack": [
+    "Android"
+   ]
+  },
+  {
+   "name": "Google UX Design Professional Certificate",
+   "issuer": "Coursera (Google)",
+   "families": [
+    "design",
+    "product"
+   ],
+   "stack": [
+    "UI/UX Design"
+   ]
+  },
+  {
+   "name": "Google Digital Marketing & E-commerce Certificate",
+   "issuer": "Coursera (Google)",
+   "families": [
+    "marketing",
+    "content"
+   ],
+   "stack": [
+    "Digital Marketing"
+   ]
+  },
+  {
+   "name": "Google Analytics Certification",
+   "issuer": "Google Skillshop",
+   "families": [
+    "marketing",
+    "product"
+   ],
+   "stack": [
+    "Google Analytics"
+   ]
+  },
+  {
+   "name": "HubSpot Inbound Sales",
+   "issuer": "HubSpot Academy",
+   "families": [
+    "sales"
+   ],
+   "stack": [
+    "CRM",
+    "Sales"
+   ]
+  },
+  {
+   "name": "Tally Prime with GST",
+   "issuer": "Tally Education",
+   "families": [
+    "finance"
+   ],
+   "stack": [
+    "Tally",
+    "GST"
+   ]
+  },
+  {
+   "name": "Financial Modeling and Valuation Analyst (FMVA) - Foundations",
+   "issuer": "CFI",
+   "families": [
+    "finance"
+   ],
+   "stack": [
+    "Financial Analysis"
+   ]
+  },
+  {
+   "name": "Six Sigma Yellow Belt",
+   "issuer": "KPI Group",
+   "families": [
+    "operations"
+   ],
+   "stack": []
+  },
+  {
+   "name": "Cisco Certified Network Associate (CCNA)",
+   "issuer": "Cisco",
+   "families": [
+    "devops",
+    "operations",
+    "support"
+   ],
+   "stack": [
+    "CCNA"
+   ]
+  }
+ ],
+ "achievements": [
+  {
+   "text": "Finalist (top 10 of 180 teams), Smart India Hackathon internal round",
+   "families": [
+    "*"
+   ],
+   "stack": []
+  },
+  {
+   "text": "2nd place, 24-hour college hackathon on campus mobility, team of 4",
+   "families": [
+    "*"
+   ],
+   "stack": []
+  },
+  {
+   "text": "Solved 350+ problems on LeetCode; contest rating 1,650",
+   "families": [
+    "backend",
+    "fullstack",
+    "frontend",
+    "data_science",
+    "qa"
+   ],
+   "stack": []
+  },
+  {
+   "text": "Global rank 1,240 in a CodeChef Starters contest out of 22,000 participants",
+   "families": [
+    "backend",
+    "fullstack",
+    "data_science"
+   ],
+   "stack": []
+  },
+  {
+   "text": "Top 8% in a Kaggle playground competition on tabular regression",
+   "families": [
+    "data_science",
+    "data_analyst"
+   ],
+   "stack": []
+  },
+  {
+   "text": "Paper on student dropout prediction accepted at a national conference on computing (poster track)",
+   "families": [
+    "data_science",
+    "data_analyst"
+   ],
+   "stack": []
+  },
+  {
+   "text": "Merit scholarship for being in the top 5% of the branch in the second year",
+   "families": [
+    "*"
+   ],
+   "stack": []
+  },
+  {
+   "text": "Winner, inter-college case study competition on retail supply chains",
+   "families": [
+    "operations",
+    "product",
+    "sales",
+    "finance"
+   ],
+   "stack": []
+  },
+  {
+   "text": "Best UI award at a college design sprint with 60 participants",
+   "families": [
+    "design",
+    "frontend"
+   ],
+   "stack": []
+  },
+  {
+   "text": "Grew the college fest Instagram page from 1,200 to 9,000 followers in one season",
+   "families": [
+    "marketing",
+    "content"
+   ],
+   "stack": []
+  },
+  {
+   "text": "Contributed 3 merged pull requests to an open-source documentation tool",
+   "families": [
+    "backend",
+    "fullstack",
+    "frontend",
+    "devops"
+   ],
+   "stack": []
+  }
+ ],
+ "positions": [
+  "Technical Lead, college coding club: organised 12 workshops and 2 inter-college contests",
+  "Coordinator, annual technical fest: managed a team of 15 volunteers and 30 events",
+  "Student volunteer, Training and Placement Cell: scheduled 25 campus placement drives",
+  "Class representative for two years, acting as the link between 60 students and faculty",
+  "Core member, college entrepreneurship cell: ran a startup pitch event with 20 teams",
+  "Mentor for 10 first-year students in the peer-learning programme"
+ ],
+ "coursework": {
+  "cs": [
+   "Data Structures and Algorithms",
+   "Database Management Systems",
+   "Operating Systems",
+   "Computer Networks",
+   "Object-Oriented Programming",
+   "Software Engineering",
+   "Theory of Computation",
+   "Compiler Design"
+  ],
+  "business": [
+   "Financial Accounting",
+   "Marketing Management",
+   "Business Statistics",
+   "Organisational Behaviour",
+   "Operations Management",
+   "Business Communication"
+  ],
+  "commerce": [
+   "Financial Accounting",
+   "Cost Accounting",
+   "Income Tax and GST",
+   "Corporate Law",
+   "Business Economics"
+  ],
+  "arts": [
+   "Microeconomics",
+   "Indian Economy",
+   "Business Communication",
+   "Research Methods"
+  ]
+ },
+ "universities": [
+  {
+   "name": "Narmada Institute of Technology",
+   "city": "Vadodara"
+  },
+  {
+   "name": "Vindhya College of Engineering",
+   "city": "Indore"
+  },
+  {
+   "name": "Aravali Institute of Technology",
+   "city": "Jaipur"
+  },
+  {
+   "name": "Saraswati College of Engineering",
+   "city": "Pune"
+  },
+  {
+   "name": "Kaveri Institute of Technology",
+   "city": "Bengaluru"
+  },
+  {
+   "name": "Godavari Engineering College",
+   "city": "Hyderabad"
+  },
+  {
+   "name": "Sahyadri Institute of Technology",
+   "city": "Nashik"
+  },
+  {
+   "name": "Nilgiri College of Engineering",
+   "city": "Coimbatore"
+  },
+  {
+   "name": "Ganga Institute of Technology",
+   "city": "Lucknow"
+  },
+  {
+   "name": "Tapti Institute of Technology",
+   "city": "Surat"
+  },
+  {
+   "name": "Brahmaputra Institute of Engineering",
+   "city": "Guwahati"
+  },
+  {
+   "name": "Konark Institute of Technology",
+   "city": "Bhubaneswar"
+  },
+  {
+   "name": "Saraswati Institute of Management Studies",
+   "city": "Pune",
+   "business": true
+  },
+  {
+   "name": "Kaveri College of Commerce",
+   "city": "Chennai",
+   "business": true
+  },
+  {
+   "name": "Aravali School of Business",
+   "city": "Gurugram",
+   "business": true
+  },
+  {
+   "name": "Narmada College of Arts and Commerce",
+   "city": "Ahmedabad",
+   "business": true
+  }
+ ],
+ "school_boards": [
+  "CBSE",
+  "ICSE",
+  "GSEB",
+  "Maharashtra State Board",
+  "Karnataka State Board",
+  "UP Board",
+  "Tamil Nadu State Board"
+ ],
+ "bachelor_for_master": {
+  "M.Tech": [
+   [
+    "B.Tech",
+    "Computer Science"
+   ],
+   [
+    "B.E.",
+    "Computer Engineering"
+   ],
+   [
+    "B.Tech",
+    "Information Technology"
+   ]
+  ],
+  "MCA": [
+   [
+    "BCA",
+    ""
+   ],
+   [
+    "B.Sc",
+    "Computer Science"
+   ],
+   [
+    "B.Sc",
+    "IT"
+   ]
+  ],
+  "MBA": [
+   [
+    "BBA",
+    ""
+   ],
+   [
+    "B.Com",
+    ""
+   ],
+   [
+    "B.Tech",
+    "Mechanical Engineering"
+   ],
+   [
+    "BA",
+    "Economics"
+   ]
+  ]
+ }
+}

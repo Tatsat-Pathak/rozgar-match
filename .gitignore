@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+models/rozgar-ce/
+models/ce_oof_train.json
+.gradio/
+space_build/
+.pytest_cache/
+PROGRESS.md

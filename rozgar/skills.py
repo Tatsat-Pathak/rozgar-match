@@ -55,8 +55,18 @@ def is_list_line(line: str) -> bool:
     return len(_LIST_SEP.findall(line)) >= 2
 
 
+# web addresses: "github.com/neha" or "https://..." must not count as the skill Git, so they are blanked
+# (same length, so positions and the verbatim evidence line are unchanged)
+_URL = re.compile(r"https?://\S+|\b[\w.-]+\.(?:com|in|io|dev|org|me|app)(?:/\S*)?", re.I)
+
+
+def _mask_urls(line: str) -> str:
+    return _URL.sub(lambda m: " " * len(m.group()), line)
+
+
 def find_in_line(line: str) -> list[tuple[str, str]]:
     """Return (canonical, alias) pairs found in a single line."""
+    line = _mask_urls(line)
     found = []
     taken: list[tuple[int, int]] = []
     listy = is_list_line(line)
@@ -90,15 +100,43 @@ class ResumeSkills:
     unverified: list[str] = field(default_factory=list)   # skills seen only in a keyword dump
 
 
-STUFF_BLOCK_MIN = 25   # a block of list-like lines with >= 25 skill keywords is treated as a keyword dump
+STUFF_LINE_MIN = 18    # one line naming >= 18 skill keywords is a keyword dump
+STUFF_BLOCK_MIN = 40   # so is a block of consecutive list-like lines with >= 40 (a normal grouped skills section has 15-30)
+
+
+_BULLET = re.compile(r"^\s*(?:[•\u2022\u25cf\u25aa\-–*]|\(cid:\d+\))\s+")
+
+
+def _is_prose(line: str) -> bool:
+    """A wrapped sentence: long, mostly ordinary words, few skill names (a keyword dump is the opposite).
+    Lines with a 'Skills:' style prefix are never prose."""
+    words = line.split()
+    if len(words) < 10 or re.match(r"^\s*[A-Za-z &/]{2,30}:", line):
+        return False
+    parts = [p for p in re.split(r"[,;|•·]", line) if p.strip()]
+    mostly_phrases = sum(len(p.split()) <= 3 for p in parts) < 0.5 * len(parts)
+    sentence = bool(re.search(r"[a-z0-9%)]\. [A-Z]|\b(I|my|we|our)\b", line))   # a full stop mid-line, or first person
+    return (mostly_phrases or sentence) and len(find_in_line(line)) / len(words) < 0.3
 
 
 def _blocks(lines: list[str]) -> list[list[int]]:
     """Group consecutive list-like lines (a wrapped skills block) into blocks of line indices."""
     blocks, cur = [], []
     for i, l in enumerate(lines):
-        short_tail = len(l.split()) <= 6 and not l.rstrip().endswith(".") and find_in_line(l)
-        if is_list_line(l) or (cur and (len(find_in_line(l)) >= 3 or short_tail)):
+        if _BULLET.match(l):   # a bullet sentence (project / experience) is never part of a keyword block
+            if cur:
+                blocks.append(cur)
+            cur = []
+            continue
+        if _is_prose(l):        # a wrapped sentence (e.g. a summary) with a few commas is not a keyword list
+            if cur:
+                blocks.append(cur)
+            cur = []
+            continue
+        kws = find_in_line(l)
+        short_tail = len(l.split()) <= 6 and not l.rstrip().endswith(".") and kws
+        dense = len(kws) >= STUFF_LINE_MIN      # a run of keywords with no separators at all is still a list
+        if ((is_list_line(l) or dense) and kws) or (cur and (len(kws) >= 3 or short_tail)):
             cur.append(i)
         else:
             if cur:
@@ -119,17 +157,46 @@ def extract_resume_skills(lines: list[str]) -> ResumeSkills:
     stuffed: set[int] = set()
     for b in _blocks(clean):
         kw = [c for i in b for c, _ in found[i]]
-        if len(kw) >= STUFF_BLOCK_MIN or (len(kw) >= 8 and len(set(kw)) <= len(kw) / 2):
+        per_line = max(len(found[i]) for i in b)
+        if len(kw) >= STUFF_BLOCK_MIN or per_line >= STUFF_LINE_MIN or (len(kw) >= 8 and len(set(kw)) <= len(kw) / 2):
             stuffed.update(b)
             out.stuffing = True
             out.stuffing_reasons.append(f"a skills block lists {len(kw)} keywords ({len(set(kw))} distinct)")
 
-    # 2) evidence from normal lines; prefer a sentence (project / experience) over a skills list
-    for i, (line, f) in enumerate(zip(clean, found)):
+    # 2) a skill phrase split across two lines by PDF wrapping ("Data" / "Analysis", "React" / "Native"):
+    #    found on the joined pair, evidence is the two lines joined. The words it uses at the end of one line
+    #    and the start of the next are blanked before step 3, so a half ("React", "Operations") is not
+    #    counted again as a skill of its own.
+    split_hits: list[tuple[str, str, bool]] = []
+    masked = list(clean)
+    for i in range(len(clean) - 1):
+        if i in stuffed or i + 1 in stuffed:
+            continue
+        a, b = clean[i], clean[i + 1]
+        for canon, alias in find_in_line(a + " " + b):
+            # the phrase must really cross the line break; otherwise a word inside one line ("REST" in
+            # "Django REST Framework") could match only because the OTHER line made the pair look like a list
+            if alias.lower() in a.lower() or alias.lower() in b.lower():
+                continue
+            split_hits.append((canon, a + " " + b, not (is_list_line(a) or is_list_line(b))))
+            # blank the two halves (hyphens compared as spaces: "Object-" "Oriented" vs "object oriented")
+            words = alias.lower().replace("-", " ").split()
+            al, bl = a.lower().replace("-", " "), b.lower().replace("-", " ")
+            for k in range(1, len(words)):           # alias = words[:k] at the end of a + words[k:] at the start of b
+                head, tail = " ".join(words[:k]), " ".join(words[k:])
+                if al.rstrip(" ,;").endswith(head) and bl.lstrip(" ,;").startswith(tail):
+                    ea = al.rstrip(" ,;").rfind(head)
+                    sb = bl.find(tail)
+                    masked[i] = masked[i][:ea] + " " * (len(masked[i]) - ea)
+                    masked[i + 1] = " " * (sb + len(tail)) + masked[i + 1][sb + len(tail):]
+                    break
+
+    # 3) evidence from normal lines; prefer a sentence (project / experience) over a skills list
+    for i, line in enumerate(clean):
         if i in stuffed:
             continue
         ctx = not is_list_line(line)
-        for canon, _ in f:
+        for canon, _ in (find_in_line(masked[i]) if masked[i] != line else found[i]):
             hit = out.hits.get(canon)
             if hit is None:
                 out.hits[canon] = SkillHit(canon, line, ctx)
@@ -137,19 +204,19 @@ def extract_resume_skills(lines: list[str]) -> ResumeSkills:
                 hit.count += 1
                 if ctx and not hit.in_context:
                     hit.evidence, hit.in_context = line, True
-
-    # 3) a skill phrase split across two lines by PDF wrapping ("Data" / "Analysis");
-    #    only skills no single line contains; evidence is the two lines joined
-    for i in range(len(clean) - 1):
-        if i in stuffed or i + 1 in stuffed:
-            continue
-        a, b = clean[i], clean[i + 1]
-        for canon, _ in find_in_line(a + " " + b):
-            if canon not in out.hits:
-                out.hits[canon] = SkillHit(canon, a + " " + b, not (is_list_line(a) or is_list_line(b)))
+    for canon, ev, ctx in split_hits:
+        if canon not in out.hits:
+            out.hits[canon] = SkillHit(canon, ev, ctx)
+        else:
+            out.hits[canon].count += 1
 
     out.unverified = sorted({c for i in stuffed for c, _ in found[i]} - set(out.hits))
-    rep = [c for c, n in counts.items() if n >= 8]  # warning only; does not change matching
+    # warning only; does not change matching. Counted in keyword-style lines only: a real resume names its
+    # main skill in many sentences (an operations resume says "operations" a lot), which is not stuffing.
+    list_counts = Counter(c for l, f in zip(clean, found) if is_list_line(l) and not _is_prose(l) for c, _ in f)
+    in_one_line = {c for l, f in zip(clean, found) if is_list_line(l) and not _is_prose(l)
+                   for c, n in Counter(c for c, _ in f).items() if n >= 3}
+    rep = sorted(in_one_line | {c for c, n in list_counts.items() if n >= 10})
     if rep:
         out.stuffing = True
         out.stuffing_reasons.append("repeated many times: " + ", ".join(sorted(rep)[:5]))
@@ -159,10 +226,21 @@ def extract_resume_skills(lines: list[str]) -> ResumeSkills:
 _GOOD_TO_HAVE = re.compile(r"good to have|nice to have|preferred|bonus|plus\b|added advantage|not required", re.I)
 
 
+_REQUIREMENT_SECTION = re.compile(r"need|require|qualif|eligib|must have|who can apply|skills", re.I)
+
+
 def extract_jd_skills(jd) -> dict[str, str]:
-    """JD skills -> 'required' | 'good_to_have'. jd is a ParsedJD (see jd.py)."""
+    """JD skills -> 'required' | 'good_to_have'. jd is a ParsedJD (see jd.py).
+
+    Required = the JD's Skills field + requirement sections ("What you need", "Eligibility"...).
+    Good to have = "Good to have" sections or lines ("... is a plus").
+    Duties ("What you will do") and the company blurb are NOT read: they name tools the team uses,
+    not what a fresher must already know. Only if a JD has no Skills field and no requirement or
+    good-to-have section at all are all its sections read."""
     out: dict[str, str] = {}
-    for sec_name, lines in jd.sections.items():
+    keep = [k for k in jd.sections if _REQUIREMENT_SECTION.search(k) or _GOOD_TO_HAVE.search(k)]
+    sections = {k: jd.sections[k] for k in keep} if (keep or jd.facts_skills) else jd.sections
+    for sec_name, lines in sections.items():
         sec_nice = bool(_GOOD_TO_HAVE.search(sec_name))
         for line in lines:
             nice = sec_nice or bool(_GOOD_TO_HAVE.search(line))
@@ -181,6 +259,7 @@ def extract_jd_skills(jd) -> dict[str, str]:
         else:
             out[c] = "required"  # listed in the JD's own "Skills" fact => required
     return out
+
 
 # ---------------- Skills-field fallback ("open vocabulary") ----------------
 # The skill list can never contain every tool (Snowflake, MuleSoft, ABAP...). A JD's own Skills field
@@ -204,11 +283,16 @@ def open_vocab_item(item: str) -> str | None:
 
 def find_phrase(lines: list[str], phrase: str) -> str | None:
     """First resume line containing the phrase as whole words (any case); that line is the evidence."""
-    pat = _compile(phrase.lower())
+    if phrase.isupper() and len(phrase) <= 5:
+        # short acronym (CAN, ATE, UI, MES): exact case only, so "I can work" never counts as the skill CAN
+        pat = re.compile(_LEFT + re.escape(phrase) + _RIGHT_STRICT)
+    else:
+        pat = _compile(phrase.lower())
     for line in lines:
-        if line.strip() and pat.search(line):
+        if line.strip() and pat.search(_mask_urls(line)):
             return line.strip()
     return None
+
 
 def is_soft(skill: str) -> bool:
     return skill in SOFT_SKILLS

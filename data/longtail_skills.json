@@ -1,0 +1,670 @@
+{
+ "source": "Skills field of the training JDs only (data/splits_jd.json 'train')",
+ "n_training_jds": 183,
+ "n_skills": 91,
+ "by_family": {
+  "backend": [
+   {
+    "skill": "BigTable",
+    "n_jds": 1,
+    "jd_ids": [
+     354
+    ]
+   },
+   {
+    "skill": "ClickHouse",
+    "n_jds": 1,
+    "jd_ids": [
+     583
+    ]
+   },
+   {
+    "skill": "CloudSQL",
+    "n_jds": 1,
+    "jd_ids": [
+     354
+    ]
+   },
+   {
+    "skill": "DO-178B/C",
+    "n_jds": 1,
+    "jd_ids": [
+     659
+    ]
+   },
+   {
+    "skill": "DRF",
+    "n_jds": 1,
+    "jd_ids": [
+     297
+    ]
+   },
+   {
+    "skill": "EDA",
+    "n_jds": 1,
+    "jd_ids": [
+     302
+    ]
+   },
+   {
+    "skill": "gRPC",
+    "n_jds": 1,
+    "jd_ids": [
+     238
+    ]
+   },
+   {
+    "skill": "IBM DB2",
+    "n_jds": 1,
+    "jd_ids": [
+     614
+    ]
+   },
+   {
+    "skill": "IBM FileNet P8",
+    "n_jds": 1,
+    "jd_ids": [
+     614
+    ]
+   },
+   {
+    "skill": "JDBC",
+    "n_jds": 1,
+    "jd_ids": [
+     586
+    ]
+   },
+   {
+    "skill": "MATLAB",
+    "n_jds": 1,
+    "jd_ids": [
+     259
+    ]
+   },
+   {
+    "skill": "MISRA",
+    "n_jds": 1,
+    "jd_ids": [
+     659
+    ]
+   },
+   {
+    "skill": "REST Services",
+    "n_jds": 1,
+    "jd_ids": [
+     614
+    ]
+   },
+   {
+    "skill": "Spring MVC",
+    "n_jds": 1,
+    "jd_ids": [
+     467
+    ]
+   },
+   {
+    "skill": "UI",
+    "n_jds": 1,
+    "jd_ids": [
+     259
+    ]
+   },
+   {
+    "skill": "Windows OS",
+    "n_jds": 1,
+    "jd_ids": [
+     602
+    ]
+   }
+  ],
+  "data_analyst": [
+   {
+    "skill": "GHG Emissions",
+    "n_jds": 1,
+    "jd_ids": [
+     351
+    ]
+   },
+   {
+    "skill": "ITIL",
+    "n_jds": 1,
+    "jd_ids": [
+     607
+    ]
+   },
+   {
+    "skill": "ITSM",
+    "n_jds": 1,
+    "jd_ids": [
+     607
+    ]
+   },
+   {
+    "skill": "SAS",
+    "n_jds": 1,
+    "jd_ids": [
+     334
+    ]
+   },
+   {
+    "skill": "VBA",
+    "n_jds": 1,
+    "jd_ids": [
+     660
+    ]
+   },
+   {
+    "skill": "VBA Macros",
+    "n_jds": 1,
+    "jd_ids": [
+     401
+    ]
+   }
+  ],
+  "data_science": [
+   {
+    "skill": "API integrations",
+    "n_jds": 1,
+    "jd_ids": [
+     664
+    ]
+   },
+   {
+    "skill": "Google Colab",
+    "n_jds": 1,
+    "jd_ids": [
+     335
+    ]
+   },
+   {
+    "skill": "Google Vertex AI",
+    "n_jds": 1,
+    "jd_ids": [
+     609
+    ]
+   },
+   {
+    "skill": "GPT",
+    "n_jds": 1,
+    "jd_ids": [
+     664
+    ]
+   },
+   {
+    "skill": "LlamaIndex",
+    "n_jds": 1,
+    "jd_ids": [
+     637
+    ]
+   },
+   {
+    "skill": "n8n",
+    "n_jds": 1,
+    "jd_ids": [
+     664
+    ]
+   },
+   {
+    "skill": "OpenClaw",
+    "n_jds": 1,
+    "jd_ids": [
+     272
+    ]
+   },
+   {
+    "skill": "Voice AI",
+    "n_jds": 1,
+    "jd_ids": [
+     572
+    ]
+   }
+  ],
+  "design": [
+   {
+    "skill": "Adobe tools",
+    "n_jds": 1,
+    "jd_ids": [
+     468
+    ]
+   }
+  ],
+  "devops": [
+   {
+    "skill": "1Password",
+    "n_jds": 1,
+    "jd_ids": [
+     363
+    ]
+   },
+   {
+    "skill": "CrowdStrike",
+    "n_jds": 1,
+    "jd_ids": [
+     363
+    ]
+   },
+   {
+    "skill": "DHCP",
+    "n_jds": 1,
+    "jd_ids": [
+     364
+    ]
+   },
+   {
+    "skill": "DNS",
+    "n_jds": 1,
+    "jd_ids": [
+     364
+    ]
+   }
+  ],
+  "frontend": [
+   {
+    "skill": "Adobe Experience Manager",
+    "n_jds": 1,
+    "jd_ids": [
+     639
+    ]
+   },
+   {
+    "skill": "AI prompting",
+    "n_jds": 1,
+    "jd_ids": [
+     585
+    ]
+   },
+   {
+    "skill": "Browser DevTools",
+    "n_jds": 1,
+    "jd_ids": [
+     404
+    ]
+   },
+   {
+    "skill": "HDL",
+    "n_jds": 1,
+    "jd_ids": [
+     558
+    ]
+   },
+   {
+    "skill": "MobX",
+    "n_jds": 1,
+    "jd_ids": [
+     559
+    ]
+   },
+   {
+    "skill": "MS Outlook",
+    "n_jds": 1,
+    "jd_ids": [
+     639
+    ]
+   },
+   {
+    "skill": "RTL",
+    "n_jds": 1,
+    "jd_ids": [
+     558
+    ]
+   }
+  ],
+  "fullstack": [
+   {
+    "skill": "API Gateway",
+    "n_jds": 1,
+    "jd_ids": [
+     623
+    ]
+   },
+   {
+    "skill": "DocTypes",
+    "n_jds": 1,
+    "jd_ids": [
+     584
+    ]
+   },
+   {
+    "skill": "GDB",
+    "n_jds": 1,
+    "jd_ids": [
+     349
+    ]
+   },
+   {
+    "skill": "Lenel S2",
+    "n_jds": 1,
+    "jd_ids": [
+     624
+    ]
+   },
+   {
+    "skill": "NoSQL",
+    "n_jds": 1,
+    "jd_ids": [
+     418
+    ]
+   },
+   {
+    "skill": "SCSS",
+    "n_jds": 1,
+    "jd_ids": [
+     565
+    ]
+   },
+   {
+    "skill": "TMS",
+    "n_jds": 1,
+    "jd_ids": [
+     624
+    ]
+   },
+   {
+    "skill": "WebRTC",
+    "n_jds": 1,
+    "jd_ids": [
+     603
+    ]
+   },
+   {
+    "skill": "WinDbg",
+    "n_jds": 1,
+    "jd_ids": [
+     349
+    ]
+   }
+  ],
+  "mobile": [
+   {
+    "skill": "BLoC",
+    "n_jds": 1,
+    "jd_ids": [
+     567
+    ]
+   },
+   {
+    "skill": "XML",
+    "n_jds": 1,
+    "jd_ids": [
+     409
+    ]
+   }
+  ],
+  "operations": [
+   {
+    "skill": "4G to 5G",
+    "n_jds": 1,
+    "jd_ids": [
+     469
+    ]
+   },
+   {
+    "skill": "AGV",
+    "n_jds": 1,
+    "jd_ids": [
+     390
+    ]
+   },
+   {
+    "skill": "AMHS",
+    "n_jds": 1,
+    "jd_ids": [
+     390
+    ]
+   },
+   {
+    "skill": "ASRS",
+    "n_jds": 1,
+    "jd_ids": [
+     390
+    ]
+   },
+   {
+    "skill": "CCNA",
+    "n_jds": 1,
+    "jd_ids": [
+     469
+    ]
+   },
+   {
+    "skill": "CCNP",
+    "n_jds": 1,
+    "jd_ids": [
+     469
+    ]
+   },
+   {
+    "skill": "Loan IQ",
+    "n_jds": 1,
+    "jd_ids": [
+     413
+    ]
+   },
+   {
+    "skill": "LTE",
+    "n_jds": 1,
+    "jd_ids": [
+     469
+    ]
+   },
+   {
+    "skill": "OpenStack",
+    "n_jds": 1,
+    "jd_ids": [
+     469
+    ]
+   }
+  ],
+  "product": [
+   {
+    "skill": "AI models",
+    "n_jds": 1,
+    "jd_ids": [
+     348
+    ]
+   }
+  ],
+  "qa": [
+   {
+    "skill": "DevSecOps",
+    "n_jds": 1,
+    "jd_ids": [
+     344
+    ]
+   },
+   {
+    "skill": "Katalon Studio",
+    "n_jds": 1,
+    "jd_ids": [
+     278
+    ]
+   },
+   {
+    "skill": "Oracle APEX",
+    "n_jds": 1,
+    "jd_ids": [
+     645
+    ]
+   },
+   {
+    "skill": "RightNow Cloud Service",
+    "n_jds": 1,
+    "jd_ids": [
+     645
+    ]
+   },
+   {
+    "skill": "SDET",
+    "n_jds": 1,
+    "jd_ids": [
+     466
+    ]
+   },
+   {
+    "skill": "STLC",
+    "n_jds": 1,
+    "jd_ids": [
+     449
+    ]
+   }
+  ],
+  "sales": [
+   {
+    "skill": "CPQ",
+    "n_jds": 1,
+    "jd_ids": [
+     596
+    ]
+   },
+   {
+    "skill": "FactSet",
+    "n_jds": 1,
+    "jd_ids": [
+     622
+    ]
+   },
+   {
+    "skill": "Google Workspace",
+    "n_jds": 1,
+    "jd_ids": [
+     596
+    ]
+   },
+   {
+    "skill": "MES",
+    "n_jds": 1,
+    "jd_ids": [
+     299
+    ]
+   },
+   {
+    "skill": "Microsoft Exchange",
+    "n_jds": 1,
+    "jd_ids": [
+     289
+    ]
+   },
+   {
+    "skill": "O365",
+    "n_jds": 1,
+    "jd_ids": [
+     289
+    ]
+   },
+   {
+    "skill": "SaaS",
+    "n_jds": 1,
+    "jd_ids": [
+     304
+    ]
+   },
+   {
+    "skill": "SCADA",
+    "n_jds": 1,
+    "jd_ids": [
+     299
+    ]
+   },
+   {
+    "skill": "SharePoint",
+    "n_jds": 1,
+    "jd_ids": [
+     289
+    ]
+   }
+  ],
+  "support": [
+   {
+    "skill": "ATE",
+    "n_jds": 1,
+    "jd_ids": [
+     456
+    ]
+   },
+   {
+    "skill": "BMS",
+    "n_jds": 1,
+    "jd_ids": [
+     374
+    ]
+   },
+   {
+    "skill": "CAN",
+    "n_jds": 1,
+    "jd_ids": [
+     374
+    ]
+   },
+   {
+    "skill": "CISM",
+    "n_jds": 1,
+    "jd_ids": [
+     460
+    ]
+   },
+   {
+    "skill": "CMDB",
+    "n_jds": 1,
+    "jd_ids": [
+     648
+    ]
+   },
+   {
+    "skill": "eBPF",
+    "n_jds": 1,
+    "jd_ids": [
+     277
+    ]
+   },
+   {
+    "skill": "HRSD",
+    "n_jds": 1,
+    "jd_ids": [
+     648
+    ]
+   },
+   {
+    "skill": "IT Workflows",
+    "n_jds": 1,
+    "jd_ids": [
+     648
+    ]
+   },
+   {
+    "skill": "ITOM",
+    "n_jds": 1,
+    "jd_ids": [
+     648
+    ]
+   },
+   {
+    "skill": "PCB",
+    "n_jds": 1,
+    "jd_ids": [
+     374
+    ]
+   },
+   {
+    "skill": "PLM systems",
+    "n_jds": 1,
+    "jd_ids": [
+     392
+    ]
+   },
+   {
+    "skill": "SaaS support",
+    "n_jds": 1,
+    "jd_ids": [
+     650
+    ]
+   },
+   {
+    "skill": "ServiceNow",
+    "n_jds": 1,
+    "jd_ids": [
+     648
+    ]
+   }
+  ]
+ }
+}

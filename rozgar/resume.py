@@ -43,15 +43,31 @@ def _column_split(page) -> float | None:
     for wd in words:
         for b in range(int(wd["x0"] / w * 100), min(99, int(wd["x1"] / w * 100)) + 1):
             bins[b] += 1
-    best = None
-    for b in range(28, 72):
-        if bins[b] <= len(words) * 0.01:
-            left = sum(1 for wd in words if wd["x1"] < b / 100 * w)
-            right = sum(1 for wd in words if wd["x0"] > b / 100 * w)
-            if left > 0.15 * len(words) and right > 0.15 * len(words):
-                best = b / 100 * w
-                break
-    return best
+    
+    # the gutter is the WIDEST run of (almost) empty bins in the middle of the page; taking the first sparse
+    # bin instead can land inside the left column where its short lines end, and cut words in half
+    limit = len(words) * 0.01
+    runs, start = [], None
+    for b in range(28, 73):
+        if b < 72 and bins[b] <= limit:
+            start = b if start is None else start
+        elif start is not None:
+            runs.append((b - start, start, b - 1))
+            start = None
+    for _, a, z in sorted(runs, reverse=True):
+        # inside the run, put the cut where it crosses the fewest words and is farthest from any word edge
+        xs = [a / 100 * w + k for k in range(int((z + 1 - a) / 100 * w) + 1)]
+        def cost(x):
+            cross = sum(1 for wd in words if wd["x0"] < x < wd["x1"])
+            gap = min((abs(x - e) for wd in words for e in (wd["x0"], wd["x1"])), default=0)
+            return cross, -gap
+        x = min(xs, key=cost)
+        left = sum(1 for wd in words if wd["x1"] <= x)
+        right = sum(1 for wd in words if wd["x0"] >= x)
+        crossing = sum(1 for wd in words if wd["x0"] < x < wd["x1"])
+        if left > 0.15 * len(words) and right > 0.15 * len(words) and crossing <= limit:
+            return x
+    return None
 
 
 @dataclass
@@ -200,8 +216,11 @@ def join_wrapped(lines: list[str]) -> list[str]:
     """Re-join lines that a PDF column wrap split in the middle of a date range ("Sep'21 -" / "Nov'23")."""
     out: list[str] = []
     for l in lines:
-        if out and re.search(r"(-|–|—|\bto)\s*$", out[-1]):
+        
+        # the break can fall on either side of the dash: "Sep'21 -" / "Nov'23"  or  "| 10/2025" / "- 01/2026"
+        if out and (re.search(r"(-|–|—|\bto)\s*$", out[-1]) or (re.match(r"\s*(-|–|—|to\b)\s*\S", l) and re.search(r"\d{2,4}\s*$", out[-1]))):
             out[-1] = out[-1].rstrip() + " " + l.strip()
+        
         else:
             out.append(l)
     return out
@@ -216,17 +235,23 @@ def resume_facts(lines: list[str], ref: date = REF_DATE) -> ResumeFacts:
     exp_lines = secs.get("experience")
     cand = exp_lines if exp_lines else [l for k, ls in secs.items() if k not in ("education", "projects") for l in ls]
     ft, it = [], []
-    prev = ""
+    prev, prev2 = "", ""
     exp_heading_intern = False
     for line in cand:
         rs = ranges_in(line, ref)
         if rs and not (exp_lines is None and _EDU_WORDS.search(line)):
             prefix = line[:RANGE_RE.search(line).start()]
-            # look at the previous line only when this line is a wrapped continuation ("Labs | Jan'21 - Mar'21")
-            intern = bool(_INTERN.search(line) or (len(prefix.split()) <= 3 and _INTERN.search(prev)))
+            # look at the line(s) above only when this line is wrapped continuation ("Labs | Jan'21 - Mar'21"
+            # or a date on its own line). Two lines up only if the line above is the second half of a wrapped
+            # title (no "|") -- never a bullet of the previous ("mentored 2 interns ...").
+            above = prev
+            if "|" not in prev and "|" in prev2:
+                above = prev2 + " " + prev
+            intern = bool(_INTERN.search(line) or (len(prefix.split()) <= 3 and _INTERN.search(above)))
             (it if intern else ft).extend(rs)
             f.exp_evidence.append(line)
-        prev = line
+        prev2, prev = prev, line
+
     f.ft_months, f.intern_months = _months(ft), _months(it)
     m = _YEARS_TEXT.search(" ".join(secs.get("summary", []) + secs.get("header", [])))
     if m:

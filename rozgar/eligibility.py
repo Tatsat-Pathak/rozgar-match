@@ -54,6 +54,12 @@ def check_degree(jd: ParsedJD, r: ResumeFacts) -> tuple[str, str]:
     if not r.degrees:
         return "unclear", "The job asks for a degree, but your resume does not clearly show one."
     best = max(r.degrees, key=degree_level)
+    
+    from .taxonomy import LEVEL_RANK
+    if jd.degree_min_level and degree_level(best) >= LEVEL_RANK[jd.degree_min_level]:
+        # "Bachelor's in CS, B.Tech in CS..." -> any degree at that level is accepted
+        return "pass", f"Job needs a {jd.degree_min_level}'s degree; you have {best}."
+    
     if jd.degrees:
         if set(r.degrees) & set(jd.degrees):
             return "pass", f"Job accepts {', '.join(jd.degrees)}; you have {', '.join(set(r.degrees) & set(jd.degrees))}."

@@ -133,9 +133,14 @@ def parse_degree(lines: list[str]) -> tuple[list[str], str | None, str]:
         if _OPTIONAL.search(line):
             continue
         l = line.lower()
-        if re.search(r"any (graduate|degree|stream)|bachelor'?s degree|graduation (in any|required)|graduate in any", l):
+        bachelor = re.search(r"any (graduate|degree|stream)|bachelor'?s|graduation (in any|required)|graduate in any|"
+                             r"\bgraduate or post", l)
+        master = re.search(r"master'?s degree|post[- ]?graduat", l)
+        
+        if bachelor:   # "Bachelor's or Master's" / "Graduate or Post Graduate" -> a bachelor's is enough
             min_level, txt = "bachelor", line
-        if re.search(r"master'?s degree|post[- ]?graduat", l):
+
+        elif master and min_level != "bachelor":
             min_level, txt = "master", line
         d = degree_mentions(line)
         if d and re.search(r"degree|graduat|qualification|pursuing|completed|required|eligib|b\.|m\.|bca|mca|mba|bba", l):
@@ -173,13 +178,12 @@ def parse_jd_text(text: str, title: str = "", facts: dict | None = None,
     for name, ls in jd.sections.items():
         if re.search(r"eligib|requirement|what you need|qualification|who can apply|_top|skills", name):
             elig_lines.extend(ls)
-    exp_src = jd.facts.get("experience", "")
-    # an explicit requirement in the body wins over the Quick-facts value
-    lo, hi, et = parse_experience(" \n".join(elig_lines))
-    if lo is None or et == "fresher":
-        lo2, hi2, et2 = parse_experience(exp_src)
-        if lo2 is not None and (lo is None or et2 != "fresher"):
-            lo, hi, et = lo2, hi2, et2
+            
+    # the JD's own Experience field (Rozgar's summary) wins; requirement lines, then the body, are fallbacks.
+    # (Body text often mentions years in a "good to have" or duties line, e.g. "2 years of X is a plus".)
+    lo, hi, et = parse_experience(jd.facts.get("experience", ""))
+    if lo is None:
+        lo, hi, et = parse_experience(" \n".join(l for l in elig_lines if not _OPTIONAL.search(l)))
     if lo is None:
         # whole JD minus the site's generic FAQ ("Rozgar lists only entry-level roles (about 0-2 years)")
         body = "\n".join(l for k, ls in jd.sections.items() if not k.startswith("questions") for l in ls)

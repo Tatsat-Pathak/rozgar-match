@@ -1,0 +1,72 @@
+{
+ "train": {
+  "pairs": 1098,
+  "jds": 183,
+  "resumes": 150,
+  "verdicts": {
+   "apply": 194,
+   "skip": 708,
+   "tweak resume first": 196
+  },
+  "eligibility_fails": {
+   "experience": 235,
+   "batch": 40,
+   "degree": 52
+  },
+  "same_family_share": 0.51
+ },
+ "val": {
+  "pairs": 230,
+  "jds": 23,
+  "resumes": 50,
+  "verdicts": {
+   "skip": 141,
+   "tweak resume first": 57,
+   "apply": 32
+  },
+  "eligibility_fails": {
+   "experience": 46,
+   "degree": 2,
+   "batch": 7
+  },
+  "same_family_share": 0.49
+ },
+ "gold (suggested)": {
+  "pairs": 120,
+  "jds": 12,
+  "resumes": 60,
+  "verdicts": {
+   "apply": 19,
+   "skip": 83,
+   "tweak resume first": 18
+  },
+  "eligibility_fails": {
+   "experience": 36,
+   "degree": 4,
+   "batch": 11
+  },
+  "same_family_share": 0.51
+ },
+ "resume_split": {
+  "gold": 60,
+  "val": 50,
+  "train": 150
+ },
+ "what_if_cutoffs": {
+  "70/40": {
+   "apply": 163,
+   "skip": 982,
+   "tweak resume first": 303
+  },
+  "60/35": {
+   "apply": 245,
+   "skip": 932,
+   "tweak resume first": 271
+  },
+  "50/25": {
+   "apply": 381,
+   "skip": 767,
+   "tweak resume first": 300
+  }
+ }
+}

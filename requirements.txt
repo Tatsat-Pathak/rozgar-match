@@ -1,0 +1,9 @@
+# Hugging Face Space (CPU) runtime only
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.7
+transformers>=4.44
+scikit-learn>=1.4
+scipy>=1.11
+numpy>=1.26
+pdfplumber>=0.11
+gradio>=4.40

@@ -66,7 +66,7 @@ SKILLS: dict[str, list[str]] = {
     "Generative AI": ["generative ai", "genai", "gen ai", "llm", "llms", "large language models"],
     "RAG": ["rag", "retrieval augmented generation", "retrieval-augmented generation"],
     "LangChain": ["langchain"],
-    "TensorFlow": ["tensorflow", "tf", "keras"],
+    "TensorFlow": ["tensorflow", "keras"],
     "PyTorch": ["pytorch", "torch"],
     "scikit-learn": ["scikit-learn", "sklearn", "scikit learn"],
     "Pandas": ["pandas"],
