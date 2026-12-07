@@ -1,0 +1,38 @@
+{
+ "started": "2026-12-06T19:02:23.601445+00:00",
+ "user_agent": "RozgarMatch-take-home/1.0 (job-matching assignment for Rozgar; 1 request / 1.5 s)",
+ "delay_s": 1.5,
+ "status": {
+  "200": 231
+ },
+ "skipped": [
+  {
+   "url": "https://www.rozgarjobs.in/job/habit-gold-growth-intern-666",
+   "id": 666,
+   "reason": "states no skills or requirements"
+  },
+  {
+   "url": "https://www.rozgarjobs.in/job/apple-software-engineer-641",
+   "id": 641,
+   "reason": "states no skills or requirements"
+  },
+  {
+   "url": "https://www.rozgarjobs.in/job/meesho-trainee-recruitment-coordinator-437",
+   "id": 437,
+   "reason": "duplicate of 438"
+  },
+  {
+   "url": "https://www.rozgarjobs.in/job/bristlecone-associate-software-engineer-293",
+   "id": 293,
+   "reason": "states no skills or requirements"
+  },
+  {
+   "url": "https://www.rozgarjobs.in/job/electronic-arts-software-engineering-intern-241",
+   "id": 241,
+   "reason": "duplicate of 242"
+  }
+ ],
+ "source": "sitemap.xml (282 job urls)",
+ "finished": "2026-12-06T19:08:11.333422+00:00",
+ "n_jds": 230
+}

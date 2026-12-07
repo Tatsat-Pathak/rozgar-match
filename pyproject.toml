@@ -1,0 +1,33 @@
+[project]
+name = "rozgar-match"
+version = "0.1.0"
+description = "Should this fresher apply? Resume-JD matching with evidence, eligibility and calibrated verdicts."
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "torch>=2.7",
+  "transformers>=4.44",
+  "sentence-transformers>=3.0",
+  "scikit-learn>=1.4",
+  "scipy>=1.11",
+  "numpy>=1.26",
+  "pdfplumber>=0.11",
+  "reportlab>=4.0",
+  "requests>=2.31",
+  "beautifulsoup4>=4.12",
+  "gradio>=4.40",
+  "huggingface_hub>=0.24",
+  "accelerate>=0.33",
+  "pytest>=9.2.0",
+]
+
+# RTX 50-series (Blackwell, sm_120) needs CUDA 12.8 wheels of torch.
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[tool.setuptools]
+packages = ["rozgar"]

@@ -1,0 +1,3506 @@
+{
+ "seed": 2026,
+ "counts": {
+  "adversarial": 12,
+  "gold": 12,
+  "val": 23,
+  "train": 183
+ },
+ "groups_kept_together": [
+  [
+   334,
+   660
+  ],
+  [
+   409,
+   657
+  ],
+  [
+   636,
+   655,
+   656
+  ],
+  [
+   609,
+   647
+  ],
+  [
+   603,
+   642
+  ],
+  [
+   428,
+   640
+  ],
+  [
+   247,
+   639
+  ],
+  [
+   287,
+   347,
+   597,
+   633
+  ],
+  [
+   304,
+   626
+  ],
+  [
+   608,
+   625
+  ],
+  [
+   306,
+   615
+  ],
+  [
+   264,
+   595
+  ],
+  [
+   575,
+   576,
+   577
+  ],
+  [
+   237,
+   468
+  ],
+  [
+   413,
+   460
+  ],
+  [
+   440,
+   443
+  ],
+  [
+   404,
+   439
+  ],
+  [
+   420,
+   421
+  ],
+  [
+   315,
+   316
+  ],
+  [
+   227,
+   302
+  ],
+  [
+   266,
+   299,
+   301
+  ],
+  [
+   238,
+   239
+  ],
+  [
+   232,
+   233
+  ]
+ ],
+ "adversarial": [
+  397,
+  451,
+  458,
+  563,
+  575,
+  576,
+  577,
+  589,
+  643,
+  644,
+  667,
+  668
+ ],
+ "gold": [
+  319,
+  333,
+  361,
+  398,
+  461,
+  560,
+  573,
+  598,
+  619,
+  621,
+  638,
+  670
+ ],
+ "val": [
+  244,
+  245,
+  249,
+  250,
+  273,
+  306,
+  313,
+  317,
+  318,
+  376,
+  428,
+  453,
+  574,
+  605,
+  611,
+  615,
+  636,
+  640,
+  649,
+  654,
+  655,
+  656,
+  663
+ ],
+ "train": [
+  226,
+  227,
+  228,
+  229,
+  230,
+  232,
+  233,
+  237,
+  238,
+  239,
+  242,
+  243,
+  247,
+  254,
+  258,
+  259,
+  260,
+  262,
+  264,
+  266,
+  267,
+  269,
+  270,
+  271,
+  272,
+  275,
+  277,
+  278,
+  279,
+  284,
+  287,
+  288,
+  289,
+  297,
+  299,
+  301,
+  302,
+  304,
+  307,
+  312,
+  314,
+  315,
+  316,
+  320,
+  321,
+  322,
+  324,
+  325,
+  326,
+  329,
+  331,
+  332,
+  334,
+  335,
+  337,
+  339,
+  340,
+  342,
+  343,
+  344,
+  345,
+  347,
+  348,
+  349,
+  351,
+  354,
+  363,
+  364,
+  374,
+  375,
+  377,
+  378,
+  379,
+  381,
+  390,
+  392,
+  396,
+  399,
+  401,
+  404,
+  409,
+  411,
+  413,
+  414,
+  418,
+  419,
+  420,
+  421,
+  422,
+  424,
+  425,
+  426,
+  427,
+  429,
+  436,
+  438,
+  439,
+  440,
+  443,
+  444,
+  445,
+  447,
+  449,
+  452,
+  456,
+  460,
+  462,
+  465,
+  466,
+  467,
+  468,
+  469,
+  470,
+  471,
+  558,
+  559,
+  561,
+  565,
+  566,
+  567,
+  568,
+  569,
+  571,
+  572,
+  581,
+  583,
+  584,
+  585,
+  586,
+  587,
+  588,
+  590,
+  591,
+  595,
+  596,
+  597,
+  599,
+  600,
+  601,
+  602,
+  603,
+  604,
+  606,
+  607,
+  608,
+  609,
+  610,
+  614,
+  616,
+  618,
+  620,
+  622,
+  623,
+  624,
+  625,
+  626,
+  627,
+  628,
+  631,
+  632,
+  633,
+  634,
+  635,
+  637,
+  639,
+  642,
+  645,
+  646,
+  647,
+  648,
+  650,
+  651,
+  652,
+  657,
+  658,
+  659,
+  660,
+  661,
+  662,
+  664,
+  665,
+  669,
+  671
+ ],
+ "jd_info": {
+  "226": {
+   "id": 226,
+   "title": "SDET",
+   "company": "Falcon",
+   "family": "qa",
+   "n_skills": 12,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "227": {
+   "id": 227,
+   "title": "Software Engineer",
+   "company": "KLA",
+   "family": "fullstack",
+   "n_skills": 7,
+   "tags": [
+    "exp2y"
+   ],
+   "batches": [],
+   "experience": "2+ years",
+   "group_tags": [
+    "exp2y"
+   ]
+  },
+  "228": {
+   "id": 228,
+   "title": "Software Development Engineer I- Fullstack",
+   "company": "Purplle",
+   "family": "fullstack",
+   "n_skills": 14,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "229": {
+   "id": 229,
+   "title": "Backend Engineer",
+   "company": "Sysfort",
+   "family": "backend",
+   "n_skills": 6,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "230": {
+   "id": 230,
+   "title": "Technology Consulting – Intern – 2027",
+   "company": "PwC",
+   "family": "support",
+   "n_skills": 4,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "232": {
+   "id": 232,
+   "title": "Software Engineer Trainee - Power Platform",
+   "company": "Ansi Bytecode",
+   "family": "backend",
+   "n_skills": 10,
+   "tags": [
+    "batch"
+   ],
+   "batches": [
+    2026,
+    2027
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch"
+   ]
+  },
+  "233": {
+   "id": 233,
+   "title": "Software Engineer Trainee",
+   "company": "Ansi Bytecode",
+   "family": "backend",
+   "n_skills": 12,
+   "tags": [
+    "batch"
+   ],
+   "batches": [
+    2026,
+    2027
+   ],
+   "experience": "0-1 years"
+  },
+  "237": {
+   "id": 237,
+   "title": "Junior QA Analyst",
+   "company": "Webito Infotech",
+   "family": "qa",
+   "n_skills": 8,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years",
+   "group_tags": [
+    "exp1y",
+    "intern"
+   ]
+  },
+  "238": {
+   "id": 238,
+   "title": "Backend Interns",
+   "company": "TrueFoundry",
+   "family": "backend",
+   "n_skills": 7,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "239": {
+   "id": 239,
+   "title": "Frontend Intern",
+   "company": "TrueFoundry",
+   "family": "frontend",
+   "n_skills": 12,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years"
+  },
+  "242": {
+   "id": 242,
+   "title": "Software Engineering Intern",
+   "company": "Electronic Arts",
+   "family": "backend",
+   "n_skills": 17,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "243": {
+   "id": 243,
+   "title": "Associate Software Developer",
+   "company": "Delta Global Technology Hub",
+   "family": "backend",
+   "n_skills": 7,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "244": {
+   "id": 244,
+   "title": "Software Development Engineer 1-2",
+   "company": "WEX",
+   "family": "backend",
+   "n_skills": 13,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "245": {
+   "id": 245,
+   "title": "Member Of Technical Staff - Applied AI",
+   "company": "Pocket FM",
+   "family": "backend",
+   "n_skills": 20,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "247": {
+   "id": 247,
+   "title": "IT Customer Service New Associate",
+   "company": "Accenture",
+   "family": "support",
+   "n_skills": 2,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "249": {
+   "id": 249,
+   "title": "Frappe Developer",
+   "company": "Swayalgo Technologies",
+   "family": "frontend",
+   "n_skills": 14,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "250": {
+   "id": 250,
+   "title": "Platform Operations Engineer I",
+   "company": "Cloudepok",
+   "family": "devops",
+   "n_skills": 17,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "254": {
+   "id": 254,
+   "title": "Graduate Trainee – AI & ML Technologies",
+   "company": "CGI",
+   "family": "data_science",
+   "n_skills": 10,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "258": {
+   "id": 258,
+   "title": "Intern - Program Management | Collections",
+   "company": "Khatabook",
+   "family": "data_analyst",
+   "n_skills": 8,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "3+ months",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "259": {
+   "id": 259,
+   "title": "Bachelor's Intern in Engineering Development Group",
+   "company": "MathWorks",
+   "family": "backend",
+   "n_skills": 2,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "260": {
+   "id": 260,
+   "title": "AI Engineer – GenAI & Agentic AI",
+   "company": "Zentiti",
+   "family": "data_science",
+   "n_skills": 1,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "262": {
+   "id": 262,
+   "title": "Quant Intern - Options",
+   "company": "Futures First",
+   "family": "hr",
+   "n_skills": 2,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "264": {
+   "id": 264,
+   "title": "System Support Representative",
+   "company": "IBM",
+   "family": "support",
+   "n_skills": 3,
+   "tags": [],
+   "batches": [],
+   "experience": "0-0 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "266": {
+   "id": 266,
+   "title": "Software Engineering Intern",
+   "company": "GE Vernova",
+   "family": "backend",
+   "n_skills": 10,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "267": {
+   "id": 267,
+   "title": "Associate Software Engineer (Remote)",
+   "company": "CoalDev",
+   "family": "fullstack",
+   "n_skills": 2,
+   "tags": [
+    "remote"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "remote"
+   ]
+  },
+  "269": {
+   "id": 269,
+   "title": "Reference Data Management Representative",
+   "company": "Citi",
+   "family": "frontend",
+   "n_skills": 0,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "270": {
+   "id": 270,
+   "title": "Graduate Engineer Trainee",
+   "company": "Pentair",
+   "family": "operations",
+   "n_skills": 2,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "271": {
+   "id": 271,
+   "title": "Fresher Software Engineer",
+   "company": "ZINFI Technologies",
+   "family": "fullstack",
+   "n_skills": 4,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "272": {
+   "id": 272,
+   "title": "Intern - AI & Software Engineering",
+   "company": "Alehar",
+   "family": "data_science",
+   "n_skills": 3,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "273": {
+   "id": 273,
+   "title": "Associate Data Scientist",
+   "company": "TriNet",
+   "family": "data_science",
+   "n_skills": 7,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "275": {
+   "id": 275,
+   "title": "Internship | Data Analytics & Supply Chain Analyst | Machine Vision, IoT & ML Engineer",
+   "company": "Lenskart",
+   "family": "operations",
+   "n_skills": 4,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "277": {
+   "id": 277,
+   "title": "Intern / SDE1 / SDE2 / SDE3 / Tech Lead / Principal Arch",
+   "company": "Keploy",
+   "family": "support",
+   "n_skills": 7,
+   "tags": [
+    "exp2y",
+    "intern"
+   ],
+   "batches": [],
+   "experience": "2+ years",
+   "group_tags": [
+    "exp2y",
+    "intern"
+   ]
+  },
+  "278": {
+   "id": 278,
+   "title": "Associate QA Engineer",
+   "company": "Lemon Yellow",
+   "family": "qa",
+   "n_skills": 11,
+   "tags": [],
+   "batches": [],
+   "experience": "7-12 months",
+   "group_tags": []
+  },
+  "279": {
+   "id": 279,
+   "title": "Software Engineer",
+   "company": "Infinite Convergence Solutions",
+   "family": "fullstack",
+   "n_skills": 14,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "284": {
+   "id": 284,
+   "title": "Data Analyst",
+   "company": "Solenis",
+   "family": "data_analyst",
+   "n_skills": 11,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "287": {
+   "id": 287,
+   "title": "Software Dev Engineer I, Amazon University Talent Acquisition",
+   "company": "Amazon",
+   "family": "backend",
+   "n_skills": 7,
+   "tags": [
+    "batch"
+   ],
+   "batches": [
+    2025,
+    2026
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch",
+    "exp1y",
+    "intern"
+   ]
+  },
+  "288": {
+   "id": 288,
+   "title": "Software Engineer",
+   "company": "Akamai",
+   "family": "backend",
+   "n_skills": 13,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "289": {
+   "id": 289,
+   "title": "Campus-Beginner",
+   "company": "HCLTech",
+   "family": "sales",
+   "n_skills": 2,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "297": {
+   "id": 297,
+   "title": "Intern - Software Development Engineer (Backend)",
+   "company": "Interview Kickstart",
+   "family": "backend",
+   "n_skills": 10,
+   "tags": [
+    "intern",
+    "remote"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern",
+    "remote"
+   ]
+  },
+  "299": {
+   "id": 299,
+   "title": "Software Specialist - SCADA / Networking",
+   "company": "GE Vernova",
+   "family": "sales",
+   "n_skills": 3,
+   "tags": [],
+   "batches": [],
+   "experience": "0-3 years"
+  },
+  "301": {
+   "id": 301,
+   "title": "Digital Technology Intern",
+   "company": "GE Vernova",
+   "family": "support",
+   "n_skills": 5,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years"
+  },
+  "302": {
+   "id": 302,
+   "title": "Associate Technical Lead, Software Development",
+   "company": "KLA",
+   "family": "backend",
+   "n_skills": 7,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years"
+  },
+  "304": {
+   "id": 304,
+   "title": "Solutions Consultant",
+   "company": "Zycus",
+   "family": "sales",
+   "n_skills": 5,
+   "tags": [
+    "batch"
+   ],
+   "batches": [
+    2026
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch",
+    "intern"
+   ]
+  },
+  "306": {
+   "id": 306,
+   "title": "Senior Associate QA Engineer Software",
+   "company": "Light Wonder",
+   "family": "qa",
+   "n_skills": 4,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "307": {
+   "id": 307,
+   "title": "Senior Consultant - SAP",
+   "company": "Bristlecone",
+   "family": "backend",
+   "n_skills": 16,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "312": {
+   "id": 312,
+   "title": "Software Engineer Intern",
+   "company": "Beta Test Solutions",
+   "family": "devops",
+   "n_skills": 13,
+   "tags": [
+    "intern",
+    "remote"
+   ],
+   "batches": [],
+   "experience": "6+ months",
+   "group_tags": [
+    "intern",
+    "remote"
+   ]
+  },
+  "313": {
+   "id": 313,
+   "title": "Backend Intern",
+   "company": "Convin.AI",
+   "family": "backend",
+   "n_skills": 18,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "314": {
+   "id": 314,
+   "title": "AI Engineer",
+   "company": "Ternuvo AI",
+   "family": "data_science",
+   "n_skills": 9,
+   "tags": [
+    "exp1y",
+    "remote"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y",
+    "remote"
+   ]
+  },
+  "315": {
+   "id": 315,
+   "title": "Analyst",
+   "company": "Deloitte",
+   "family": "product",
+   "n_skills": 6,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "316": {
+   "id": 316,
+   "title": "Analyst | SAP MM",
+   "company": "Deloitte",
+   "family": "support",
+   "n_skills": 4,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-4 years"
+  },
+  "317": {
+   "id": 317,
+   "title": "SQL & Python Production Support Engineer",
+   "company": "Capco India",
+   "family": "devops",
+   "n_skills": 6,
+   "tags": [
+    "exp2y"
+   ],
+   "batches": [],
+   "experience": "2+ years",
+   "group_tags": [
+    "exp2y"
+   ]
+  },
+  "318": {
+   "id": 318,
+   "title": "Business Intelligence Intern",
+   "company": "Heavenly Secrets",
+   "family": "data_science",
+   "n_skills": 12,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "319": {
+   "id": 319,
+   "title": "Backend Engineer",
+   "company": "Auric AI",
+   "family": "backend",
+   "n_skills": 10,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "320": {
+   "id": 320,
+   "title": "Learn quickly and help raise the bar on automation practices, reliability, and developer experience",
+   "company": "Apple",
+   "family": "backend",
+   "n_skills": 15,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "321": {
+   "id": 321,
+   "title": "AI Agent Engineer",
+   "company": "Chef Pixel",
+   "family": "data_science",
+   "n_skills": 6,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "322": {
+   "id": 322,
+   "title": "Title: Software Engineer",
+   "company": "Commonwealth Bank",
+   "family": "fullstack",
+   "n_skills": 2,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "324": {
+   "id": 324,
+   "title": "Associate Software Engineer",
+   "company": "Franklin Templeton",
+   "family": "devops",
+   "n_skills": 10,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "325": {
+   "id": 325,
+   "title": "Full Stack Developer",
+   "company": "CRUX",
+   "family": "fullstack",
+   "n_skills": 29,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "326": {
+   "id": 326,
+   "title": "Junior Developer",
+   "company": "Team Everest",
+   "family": "frontend",
+   "n_skills": 15,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "329": {
+   "id": 329,
+   "title": "Python Developer Intern",
+   "company": "Crystal Tech Software Private Limited",
+   "family": "backend",
+   "n_skills": 4,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "331": {
+   "id": 331,
+   "title": "Various Roles",
+   "company": "Talent Connect",
+   "family": "data_science",
+   "n_skills": 6,
+   "tags": [
+    "batch"
+   ],
+   "batches": [
+    2024
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch"
+   ]
+  },
+  "332": {
+   "id": 332,
+   "title": "Associate AI Engineer",
+   "company": "ArkOne",
+   "family": "fullstack",
+   "n_skills": 8,
+   "tags": [
+    "remote"
+   ],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": [
+    "remote"
+   ]
+  },
+  "333": {
+   "id": 333,
+   "title": "Software Engineer - AI & Angular or React",
+   "company": "NiCE",
+   "family": "frontend",
+   "n_skills": 15,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "334": {
+   "id": 334,
+   "title": "Analyst",
+   "company": "IQVIA",
+   "family": "data_analyst",
+   "n_skills": 7,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "335": {
+   "id": 335,
+   "title": "Artificial Intelligence Intern",
+   "company": "Inspot IT",
+   "family": "data_science",
+   "n_skills": 4,
+   "tags": [
+    "intern",
+    "remote"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern",
+    "remote"
+   ]
+  },
+  "337": {
+   "id": 337,
+   "title": "ASSOCIATE ENGINEER L1",
+   "company": "Wipro",
+   "family": "devops",
+   "n_skills": 1,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "339": {
+   "id": 339,
+   "title": "Software Developer",
+   "company": "Jansoft Global",
+   "family": "fullstack",
+   "n_skills": 9,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "340": {
+   "id": 340,
+   "title": "Software Development Engineer I - Frontend",
+   "company": "Recrew",
+   "family": "frontend",
+   "n_skills": 13,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "342": {
+   "id": 342,
+   "title": "Software Engineer",
+   "company": "NOV",
+   "family": "fullstack",
+   "n_skills": 10,
+   "tags": [
+    "batch"
+   ],
+   "batches": [
+    2024
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch"
+   ]
+  },
+  "343": {
+   "id": 343,
+   "title": "Software Engineer 1 (Java Developer)",
+   "company": "Sophos",
+   "family": "backend",
+   "n_skills": 11,
+   "tags": [
+    "exp1y",
+    "remote"
+   ],
+   "batches": [],
+   "experience": "1-2 years",
+   "group_tags": [
+    "exp1y",
+    "remote"
+   ]
+  },
+  "344": {
+   "id": 344,
+   "title": "Engineer, Cybersecurity",
+   "company": "Nationwide",
+   "family": "qa",
+   "n_skills": 9,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "345": {
+   "id": 345,
+   "title": "Software Engr I",
+   "company": "Honeywell",
+   "family": "fullstack",
+   "n_skills": 7,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "347": {
+   "id": 347,
+   "title": "System Development Engineer I",
+   "company": "Amazon",
+   "family": "devops",
+   "n_skills": 10,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years"
+  },
+  "348": {
+   "id": 348,
+   "title": "Product Engineering Intern",
+   "company": "GoStudio.ai",
+   "family": "product",
+   "n_skills": 0,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "349": {
+   "id": 349,
+   "title": "Software Developer/Engineer",
+   "company": "Siemens",
+   "family": "fullstack",
+   "n_skills": 7,
+   "tags": [
+    "exp2y"
+   ],
+   "batches": [],
+   "experience": "2-4 years",
+   "group_tags": [
+    "exp2y"
+   ]
+  },
+  "351": {
+   "id": 351,
+   "title": "Senior Sustainability Data Analyst",
+   "company": "JLL",
+   "family": "data_analyst",
+   "n_skills": 1,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "354": {
+   "id": 354,
+   "title": "Junior/Associate Data Engineer",
+   "company": "Dexcom",
+   "family": "backend",
+   "n_skills": 7,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "361": {
+   "id": 361,
+   "title": "Software Engineering Intern",
+   "company": "InternDoor",
+   "family": "fullstack",
+   "n_skills": 6,
+   "tags": [
+    "batch",
+    "intern",
+    "remote"
+   ],
+   "batches": [
+    2026,
+    2027,
+    2028
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch",
+    "intern",
+    "remote"
+   ]
+  },
+  "363": {
+   "id": 363,
+   "title": "Associate Engineer, Enterprise Security",
+   "company": "Dow Jones",
+   "family": "devops",
+   "n_skills": 4,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "364": {
+   "id": 364,
+   "title": "Platform Engineer 1",
+   "company": "PhonePe",
+   "family": "devops",
+   "n_skills": 5,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "374": {
+   "id": 374,
+   "title": "Project Intern",
+   "company": "Vecmocon",
+   "family": "support",
+   "n_skills": 6,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "375": {
+   "id": 375,
+   "title": "Associate Software Engineer",
+   "company": "Agilon Health",
+   "family": "fullstack",
+   "n_skills": 23,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "376": {
+   "id": 376,
+   "title": "Java Developer - Software Development",
+   "company": "JANHA CONSULTING SERVICES",
+   "family": "fullstack",
+   "n_skills": 6,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "377": {
+   "id": 377,
+   "title": "Graduate Software Engineer – Trainee (Full-Stack & AI Engineering)",
+   "company": "SyncSaS Technologies",
+   "family": "fullstack",
+   "n_skills": 20,
+   "tags": [
+    "remote"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "remote"
+   ]
+  },
+  "378": {
+   "id": 378,
+   "title": "React.js Developer",
+   "company": "CloudLIMS",
+   "family": "frontend",
+   "n_skills": 17,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "12-18 months",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "379": {
+   "id": 379,
+   "title": "Associate Software Engineer - Flow Development",
+   "company": "Arm",
+   "family": "backend",
+   "n_skills": 9,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "381": {
+   "id": 381,
+   "title": "Software Engineering Intern",
+   "company": "Udyaibase",
+   "family": "fullstack",
+   "n_skills": 15,
+   "tags": [
+    "intern",
+    "remote"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern",
+    "remote"
+   ]
+  },
+  "390": {
+   "id": 390,
+   "title": "Graduate Engineering Technician",
+   "company": "Micron Technology",
+   "family": "operations",
+   "n_skills": 1,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "392": {
+   "id": 392,
+   "title": "Apprentice - IT Development Program",
+   "company": "Eaton",
+   "family": "support",
+   "n_skills": 4,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "396": {
+   "id": 396,
+   "title": "Analyst - ENR (Full Stack Developer) CoE",
+   "company": "Bain & Company",
+   "family": "backend",
+   "n_skills": 22,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "397": {
+   "id": 397,
+   "title": "Software Engineer - Backend Services",
+   "company": "Truveta",
+   "family": "backend",
+   "n_skills": 12,
+   "tags": [
+    "exp2y"
+   ],
+   "batches": [],
+   "experience": "2+ years",
+   "group_tags": [
+    "exp2y"
+   ]
+  },
+  "398": {
+   "id": 398,
+   "title": "Associate Consultant",
+   "company": "NTT DATA",
+   "family": "data_analyst",
+   "n_skills": 4,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "399": {
+   "id": 399,
+   "title": "Software Developer",
+   "company": "eLitmus",
+   "family": "fullstack",
+   "n_skills": 2,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "401": {
+   "id": 401,
+   "title": "Analyst, Domain Analytics, SCM 5B",
+   "company": "Genpact",
+   "family": "data_analyst",
+   "n_skills": 8,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "404": {
+   "id": 404,
+   "title": "Frontend Engineer - Internship",
+   "company": "Certa",
+   "family": "frontend",
+   "n_skills": 4,
+   "tags": [
+    "intern",
+    "remote"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "exp1y",
+    "intern",
+    "remote"
+   ]
+  },
+  "409": {
+   "id": 409,
+   "title": "Android Developer",
+   "company": "SaneForce",
+   "family": "mobile",
+   "n_skills": 10,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "411": {
+   "id": 411,
+   "title": "Frontend Developer (React.js / Angular)",
+   "company": "Serville",
+   "family": "frontend",
+   "n_skills": 13,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "413": {
+   "id": 413,
+   "title": "Apprentice",
+   "company": "Deutsche Bank",
+   "family": "operations",
+   "n_skills": 4,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "414": {
+   "id": 414,
+   "title": "Business Analyst",
+   "company": "Aramaya",
+   "family": "data_analyst",
+   "n_skills": 6,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-4 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "418": {
+   "id": 418,
+   "title": "Software Developer Trainee",
+   "company": "Logiology",
+   "family": "fullstack",
+   "n_skills": 2,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "419": {
+   "id": 419,
+   "title": "AI Intern",
+   "company": "Datasutram",
+   "family": "data_science",
+   "n_skills": 2,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "420": {
+   "id": 420,
+   "title": "QA - ATP",
+   "company": "Capco",
+   "family": "qa",
+   "n_skills": 7,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "421": {
+   "id": 421,
+   "title": "Incident Management Specialist",
+   "company": "Capco",
+   "family": "operations",
+   "n_skills": 2,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years"
+  },
+  "422": {
+   "id": 422,
+   "title": "Associate SDE",
+   "company": "Hevo Data",
+   "family": "backend",
+   "n_skills": 8,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "424": {
+   "id": 424,
+   "title": "Technical Content Associate",
+   "company": "Xometry",
+   "family": "content",
+   "n_skills": 1,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "425": {
+   "id": 425,
+   "title": "Internal Auditor",
+   "company": "Arista Networks",
+   "family": "operations",
+   "n_skills": 6,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "426": {
+   "id": 426,
+   "title": "General Accountant",
+   "company": "Glean",
+   "family": "finance",
+   "n_skills": 3,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "427": {
+   "id": 427,
+   "title": "Data Scientist",
+   "company": "Sigmoid",
+   "family": "data_science",
+   "n_skills": 13,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "428": {
+   "id": 428,
+   "title": "Software Engineer (UI) - Winter Intern",
+   "company": "Rubrik",
+   "family": "fullstack",
+   "n_skills": 8,
+   "tags": [
+    "batch",
+    "intern"
+   ],
+   "batches": [
+    2027
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch",
+    "exp2y",
+    "intern"
+   ]
+  },
+  "429": {
+   "id": 429,
+   "title": "Brand Reputation Associate",
+   "company": "Ethos Life",
+   "family": "support",
+   "n_skills": 3,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "436": {
+   "id": 436,
+   "title": "Data Analyst (Fresher)",
+   "company": "SphinxHire",
+   "family": "data_analyst",
+   "n_skills": 12,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "438": {
+   "id": 438,
+   "title": "Trainee - Recruitment Coordinator",
+   "company": "Meesho",
+   "family": "hr",
+   "n_skills": 2,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "439": {
+   "id": 439,
+   "title": "Solution Engineer - Post Implementation",
+   "company": "Certa",
+   "family": "backend",
+   "n_skills": 2,
+   "tags": [
+    "exp1y",
+    "remote"
+   ],
+   "batches": [],
+   "experience": "1-3 years"
+  },
+  "440": {
+   "id": 440,
+   "title": "Engineer / Executive Engineering Change Management & Project Co-ordination",
+   "company": "Bosch",
+   "family": "sales",
+   "n_skills": 1,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "443": {
+   "id": 443,
+   "title": "System integration exhaust treatment",
+   "company": "Bosch",
+   "family": "frontend",
+   "n_skills": 0,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years"
+  },
+  "444": {
+   "id": 444,
+   "title": "GSOC Analyst",
+   "company": "Vultr",
+   "family": "operations",
+   "n_skills": 2,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "445": {
+   "id": 445,
+   "title": "Customer Support Associate- Paytm Money",
+   "company": "Paytm",
+   "family": "support",
+   "n_skills": 5,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "447": {
+   "id": 447,
+   "title": "Associate- Customer Success",
+   "company": "Dozee",
+   "family": "support",
+   "n_skills": 3,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "449": {
+   "id": 449,
+   "title": "QA Engineer",
+   "company": "Epic",
+   "family": "qa",
+   "n_skills": 13,
+   "tags": [
+    "exp1y",
+    "remote"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y",
+    "remote"
+   ]
+  },
+  "451": {
+   "id": 451,
+   "title": "Software Engineer - Full Stack Developer",
+   "company": "Stryker",
+   "family": "fullstack",
+   "n_skills": 13,
+   "tags": [
+    "exp2y"
+   ],
+   "batches": [],
+   "experience": "2+ years",
+   "group_tags": [
+    "exp2y"
+   ]
+  },
+  "452": {
+   "id": 452,
+   "title": "Data Engineer",
+   "company": "P&G",
+   "family": "backend",
+   "n_skills": 11,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "453": {
+   "id": 453,
+   "title": "Software Engineer, Intern",
+   "company": "Wayground",
+   "family": "fullstack",
+   "n_skills": 6,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "456": {
+   "id": 456,
+   "title": "Digital Validation/AVV Engineer",
+   "company": "Texas Instruments",
+   "family": "support",
+   "n_skills": 2,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "458": {
+   "id": 458,
+   "title": "Graduate Engineer Trainee – Software Development",
+   "company": "Ideas to Impacts",
+   "family": "backend",
+   "n_skills": 17,
+   "tags": [
+    "batch"
+   ],
+   "batches": [
+    2025,
+    2026
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch"
+   ]
+  },
+  "460": {
+   "id": 460,
+   "title": "Information Security Analyst",
+   "company": "Deutsche Bank",
+   "family": "support",
+   "n_skills": 3,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years"
+  },
+  "461": {
+   "id": 461,
+   "title": "Content - Intern",
+   "company": "Groww",
+   "family": "content",
+   "n_skills": 4,
+   "tags": [
+    "exp1y",
+    "intern"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y",
+    "intern"
+   ]
+  },
+  "462": {
+   "id": 462,
+   "title": "Frontend Developer (Fresher)",
+   "company": "Rayon",
+   "family": "frontend",
+   "n_skills": 4,
+   "tags": [
+    "batch",
+    "intern"
+   ],
+   "batches": [
+    2024,
+    2025,
+    2026
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch",
+    "intern"
+   ]
+  },
+  "465": {
+   "id": 465,
+   "title": "Analyst",
+   "company": "EXL",
+   "family": "data_analyst",
+   "n_skills": 6,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "466": {
+   "id": 466,
+   "title": "Junior Software Test Engineer",
+   "company": "UniAthena",
+   "family": "qa",
+   "n_skills": 7,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "467": {
+   "id": 467,
+   "title": "Associate Software Engineer",
+   "company": "ACI Worldwide",
+   "family": "backend",
+   "n_skills": 18,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "468": {
+   "id": 468,
+   "title": "Product Design Intern",
+   "company": "Webito Infotech",
+   "family": "design",
+   "n_skills": 8,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years"
+  },
+  "469": {
+   "id": 469,
+   "title": "Engr I-Ntwk Operations",
+   "company": "Verizon",
+   "family": "operations",
+   "n_skills": 4,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "470": {
+   "id": 470,
+   "title": "Product Intern - CX",
+   "company": "Upstox",
+   "family": "product",
+   "n_skills": 7,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "471": {
+   "id": 471,
+   "title": "Software Engineering Intern",
+   "company": "Blink22",
+   "family": "fullstack",
+   "n_skills": 1,
+   "tags": [
+    "batch",
+    "intern"
+   ],
+   "batches": [
+    2027
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch",
+    "intern"
+   ]
+  },
+  "558": {
+   "id": 558,
+   "title": "Formal Verification Engineer",
+   "company": "NVIDIA",
+   "family": "frontend",
+   "n_skills": 0,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "559": {
+   "id": 559,
+   "title": "React Native Engineer",
+   "company": "Seventh Triangle",
+   "family": "frontend",
+   "n_skills": 11,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "560": {
+   "id": 560,
+   "title": "AI Researchers - 2027 Batch",
+   "company": "NK Securities Research",
+   "family": "data_science",
+   "n_skills": 10,
+   "tags": [
+    "batch"
+   ],
+   "batches": [
+    2027
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch"
+   ]
+  },
+  "561": {
+   "id": 561,
+   "title": "Cognition Assessment",
+   "company": "YE Stack",
+   "family": "frontend",
+   "n_skills": 0,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "563": {
+   "id": 563,
+   "title": "Associate Engineer",
+   "company": "Brillio",
+   "family": "backend",
+   "n_skills": 25,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "565": {
+   "id": 565,
+   "title": "Software Engineer",
+   "company": "Ranosys",
+   "family": "fullstack",
+   "n_skills": 9,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "566": {
+   "id": 566,
+   "title": "Software Engineer",
+   "company": "PayPal",
+   "family": "fullstack",
+   "n_skills": 1,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "567": {
+   "id": 567,
+   "title": "SDE I Flutter",
+   "company": "Refyne",
+   "family": "mobile",
+   "n_skills": 6,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "568": {
+   "id": 568,
+   "title": "Junior AI Platform Engineer",
+   "company": "Crowe",
+   "family": "backend",
+   "n_skills": 24,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "569": {
+   "id": 569,
+   "title": "Software Engineer",
+   "company": "Docusign",
+   "family": "fullstack",
+   "n_skills": 9,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "571": {
+   "id": 571,
+   "title": "Software Engineer",
+   "company": "ServiceNow",
+   "family": "fullstack",
+   "n_skills": 8,
+   "tags": [
+    "exp2y"
+   ],
+   "batches": [],
+   "experience": "2-5 years",
+   "group_tags": [
+    "exp2y"
+   ]
+  },
+  "572": {
+   "id": 572,
+   "title": "Agentic AI Engineer",
+   "company": "Anaxee Digital Runners",
+   "family": "data_science",
+   "n_skills": 6,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-4 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "573": {
+   "id": 573,
+   "title": "QA Engineer (Automation/AI Testing)",
+   "company": "Accellor",
+   "family": "qa",
+   "n_skills": 11,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "574": {
+   "id": 574,
+   "title": "IT Intern",
+   "company": "HB+",
+   "family": "fullstack",
+   "n_skills": 11,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "575": {
+   "id": 575,
+   "title": "Backend Engineer",
+   "company": "The Alter Office",
+   "family": "backend",
+   "n_skills": 16,
+   "tags": [
+    "exp2y"
+   ],
+   "batches": [],
+   "experience": "2-4 years",
+   "group_tags": [
+    "exp1y",
+    "exp2y",
+    "intern"
+   ]
+  },
+  "576": {
+   "id": 576,
+   "title": "Associate Backend Engineer",
+   "company": "The Alter Office",
+   "family": "backend",
+   "n_skills": 18,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years"
+  },
+  "577": {
+   "id": 577,
+   "title": "SDE Intern",
+   "company": "The Alter Office",
+   "family": "fullstack",
+   "n_skills": 16,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years"
+  },
+  "581": {
+   "id": 581,
+   "title": "Analyst, Expert Services",
+   "company": "Kroll",
+   "family": "support",
+   "n_skills": 4,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "583": {
+   "id": 583,
+   "title": "Backend Engineer - API Team",
+   "company": "Sarvam",
+   "family": "backend",
+   "n_skills": 14,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "584": {
+   "id": 584,
+   "title": "Software Engineer",
+   "company": "Novel Office",
+   "family": "fullstack",
+   "n_skills": 6,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "585": {
+   "id": 585,
+   "title": "Associate – Applications Developer",
+   "company": "ConveGenius",
+   "family": "frontend",
+   "n_skills": 4,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "586": {
+   "id": 586,
+   "title": "Associate Software Engineer - Core Java",
+   "company": "Taazaa",
+   "family": "backend",
+   "n_skills": 7,
+   "tags": [],
+   "batches": [],
+   "experience": "6-24 months",
+   "group_tags": []
+  },
+  "587": {
+   "id": 587,
+   "title": "Full-Stack Engineer",
+   "company": "Ethinos Digital",
+   "family": "backend",
+   "n_skills": 10,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "588": {
+   "id": 588,
+   "title": ".Net Developer Trainee",
+   "company": "EOV Digital",
+   "family": "frontend",
+   "n_skills": 13,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "589": {
+   "id": 589,
+   "title": "AI Security Engineer Trainee",
+   "company": "AccuKnox",
+   "family": "data_science",
+   "n_skills": 11,
+   "tags": [
+    "batch",
+    "remote"
+   ],
+   "batches": [
+    2025,
+    2026
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch",
+    "remote"
+   ]
+  },
+  "590": {
+   "id": 590,
+   "title": "Angular Developer - Fresher",
+   "company": "Quantela Inc.",
+   "family": "frontend",
+   "n_skills": 15,
+   "tags": [
+    "remote"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "remote"
+   ]
+  },
+  "591": {
+   "id": 591,
+   "title": "Fullstack Developer Intern - Mumbai",
+   "company": "Blume Ventures",
+   "family": "data_analyst",
+   "n_skills": 6,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "595": {
+   "id": 595,
+   "title": "Research Software - Intern",
+   "company": "IBM",
+   "family": "data_science",
+   "n_skills": 17,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years"
+  },
+  "596": {
+   "id": 596,
+   "title": "Analyst OMPF",
+   "company": "Virtusa",
+   "family": "sales",
+   "n_skills": 3,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "597": {
+   "id": 597,
+   "title": "Systems Development Engineer Intern 2027",
+   "company": "Amazon",
+   "family": "backend",
+   "n_skills": 9,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years"
+  },
+  "598": {
+   "id": 598,
+   "title": "Software Engineer",
+   "company": "Rezifi",
+   "family": "fullstack",
+   "n_skills": 7,
+   "tags": [
+    "remote"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "remote"
+   ]
+  },
+  "599": {
+   "id": 599,
+   "title": "Quality Assurance Engineer Intern",
+   "company": "Techdome",
+   "family": "qa",
+   "n_skills": 9,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "600": {
+   "id": 600,
+   "title": "Associate Software Engineer",
+   "company": "NIIT",
+   "family": "fullstack",
+   "n_skills": 5,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "601": {
+   "id": 601,
+   "title": "Software Development Engineer- Intern",
+   "company": "Greenland Investment Management",
+   "family": "backend",
+   "n_skills": 15,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "602": {
+   "id": 602,
+   "title": "Software Development Engineer",
+   "company": "Evolute Fintech Innovations",
+   "family": "backend",
+   "n_skills": 5,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "603": {
+   "id": 603,
+   "title": "Junior Software Engineer",
+   "company": "NetSfere",
+   "family": "fullstack",
+   "n_skills": 11,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "604": {
+   "id": 604,
+   "title": "Information Security",
+   "company": "Applied Materials",
+   "family": "frontend",
+   "n_skills": 0,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "605": {
+   "id": 605,
+   "title": "Software Engineer I - Mulesoft",
+   "company": "Jeppesen ForeFlight",
+   "family": "backend",
+   "n_skills": 10,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "606": {
+   "id": 606,
+   "title": "Data Engineer",
+   "company": "Procter & Gamble",
+   "family": "backend",
+   "n_skills": 11,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "607": {
+   "id": 607,
+   "title": "Quality Analyst",
+   "company": "EY",
+   "family": "data_analyst",
+   "n_skills": 6,
+   "tags": [],
+   "batches": [],
+   "experience": "0-3 years",
+   "group_tags": []
+  },
+  "608": {
+   "id": 608,
+   "title": "Software Engineer",
+   "company": "Capgemini",
+   "family": "fullstack",
+   "n_skills": 2,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "609": {
+   "id": 609,
+   "title": "Data Engineer",
+   "company": "Cisco",
+   "family": "data_science",
+   "n_skills": 8,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "610": {
+   "id": 610,
+   "title": "Associate Engineer",
+   "company": "Qualcomm",
+   "family": "sales",
+   "n_skills": 1,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "611": {
+   "id": 611,
+   "title": "Quality Engineer I INT",
+   "company": "Tyson Foods",
+   "family": "qa",
+   "n_skills": 9,
+   "tags": [],
+   "batches": [],
+   "experience": "6-24 months",
+   "group_tags": []
+  },
+  "614": {
+   "id": 614,
+   "title": "Backend & Enterprise Content Management Developer / Admin",
+   "company": "InfoBeans",
+   "family": "backend",
+   "n_skills": 14,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "615": {
+   "id": 615,
+   "title": "Game Delivery Trainee",
+   "company": "Light Wonder",
+   "family": "support",
+   "n_skills": 4,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years"
+  },
+  "616": {
+   "id": 616,
+   "title": "Technology Intern",
+   "company": "GE Appliances",
+   "family": "devops",
+   "n_skills": 14,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "618": {
+   "id": 618,
+   "title": "SAP Finance Analyst",
+   "company": "eBay",
+   "family": "finance",
+   "n_skills": 4,
+   "tags": [
+    "exp1y",
+    "remote"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y",
+    "remote"
+   ]
+  },
+  "619": {
+   "id": 619,
+   "title": "Security Engineer",
+   "company": "First Advantage",
+   "family": "devops",
+   "n_skills": 6,
+   "tags": [
+    "exp2y"
+   ],
+   "batches": [],
+   "experience": "2+ years",
+   "group_tags": [
+    "exp2y"
+   ]
+  },
+  "620": {
+   "id": 620,
+   "title": "DevOps Engineer 1",
+   "company": "Illumina",
+   "family": "devops",
+   "n_skills": 15,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "621": {
+   "id": 621,
+   "title": "Software Engineer - Java",
+   "company": "Barclays",
+   "family": "backend",
+   "n_skills": 12,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "622": {
+   "id": 622,
+   "title": "Intern",
+   "company": "State Street",
+   "family": "sales",
+   "n_skills": 1,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "623": {
+   "id": 623,
+   "title": "Full stack Developer",
+   "company": "Ascendion",
+   "family": "fullstack",
+   "n_skills": 3,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "624": {
+   "id": 624,
+   "title": "Software Engineer",
+   "company": "Optum",
+   "family": "fullstack",
+   "n_skills": 6,
+   "tags": [
+    "exp2y"
+   ],
+   "batches": [],
+   "experience": "2+ years",
+   "group_tags": [
+    "exp2y"
+   ]
+  },
+  "625": {
+   "id": 625,
+   "title": "Associate Software Engineer",
+   "company": "Capgemini",
+   "family": "fullstack",
+   "n_skills": 1,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years"
+  },
+  "626": {
+   "id": 626,
+   "title": "AI Interns",
+   "company": "Zycus",
+   "family": "data_science",
+   "n_skills": 14,
+   "tags": [
+    "batch",
+    "intern"
+   ],
+   "batches": [
+    2025,
+    2026
+   ],
+   "experience": "0-1 years"
+  },
+  "627": {
+   "id": 627,
+   "title": "AI / ML Data Scientist I",
+   "company": "Nielsen",
+   "family": "data_science",
+   "n_skills": 14,
+   "tags": [],
+   "batches": [],
+   "experience": "0-3 years",
+   "group_tags": []
+  },
+  "628": {
+   "id": 628,
+   "title": "College Intern - Technical",
+   "company": "HP",
+   "family": "frontend",
+   "n_skills": 0,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "631": {
+   "id": 631,
+   "title": "System Engineer",
+   "company": "Infosys",
+   "family": "frontend",
+   "n_skills": 0,
+   "tags": [
+    "batch"
+   ],
+   "batches": [
+    2027
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch"
+   ]
+  },
+  "632": {
+   "id": 632,
+   "title": "Associate Engineer",
+   "company": "BT Group",
+   "family": "backend",
+   "n_skills": 10,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "633": {
+   "id": 633,
+   "title": "Quality Assurance Tech 1",
+   "company": "Amazon",
+   "family": "qa",
+   "n_skills": 12,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years"
+  },
+  "634": {
+   "id": 634,
+   "title": "Associate Technology Consultant",
+   "company": "Celonis",
+   "family": "data_science",
+   "n_skills": 5,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "635": {
+   "id": 635,
+   "title": "Engineering Intern Gen AI for FP&A Platform",
+   "company": "Drivetrain",
+   "family": "data_science",
+   "n_skills": 3,
+   "tags": [
+    "intern",
+    "remote"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern",
+    "remote"
+   ]
+  },
+  "636": {
+   "id": 636,
+   "title": "Intern - Associate Data Analyst",
+   "company": "Labcorp",
+   "family": "data_analyst",
+   "n_skills": 7,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "637": {
+   "id": 637,
+   "title": "Generative AI Engineer - Freshers 2026/27 (Computer Science or AI Only)",
+   "company": "Weekday (YC W21)",
+   "family": "data_science",
+   "n_skills": 16,
+   "tags": [],
+   "batches": [],
+   "experience": "0-3 years",
+   "group_tags": []
+  },
+  "638": {
+   "id": 638,
+   "title": "Customer Service Consultant",
+   "company": "Sutherland",
+   "family": "support",
+   "n_skills": 4,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "639": {
+   "id": 639,
+   "title": "Web Developer New Associate",
+   "company": "Accenture",
+   "family": "frontend",
+   "n_skills": 6,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years"
+  },
+  "640": {
+   "id": 640,
+   "title": "Software Engineer - Enterprise Apps",
+   "company": "Rubrik",
+   "family": "devops",
+   "n_skills": 14,
+   "tags": [
+    "exp2y"
+   ],
+   "batches": [],
+   "experience": "2+ years"
+  },
+  "642": {
+   "id": 642,
+   "title": "Software Engineer",
+   "company": "NetSfere",
+   "family": "fullstack",
+   "n_skills": 14,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years"
+  },
+  "643": {
+   "id": 643,
+   "title": "Software Engineer (Full Stack, Computer Vision)",
+   "company": "Network Techlab",
+   "family": "backend",
+   "n_skills": 24,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "644": {
+   "id": 644,
+   "title": "Software Engineer",
+   "company": "Rightsline",
+   "family": "fullstack",
+   "n_skills": 24,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "645": {
+   "id": 645,
+   "title": "Application Solution Developer 1",
+   "company": "Oracle",
+   "family": "qa",
+   "n_skills": 4,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "646": {
+   "id": 646,
+   "title": "DevOps Engineer",
+   "company": "DHL",
+   "family": "devops",
+   "n_skills": 6,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "647": {
+   "id": 647,
+   "title": "Software Engineer",
+   "company": "Cisco",
+   "family": "fullstack",
+   "n_skills": 20,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years"
+  },
+  "648": {
+   "id": 648,
+   "title": "Junior ServiceNow Product Support/Developer",
+   "company": "Bridgestone",
+   "family": "support",
+   "n_skills": 2,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "649": {
+   "id": 649,
+   "title": "Product Support Analyst I",
+   "company": "Sabre",
+   "family": "support",
+   "n_skills": 5,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "650": {
+   "id": 650,
+   "title": "Software Support Engineer - 1",
+   "company": "Veralto",
+   "family": "support",
+   "n_skills": 2,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "651": {
+   "id": 651,
+   "title": "Systems Engineer I",
+   "company": "Tesco India",
+   "family": "backend",
+   "n_skills": 6,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "652": {
+   "id": 652,
+   "title": "Software Engineering Intern",
+   "company": "Rockwell Automation",
+   "family": "fullstack",
+   "n_skills": 5,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "654": {
+   "id": 654,
+   "title": "Intern – DPEx",
+   "company": "Dr. Reddy's",
+   "family": "data_analyst",
+   "n_skills": 9,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "655": {
+   "id": 655,
+   "title": "Intern - Data Programming",
+   "company": "Labcorp",
+   "family": "data_analyst",
+   "n_skills": 7,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "6+ months"
+  },
+  "656": {
+   "id": 656,
+   "title": "Intern - Software Development Associate",
+   "company": "Labcorp",
+   "family": "fullstack",
+   "n_skills": 13,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years"
+  },
+  "657": {
+   "id": 657,
+   "title": ".NET Developer",
+   "company": "SaneForce",
+   "family": "frontend",
+   "n_skills": 10,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-2 years"
+  },
+  "658": {
+   "id": 658,
+   "title": "Junior QA Engineer",
+   "company": "P99soft",
+   "family": "qa",
+   "n_skills": 6,
+   "tags": [],
+   "batches": [],
+   "experience": "0-2 years",
+   "group_tags": []
+  },
+  "659": {
+   "id": 659,
+   "title": "Associate Engineer",
+   "company": "RTX",
+   "family": "backend",
+   "n_skills": 8,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  },
+  "660": {
+   "id": 660,
+   "title": "Global data analyst 1",
+   "company": "IQVIA",
+   "family": "data_analyst",
+   "n_skills": 11,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1+ years"
+  },
+  "661": {
+   "id": 661,
+   "title": "Software Engineer Apprenticeship",
+   "company": "Microsoft",
+   "family": "fullstack",
+   "n_skills": 7,
+   "tags": [],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": []
+  },
+  "662": {
+   "id": 662,
+   "title": "Software Engineer",
+   "company": "Elip",
+   "family": "fullstack",
+   "n_skills": 3,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "663": {
+   "id": 663,
+   "title": "SDE Intern - Frontend",
+   "company": "CloudSEK",
+   "family": "frontend",
+   "n_skills": 6,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "3-6 months",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "664": {
+   "id": 664,
+   "title": "AI Engineer Intern",
+   "company": "Ambitio",
+   "family": "data_science",
+   "n_skills": 7,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "665": {
+   "id": 665,
+   "title": "QA Intern",
+   "company": "Blue Machines AI",
+   "family": "qa",
+   "n_skills": 9,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "667": {
+   "id": 667,
+   "title": "AI Intern",
+   "company": "E2M",
+   "family": "frontend",
+   "n_skills": 19,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "668": {
+   "id": 668,
+   "title": "2027 Graduate - Systems Engineer",
+   "company": "Quadeye",
+   "family": "backend",
+   "n_skills": 12,
+   "tags": [
+    "batch"
+   ],
+   "batches": [
+    2027
+   ],
+   "experience": "0-1 years",
+   "group_tags": [
+    "batch"
+   ]
+  },
+  "669": {
+   "id": 669,
+   "title": "AI Research Intern",
+   "company": "Proofpoint",
+   "family": "data_science",
+   "n_skills": 5,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "0-1 years",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "670": {
+   "id": 670,
+   "title": "Product Intern",
+   "company": "Zorpa",
+   "family": "product",
+   "n_skills": 4,
+   "tags": [
+    "intern"
+   ],
+   "batches": [],
+   "experience": "2-4 months",
+   "group_tags": [
+    "intern"
+   ]
+  },
+  "671": {
+   "id": 671,
+   "title": "Associate Software Engineer",
+   "company": "Brudite Private Limited",
+   "family": "data_science",
+   "n_skills": 5,
+   "tags": [
+    "exp1y"
+   ],
+   "batches": [],
+   "experience": "1-3 years",
+   "group_tags": [
+    "exp1y"
+   ]
+  }
+ }
+}
