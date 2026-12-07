@@ -4,8 +4,15 @@ Every name, college, company, email and phone number is generated from the word
 lists below; no real person's resume or details are used. Phone numbers use the
 reserved-looking "+91 00000 0xxxx" pattern so they cannot be a real number.
 
+Realism from the TRAINING JDs only (never gold / validation / adversarial):
+  * role mix      -- resumes per role family follow the training JDs' family counts (+1 smoothing,
+                     so rare families such as design still get a few resumes as realistic mismatches)
+  * cities        -- 60% drawn from where the training JDs are located, 40% from any city
+  * long-tail     -- about half the resumes also show 1-2 tools from data/longtail_skills.json
+                     (e.g. ClickHouse, Katalon Studio), sometimes without the vendor word ("Vertex AI")
+
 Usage: uv run python -m rozgar.gen_resumes --n 260 --seed 7
-Writes data/resumes/resumes.jsonl and data/resumes/pdf/<id>.pdf
+Writes data/resumes/resumes.jsonl (+ resumes_readable.json) and data/resumes/pdf/<id>.pdf
 """
 from __future__ import annotations
 
@@ -15,6 +22,7 @@ import random
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from .io_utils import read_jsonl, write_jsonl
 from .resume import REF_DATE
 from .taxonomy import CITIES, FAMILIES, SKILLS
 
@@ -66,6 +74,49 @@ PROJECT_NAMES = {
     "operations": ["a warehouse process map", "a vendor tracker", "a delivery route analysis", "an inventory dashboard"],
 }
 METRICS = ["load time", "accuracy", "response time", "conversion", "test coverage", "engagement"]
+GRAD_YEARS = {2024: 10, 2025: 25, 2026: 30, 2027: 25, 2028: 10}   # real JDs ask for batches 2024-2028
+PROFILES = {"fresher": 25, "interned": 52, "junior": 15, "senior": 8}
+VENDOR_WORDS = {"google", "microsoft", "apache", "amazon", "aws", "azure", "oracle", "ibm", "adobe"}
+
+
+def load_priors(data: Path = Path("data")) -> dict:
+    """Role-family weights, city weights and long-tail pools, from the TRAINING JDs only.
+    Falls back to uniform weights if the files are missing (e.g. in the offline smoke test)."""
+    pri = {"family": {f: 1.0 for f in FAMILIES}, "city": {c: 1.0 for c in CITIES}, "longtail": {}}
+    split_p, jds_p, lt_p = data / "splits_jd.json", data / "jds.jsonl", data / "longtail_skills.json"
+    if split_p.exists():
+        import json
+        split = json.loads(split_p.read_text(encoding="utf-8"))
+        train = set(split["train"])
+        for k, v in split["jd_info"].items():
+            if int(k) in train and v["family"] in pri["family"]:
+                pri["family"][v["family"]] += 1
+        if jds_p.exists():
+            from .jd import find_cities
+            for r in read_jsonl(jds_p):
+                if r["id"] in train:
+                    for c in find_cities(r["facts"].get("Location", "")):
+                        pri["city"][c] += 3
+    if lt_p.exists():
+        import json
+        lt = json.loads(lt_p.read_text(encoding="utf-8"))
+        pri["longtail"] = {f: [x["skill"] for x in v] for f, v in lt["by_family"].items()}
+    return pri
+
+
+def family_plan(n: int, weights: dict[str, float]) -> list[str]:
+    """Exactly n family labels, proportional to the weights (largest remainder)."""
+    tot = sum(weights.values())
+    quota = {f: n * w / tot for f, w in weights.items()}
+    take = {f: int(q) for f, q in quota.items()}
+    for f in sorted(quota, key=lambda f: -(quota[f] - int(quota[f])))[:n - sum(take.values())]:
+        take[f] += 1
+    return [f for f, k in sorted(take.items()) for _ in range(k)]
+
+
+def _pick(rng: random.Random, weights: dict) -> str:
+    keys = list(weights)
+    return rng.choices(keys, [weights[k] for k in keys])[0]
 
 
 @dataclass
@@ -89,6 +140,7 @@ class ResumeMeta:
     adversarial: str | None = None
     stuffed_skills: list[str] = field(default_factory=list)  # visible keywords NOT backed by real skill
     hidden_text: str = ""                                    # white/tiny text injected in the PDF
+    longtail: list[str] = field(default_factory=list)        # tools outside the skill list, as JDs write them
 
 
 def _alias(rng: random.Random, skill: str, p_syn: float) -> str:
@@ -122,8 +174,10 @@ def _span(start, end) -> int:
     return (e[0] * 12 + e[1]) - (start[0] * 12 + start[1]) + 1
 
 
-def sample_meta(rng: random.Random, rid: str, family: str | None = None, profile: str | None = None) -> ResumeMeta:
-    family = family or rng.choice(list(FAMILIES))
+def sample_meta(rng: random.Random, rid: str, family: str | None = None, profile: str | None = None,
+                priors: dict | None = None) -> ResumeMeta:
+    priors = priors or {"family": {f: 1.0 for f in FAMILIES}, "city": {c: 1.0 for c in CITIES}, "longtail": {}}
+    family = family or _pick(rng, priors["family"])
     fam = FAMILIES[family]
     skills = [s for s in fam["core"] if rng.random() < 0.8]
     skills += rng.sample(fam["extra"], k=min(len(fam["extra"]), rng.randint(2, 7)))
@@ -136,19 +190,22 @@ def sample_meta(rng: random.Random, rid: str, family: str | None = None, profile
         skills += rng.sample(["Communication", "MS Office", "Teamwork", "English Proficiency", "Excel"], k=2)
     skills = list(dict.fromkeys(skills))
     deg, major = rng.choice(DEG_TECH if family in TECH or family in ("design", "product") and rng.random() < .5 else DEG_BIZ)
-    profile = profile or rng.choices(["fresher", "interned", "junior", "senior"], [25, 55, 12, 8])[0]
+    profile = profile or _pick(rng, PROFILES)
     if profile == "senior":
         grad = rng.randint(2014, 2020)
     elif profile == "junior":
         grad = rng.randint(2021, 2024)
     else:
-        grad = rng.choices([2024, 2025, 2026, 2027], [15, 35, 35, 15])[0]
+        grad = int(_pick(rng, GRAD_YEARS))
     if deg in ("MCA", "M.Tech", "MBA") and profile in ("fresher", "interned"):
         grad = max(grad, 2025)
-    city = rng.choice(list(CITIES))
+    city = _pick(rng, priors["city"]) if rng.random() < 0.6 else rng.choice(list(CITIES))
     m = ResumeMeta(id=rid, family=family, name=f"{rng.choice(FIRST)} {rng.choice(LAST)}", city=city,
                    relocate=rng.random() < 0.3, degree=deg, degree_canon=DEG_CANON[deg], major=major,
                    college=f"{rng.choice(COLLEGE_A)} {rng.choice(COLLEGE_B)}", grad_year=grad, skills=skills)
+    pool = priors["longtail"].get(family, [])
+    if pool and rng.random() < 0.5:
+        m.longtail = rng.sample(pool, k=min(len(pool), rng.choice([1, 1, 2])))
     company = lambda: f"{rng.choice(CO_A)}{rng.choice(CO_B)} {rng.choice(CO_C)}"
     if profile in ("interned", "junior", "senior"):
         for _ in range(rng.randint(1, 2)):
@@ -250,9 +307,19 @@ def render_sections(m: ResumeMeta, rng: random.Random) -> list[tuple[str, list[s
         names = [shown[s] for s in take] + ["the backend", "the frontend", "data"]
         proj.append(tpl.format(p=rng.choice(PROJECT_NAMES[m.family]), a=names[0], b=names[1] if len(take) > 1 else names[3],
                                c=names[2] if len(take) > 2 else "storage", metric=rng.choice(METRICS), n=rng.randint(10, 40)))
+    # long-tail tools: always in the skills block, half the time also in a project line;
+    # 30% of vendor-prefixed names are written without the vendor ("Google Vertex AI" -> "Vertex AI")
+    lt_written = {}
+    for t in m.longtail:
+        parts = t.split()
+        w = " ".join(parts[1:]) if len(parts) >= 2 and parts[0].lower() in VENDOR_WORDS and rng.random() < 0.3 else t
+        lt_written[t] = w
+        if rng.random() < 0.5:
+            proj.append(f"Used {w} while working on {rng.choice(PROJECT_NAMES[m.family])}")
+    st["longtail_written"] = lt_written
     secs.append((_h(st, "Projects"), proj))
     # skills block (all skills, possibly stuffed)
-    listed = [shown[s] for s in m.skills] + m.stuffed_skills
+    listed = [shown[s] for s in m.skills] + list(lt_written.values()) + m.stuffed_skills
     if st["skills_as"] == "line" or m.stuffed_skills:
         sk = ["Skills: " + ", ".join(listed)]
     elif st["skills_as"] == "categories":
@@ -340,17 +407,19 @@ def render_pdf(secs, path: Path, two_col: bool = False, hidden: str = "", tiny: 
     c.save()
 
 
-def generate(n: int, seed: int, out_dir: Path, prefix: str = "R") -> list[dict]:
+def generate(n: int, seed: int, out_dir: Path, prefix: str = "R", priors: dict | None = None) -> list[dict]:
     rng = random.Random(seed)
+    priors = priors or load_priors()
     (out_dir / "pdf").mkdir(parents=True, exist_ok=True)
+    plan = family_plan(n, priors["family"])
+    rng.shuffle(plan)
     recs = []
-    fams = list(FAMILIES)
-    for i in range(n):
-        m = sample_meta(rng, f"{prefix}{i:04d}", family=fams[i % len(fams)])
+    for i, fam in enumerate(plan):
+        m = sample_meta(rng, f"{prefix}{i:04d}", family=fam, priors=priors)
         secs = render_sections(m, rng)
         pdf = out_dir / "pdf" / f"{m.id}.pdf"
         render_pdf(secs, pdf, two_col=m.style["two_col"])
-        recs.append({"id": m.id, "meta": asdict(m), "text": sections_to_text(secs), "pdf": str(pdf)})
+        recs.append({"id": m.id, "meta": asdict(m), "text": sections_to_text(secs), "pdf": pdf.as_posix()})
     return recs
 
 
@@ -361,11 +430,15 @@ def main():
     ap.add_argument("--out", default="data/resumes")
     a = ap.parse_args()
     out = Path(a.out)
-    recs = generate(a.n, a.seed, out)
-    with (out / "resumes.jsonl").open("w", encoding="utf-8") as fh:
-        for r in recs:
-            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    print(f"wrote {len(recs)} resumes to {out}")
+    priors = load_priors()
+    recs = generate(a.n, a.seed, out, priors=priors)
+    write_jsonl(out / "resumes.jsonl", recs, readable=True)
+    from collections import Counter
+    fam = Counter(r["meta"]["family"] for r in recs)
+    print(f"wrote {len(recs)} resumes to {out}  (+ resumes_readable.json, pdf/)")
+    print("role families:", ", ".join(f"{f} {c}" for f, c in fam.most_common()))
+    print("with long-tail tools:", sum(bool(r["meta"]["longtail"]) for r in recs),
+          "| two-column PDFs:", sum(r["meta"]["style"]["two_col"] for r in recs))
 
 
 if __name__ == "__main__":

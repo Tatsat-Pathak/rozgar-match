@@ -237,7 +237,7 @@ def resume_facts(lines: list[str], ref: date = REF_DATE) -> ResumeFacts:
     best_level, best_year = -1, None
     for i, line in enumerate(edu):
         degs = degree_mentions(line)
-        ctx = " ".join(edu[i:i + 3])
+        ctx = " ".join(edu[i:i + 4]) # degree line + up to 3 wrapped lines (two-column PDFs)
         years = [int(y) for y in re.findall(r"(?<!\d)(20[0-4]\d)(?!\d)", ctx)]
         for d in degs:
             lvl = LEVEL_RANK[DEGREES[d][1]]
