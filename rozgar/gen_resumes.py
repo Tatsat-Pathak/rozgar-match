@@ -499,6 +499,23 @@ def _grouped_skills(pairs: list[tuple[str, str]], tech: bool = True) -> list[str
         groups[key].append(n)
     return [f"{g}: {', '.join(v)}" for g, v in groups.items() if v]
 
+_PAST = {"Build": "Built", "Coordinate": "Coordinated", "Create": "Created", "Design": "Designed", "Develop": "Developed",
+         "Do": "Did", "Handle": "Handled", "Investigate": "Investigated", "Keep": "Kept", "Lead": "Led", "Log": "Logged",
+         "Maintain": "Maintained", "Manage": "Managed", "Mentor": "Mentored", "Own": "Owned", "Plan": "Planned",
+         "Prepare": "Prepared", "Record": "Recorded", "Run": "Ran", "Track": "Tracked", "Validate": "Validated",
+         "Work": "Worked", "Find": "Found", "Resolve": "Resolved", "Troubleshoot": "Troubleshot", "Review": "Reviewed",
+         "Follow": "Followed", "Write": "Wrote", "Close": "Closed", "Update": "Updated"}
+
+
+def _past(bullet: str) -> str:
+    """Present-tense role bullet -> past tense, for a job that has ended: first verb and 'and <verb>'."""
+    words = bullet.split(" ")
+    if words and words[0] in _PAST:
+        words[0] = _PAST[words[0]]
+    for i in range(1, len(words) - 1):
+        if words[i] == "and" and words[i + 1].capitalize() in _PAST and words[i + 1].islower():
+            words[i + 1] = _PAST[words[i + 1].capitalize()].lower()
+    return " ".join(words)
 
 def _a(word: str) -> str:
     return "an" if word[:1].lower() in "aeiou" else "a"
@@ -617,7 +634,8 @@ def render_rich(m: ResumeMeta, rng: random.Random) -> list[tuple[str, list[str]]
             exp += [f"{BOLD}{role['title']} | {j['company']}", f"{d1} - {d2}"]
         else:
             exp.append(f"{BOLD}{role['title']} | {j['company']} | {d1} - {d2}")
-        exp += [f"• {b}" for b in role["bullets"]]
+        # a finished job is written in the past tense ("Run the platform" -> "Ran the platform")
+        exp += [f"• {b if (j['end'] is None or not is_job) else _past(b)}" for b in role["bullets"]]
     if exp:
         secs.append((_h(st, "Experience"), exp))
 

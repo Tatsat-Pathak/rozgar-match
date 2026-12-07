@@ -957,6 +957,22 @@
       "Redux"
      ],
      "highlight": "led the migration of a customer portal to Next.js, improving its first page load by 45%"
+    },
+    {
+     "title": "Associate Frontend Developer",
+     "bullets": [
+      "Built and maintain a shared component library in React used by 4 product teams",
+      "Rewrote legacy jQuery pages in plain JavaScript and modern CSS, removing 120 KB from every page load",
+      "Added unit tests and visual checks for 60 components before each release"
+     ],
+     "stack": [
+      "JavaScript",
+      "React",
+      "CSS",
+      "Unit Testing",
+      "jQuery"
+     ],
+     "highlight": "built the reusable component library that 4 product teams now use for every new screen"
     }
    ],
    "summary": {
@@ -2042,6 +2058,21 @@
       "Docker"
      ],
      "highlight": "migrated 20 services to Kubernetes on AWS with zero downtime and cut hosting cost by 25%"
+    },
+    {
+     "title": "Cloud Support Engineer",
+     "bullets": [
+      "Resolve customer issues on AWS accounts, from failing deployments to networking and permission errors",
+      "Troubleshoot Linux servers and write Bash scripts for the 10 most common fixes",
+      "Wrote 25 runbooks that halved repeat tickets on the team"
+     ],
+     "stack": [
+      "AWS",
+      "Linux",
+      "Networking",
+      "Bash"
+     ],
+     "highlight": "resolved 300+ customer cloud issues and wrote 25 runbooks that halved repeat tickets"
     }
    ],
    "summary": {
@@ -2242,6 +2273,21 @@
       "Debugging"
      ],
      "highlight": "cut the app crash rate from 2.1% to 0.4% and own the release process for 2 apps"
+    },
+    {
+     "title": "Associate Android Developer",
+     "bullets": [
+      "Build features for a field-agent Android app in Kotlin used by 1,200 agents across 6 states",
+      "Shipped offline mode with background sync to Firebase, so agents can work in areas with no signal",
+      "Review pull requests on Git and keep the release checklist for the team"
+     ],
+     "stack": [
+      "Android",
+      "Kotlin",
+      "Firebase",
+      "Git"
+     ],
+     "highlight": "shipped offline mode for a field-agent Android app used by 1,200 agents"
     }
    ],
    "summary": {
@@ -2559,6 +2605,20 @@
       "Data Analysis"
      ],
      "highlight": "analysed supplier lead times and helped reduce safety stock by 10% without stock-outs"
+    },
+    {
+     "title": "Supply Chain Intern",
+     "bullets": [
+      "Tracked 220 open purchase orders for a consumer goods company in Excel",
+      "Followed up with 30 suppliers every week and flagged risks to the planning team early",
+      "Late supplier deliveries fell by 12% during the internship, helped by clear communication with vendors"
+     ],
+     "stack": [
+      "Operations",
+      "Excel",
+      "Communication"
+     ],
+     "highlight": "tracked 220 purchase orders and cut late supplier deliveries by 12% through weekly follow-ups"
     }
    ],
    "summary": {
@@ -2711,6 +2771,21 @@
       "Excel"
      ],
      "highlight": "brought in 85 new retail customers during a 2-month field internship"
+    },
+    {
+     "title": "Business Development Executive",
+     "bullets": [
+      "Find and close new B2B accounts for an HR software company in the western region",
+      "Run lead generation through referrals and events, and keep the full pipeline in the CRM",
+      "Handle negotiation on pricing and contract terms; closed ₹38 lakh of new annual contracts in the first year"
+     ],
+     "stack": [
+      "Business Development",
+      "Negotiation",
+      "CRM",
+      "Lead Generation"
+     ],
+     "highlight": "closed ₹38 lakh of new annual contracts with mid-sized companies in my first year"
     }
    ],
    "summary": {
@@ -2844,6 +2919,21 @@
       "Figma"
      ],
      "highlight": "led the launch of a new setup checklist that improved first-week activation by 12%"
+    },
+    {
+     "title": "Product Analyst",
+     "bullets": [
+      "Own product metrics for the checkout and payments flows of a travel booking app",
+      "Do data analysis with SQL and Google Analytics, and run product research calls with users who dropped off",
+      "Found the drop-off in the checkout flow that, once fixed, lifted conversion by 6%"
+     ],
+     "stack": [
+      "SQL",
+      "Data Analysis",
+      "Google Analytics",
+      "Product Research"
+     ],
+     "highlight": "found the drop-off in the checkout flow that, once fixed, lifted conversion by 6%"
     }
    ],
    "summary": {
@@ -2974,6 +3064,20 @@
       "Excel"
      ],
      "highlight": "ran payroll inputs and onboarding for 350 employees with zero payroll errors for 6 months"
+    },
+    {
+     "title": "Talent Acquisition Executive",
+     "bullets": [
+      "Handle end-to-end recruitment for tech and non-tech roles at a 400-person company",
+      "Hired 45 people in a year with an average time-to-hire of 24 days, tracked in Excel",
+      "Keep candidates and hiring managers updated through regular communication at every stage"
+     ],
+     "stack": [
+      "Recruitment",
+      "Communication",
+      "Excel"
+     ],
+     "highlight": "hired 45 people across tech and non-tech roles in a year with an average time-to-hire of 24 days"
     }
    ],
    "summary": {
@@ -3106,6 +3210,21 @@
       "SAP"
      ],
      "highlight": "handled accounts payable for 120 vendors and filed GST returns on time every month"
+    },
+    {
+     "title": "Junior Accountant",
+     "bullets": [
+      "Prepare monthly accounting entries and bank reconciliations for 3 group companies in Tally",
+      "Reworked the reconciliation sheets in Excel, cutting the monthly closing time from 9 days to 5",
+      "Prepare GST working papers and support the statutory audit"
+     ],
+     "stack": [
+      "Accounting",
+      "Excel",
+      "GST",
+      "Tally"
+     ],
+     "highlight": "cut the monthly closing time from 9 days to 5 by reworking the reconciliation sheets"
     }
    ],
    "summary": {
@@ -3240,6 +3359,20 @@
       "UI/UX Design"
      ],
      "highlight": "redesigned the first-run screens of a learning app and lifted completion of the first lesson by 11%"
+    },
+    {
+     "title": "UI Designer",
+     "bullets": [
+      "Design web and mobile screens for a B2B SaaS product in Figma, from wireframing to final handoff",
+      "Redesigned the main dashboard; support tickets about it fell by 30% after launch",
+      "Maintain the product's UI/UX design system of 80 components"
+     ],
+     "stack": [
+      "Figma",
+      "UI/UX Design",
+      "Wireframing"
+     ],
+     "highlight": "redesigned the dashboard of a SaaS product, after which support tickets about it fell by 30%"
     }
    ],
    "summary": {
@@ -3367,6 +3500,20 @@
       "MS Office"
      ],
      "highlight": "managed a calendar of 30 pieces a month and edited every piece before it went live"
+    },
+    {
+     "title": "Content Writer",
+     "bullets": [
+      "Do the content writing for a personal finance website: guides, comparisons and explainers",
+      "Follow SEO briefs, keep the editorial calendar in MS Office and update older articles so they keep ranking",
+      "Wrote 120+ articles in a year, growing monthly search traffic from 8,000 to 30,000 visits"
+     ],
+     "stack": [
+      "Content Writing",
+      "SEO",
+      "MS Office"
+     ],
+     "highlight": "wrote 120+ articles in a year, growing the blog's monthly search traffic from 8,000 to 30,000 visits"
     }
    ],
    "summary": {
@@ -3499,6 +3646,20 @@
       "SEM"
      ],
      "highlight": "managed paid search and email for a D2C brand and grew repeat orders by 18%"
+    },
+    {
+     "title": "Performance Marketing Executive",
+     "bullets": [
+      "Run paid digital marketing campaigns on search and social platforms with ₹6 lakh of monthly spend",
+      "Track results in Google Analytics and report weekly in Excel",
+      "Cut the cost per lead by 28% over two quarters by pausing weak ads and testing new landing pages"
+     ],
+     "stack": [
+      "Digital Marketing",
+      "Google Analytics",
+      "Excel"
+     ],
+     "highlight": "cut the cost per lead by 28% across ₹6 lakh of monthly ad spend"
     }
    ],
    "summary": {

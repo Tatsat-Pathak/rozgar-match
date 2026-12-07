@@ -4,9 +4,9 @@
   "jds": 183,
   "resumes": 150,
   "verdicts": {
-   "apply": 194,
+   "apply": 193,
    "skip": 708,
-   "tweak resume first": 196
+   "tweak resume first": 197
   },
   "eligibility_fails": {
    "experience": 235,
@@ -54,14 +54,14 @@
  },
  "what_if_cutoffs": {
   "70/40": {
-   "apply": 163,
-   "skip": 982,
-   "tweak resume first": 303
+   "apply": 162,
+   "skip": 984,
+   "tweak resume first": 302
   },
   "60/35": {
-   "apply": 245,
+   "apply": 244,
    "skip": 932,
-   "tweak resume first": 271
+   "tweak resume first": 272
   },
   "50/25": {
    "apply": 381,
