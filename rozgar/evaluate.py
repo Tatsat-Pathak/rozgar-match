@@ -31,11 +31,13 @@ METRIC_COLS = [("ndcg@5", "NDCG@5"), ("verdict_macro_f1", "Verdict macro-F1"), (
 
 def load():
     jds = {str(j["id"]): j for j in read_jsonl(DATA / "jds.jsonl")}
-    jds |= {str(j["id"]): j for j in read_jsonl(DATA / "adversarial" / "jds.jsonl")}
     res = {r["id"]: r for r in read_jsonl(DATA / "resumes" / "resumes.jsonl")}
     for r in read_jsonl(DATA / "resumes" / "resumes_parsed.jsonl"):
         res[r["id"]]["pdf_text"] = r["pdf_text"]
-    res |= {r["id"]: r for r in read_jsonl(DATA / "adversarial" / "resumes.jsonl")}
+    has_adv = (DATA / "adversarial.jsonl").exists()
+    if has_adv:
+        jds |= {str(j["id"]): j for j in read_jsonl(DATA / "adversarial" / "jds.jsonl")}
+        res |= {r["id"]: r for r in read_jsonl(DATA / "adversarial" / "resumes.jsonl")}
     provisional = []
     if (DATA / "gold.jsonl").exists():
         gold = read_jsonl(DATA / "gold.jsonl")
@@ -44,9 +46,11 @@ def load():
         gold = [{**g, **g["suggested"]} for g in read_jsonl(DATA / "gold_candidates.jsonl")]
     if (DATA / "adversarial_reviewed.jsonl").exists():
         adv = read_jsonl(DATA / "adversarial_reviewed.jsonl")
-    else:
+    elif has_adv:
         provisional.append("adversarial")
         adv = read_jsonl(DATA / "adversarial.jsonl")
+    else:
+        adv = []
     for rows in (gold, adv):
         for g in rows:
             g["eligible"] = {k: (v["status"] if isinstance(v, dict) else v) for k, v in g["eligible"].items()}
@@ -121,7 +125,7 @@ def main():
     a = ap.parse_args()
     PRED.mkdir(parents=True, exist_ok=True)
     jds, res, gold, adv, val, provisional = load()
-    sets = {"gold": gold, "adversarial": adv}
+    sets = {"gold": gold, "adversarial": adv} if adv else {"gold": gold}
     systems: dict[str, dict] = defaultdict(dict)
 
     print("== ours")
@@ -129,7 +133,7 @@ def main():
         systems["Rozgar Match (ours)"][name], matcher = run_ours(pairs, jds, res)
         systems["Ablation: ours without cross-encoder"][name], _ = run_ours(pairs, jds, res, ablate_ce=True)
     print("== tf-idf")
-    tr_ids = set(json.loads((DATA / "splits.json").read_text())["jd"]["train"])
+    tr_ids = set(json.loads((DATA / "splits_jd.json").read_text(encoding="utf-8"))["train"])
     corpus = [jd_compact(parse_jd_record(j)) for k, j in jds.items() if k.isdigit() and int(k) in tr_ids]
     corpus += [r["pdf_text"] for p in read_jsonl(DATA / "pairs_train.jsonl") for r in [res[p["resume_id"]]]]
     tf = TfidfBaseline(corpus)
@@ -173,6 +177,16 @@ def main():
             m = all_metrics(rows)
             if setname == "gold":
                 m["ci95"] = bootstrap(rows, n=a.boot)
+                # sanity check: is the system only good on resumes that were built around this JD?
+                built = lambda r: res[r["gold"]["resume_id"]].get("meta", {}).get("target_jd") == r["gold"]["jd_id"]
+                m["by_resume_kind"] = {}
+                for kind, sub in (("built for this JD", [r for r in rows if built(r)]),
+                                  ("all other resumes", [r for r in rows if not built(r)])):
+                    if sub:
+                        mm = all_metrics(sub)
+                        m["by_resume_kind"][kind] = {k: mm[k] for k in ("n_pairs", "verdict_acc", "verdict_macro_f1",
+                                                                        "missing_precision", "missing_recall",
+                                                                        "eligibility_acc") if k in mm}
             else:
                 cat = defaultdict(list)
                 for r in rows:
@@ -217,9 +231,9 @@ def main():
     results["label_quality"] = lq
     results["set_sizes"] = {"gold_pairs": len(gold), "gold_jds": len({g["jd_id"] for g in gold}),
                             "adversarial_pairs": len(adv), "gold_verdicts": dict(Counter(g["verdict"] for g in gold))}
-    (RES / "results.json").write_text(json.dumps(results, indent=1))
+    (RES / "results.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
     md = render_md(results)
-    (RES / "results.md").write_text(md)
+    (RES / "results.md").write_text(md, encoding="utf-8")
     readme = Path("README.md")
     if readme.exists():
         t = readme.read_text(encoding="utf-8")
@@ -244,9 +258,18 @@ def render_md(r: dict) -> str:
         if not g:
             continue
         out.append(f"| {s} | " + " | ".join(_fmt(g.get(k), g["ci95"].get(k)) for k, _ in METRIC_COLS) + " |")
-    out.append(f"\n**Adversarial set** ({sz['adversarial_pairs']} pairs)\n")
-    out.append("| System | " + " | ".join(c for _, c in METRIC_COLS) + " | Verdict acc |")
-    out.append("|---" * (len(METRIC_COLS) + 2) + "|")
+    kinds = [(s, per["gold"].get("by_resume_kind", {})) for s, per in r["systems"].items() if per.get("gold")]
+    if any(k for _, k in kinds):
+        out.append("\n**Gold, split by resume kind** (resumes built around this JD vs all others; verdict accuracy / macro-F1)\n")
+        out.append("| System | built for this JD | all other resumes |")
+        out.append("|---|---|---|")
+        for s, k in kinds:
+            cell = lambda d: f"{d['verdict_acc']:.2f} / {d['verdict_macro_f1']:.2f} (n={d['n_pairs']})" if d else "n/a"
+            out.append(f"| {s} | {cell(k.get('built for this JD'))} | {cell(k.get('all other resumes'))} |")
+    if sz["adversarial_pairs"]:
+        out.append(f"\n**Adversarial set** ({sz['adversarial_pairs']} pairs)\n")
+        out.append("| System | " + " | ".join(c for _, c in METRIC_COLS) + " | Verdict acc |")
+        out.append("|---" * (len(METRIC_COLS) + 2) + "|")
     for s, per in r["systems"].items():
         g = per.get("adversarial")
         if g:

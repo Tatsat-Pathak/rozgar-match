@@ -36,9 +36,9 @@ def set_seed(s: int):
 
 
 def load_pairs(path: Path) -> list[dict]:
-    jds = {j["id"]: jd_compact(parse_jd_record(j)) for j in read_jsonl(DATA / "jds.jsonl")}
+    jds = {str(j["id"]): jd_compact(parse_jd_record(j)) for j in read_jsonl(DATA / "jds.jsonl")}
     res = {r["id"]: r["pdf_text"] for r in read_jsonl(DATA / "resumes" / "resumes_parsed.jsonl")}
-    return [{"pair_id": r["pair_id"], "jd_id": r["jd_id"], "jd": jds[r["jd_id"]], "res": res[r["resume_id"]],
+    return [{"pair_id": r["pair_id"], "jd_id": r["jd_id"], "jd": jds[str(r["jd_id"])], "res": res[r["resume_id"]],
              "y": r["score"] / 100.0} for r in read_jsonl(path)]
 
 
@@ -113,10 +113,13 @@ def main():
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--folds", type=int, default=3, help="out-of-fold CE scores on train for the fusion layer (0 = off)")
     ap.add_argument("--out", default="models/rozgar-ce")
+    ap.add_argument("--limit", type=int, default=0, help="use only the first N train pairs (smoke test)")
     a = ap.parse_args()
     device = "cuda" if torch.cuda.is_available() else "cpu"
     train = load_pairs(DATA / "pairs_train.jsonl")
     val = load_pairs(DATA / "pairs_val.jsonl")
+    if a.limit:
+        train, val = train[:a.limit], val[:max(20, a.limit // 4)]
     print(f"train {len(train)}  val {len(val)}  device {device}")
     t0 = time.time()
     oof = {}
@@ -134,14 +137,14 @@ def main():
                 oof[r["pair_id"]] = float(z)
             del m
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-        Path(a.out).parent.joinpath("ce_oof_train.json").write_text(json.dumps(oof))
+        Path(a.out).parent.joinpath("ce_oof_train.json").write_text(json.dumps(oof), encoding="utf-8")
     print("final model on all training pairs")
     _, _, best, log = train_model(a, train, val, device, a.out)
     info = {"base": a.base, "epochs": a.epochs, "lr": a.lr, "batch_size": a.bs, "seed": a.seed, "device": device,
             "gpu": torch.cuda.get_device_name(0) if device == "cuda" else None, "oof_folds": a.folds,
             "train_pairs": len(train), "val_pairs": len(val), "best_val_spearman": best,
             "train_minutes_total": round((time.time() - t0) / 60, 2), "log": log}
-    Path(a.out, "training_info.json").write_text(json.dumps(info, indent=1))
+    Path(a.out, "training_info.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
     print("saved", a.out, info["train_minutes_total"], "min")
 
 

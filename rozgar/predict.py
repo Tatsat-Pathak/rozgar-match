@@ -77,7 +77,7 @@ class Fusion:
 
     @classmethod
     def load(cls, path=MODEL_DIR / "fusion.json"):
-        return cls(json.loads(Path(path).read_text()))
+        return cls(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
 def why_sentence(verdict: str, a, score: int) -> str:
@@ -152,7 +152,7 @@ class Matcher:
 def build_features(pairs: list[dict], jds: dict, res_text: dict, ce_logits, ref=REF_DATE) -> np.ndarray:
     X = []
     for p, c in zip(pairs, ce_logits):
-        a = analyse(text_to_lines(res_text[p["resume_id"]]), jds[p["jd_id"]], 0, ref)
+        a = analyse(text_to_lines(res_text[p["resume_id"]]), jds[str(p["jd_id"])], 0, ref)
         X.append(_vec({"ce": _sigmoid(float(c)), **a.feats}))
     return np.array(X)
 
@@ -164,11 +164,11 @@ def fit(model_dir: Path = MODEL_DIR):
 
     from .io_utils import read_jsonl
     DATA = Path("data")
-    jds = {j["id"]: parse_jd_record(j) for j in read_jsonl(DATA / "jds.jsonl")}
+    jds = {str(j["id"]): parse_jd_record(j) for j in read_jsonl(DATA / "jds.jsonl")}
     res = {r["id"]: r["pdf_text"] for r in read_jsonl(DATA / "resumes" / "resumes_parsed.jsonl")}
     train = read_jsonl(DATA / "pairs_train.jsonl")
     val = read_jsonl(DATA / "pairs_val.jsonl")
-    oof = json.loads((model_dir / "ce_oof_train.json").read_text())
+    oof = json.loads((model_dir / "ce_oof_train.json").read_text(encoding="utf-8"))
     train = [p for p in train if p["pair_id"] in oof]
     Xtr = build_features(train, jds, res, [oof[p["pair_id"]] for p in train])
     fail_col = FEATURE_NAMES.index("n_fail")
@@ -178,7 +178,7 @@ def fit(model_dir: Path = MODEL_DIR):
     Xtr = Xtr[keep]
     ytr = np.array([CLASSES.index(p["verdict"]) for p in train])
     ce = CrossEncoder(model_dir / "rozgar-ce", "cuda" if _cuda() else "cpu")
-    vl = ce.logits([jd_compact(jds[p["jd_id"]]) for p in val], [res[p["resume_id"]] for p in val])
+    vl = ce.logits([jd_compact(jds[str(p["jd_id"])]) for p in val], [res[p["resume_id"]] for p in val])
     Xva_all = build_features(val, jds, res, vl)
     yva_all = np.array([CLASSES.index(p["verdict"]) for p in val])
     gated = Xva_all[:, fail_col] > 0
@@ -204,7 +204,7 @@ def fit(model_dir: Path = MODEL_DIR):
               "val_class_counts": np.bincount(yva, minlength=3).tolist(),
               "val_nll_T1": nll(1.0), "val_nll_T": nll(T), "val_verdict_acc_ungated": acc_val,
               "gate_p_skip": gate_p, "gate_n_val": int(gated.sum())}
-    (model_dir / "fusion.json").write_text(json.dumps(params, indent=1))
+    (model_dir / "fusion.json").write_text(json.dumps(params, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in params.items() if k not in ("mean", "std", "coef", "intercept", "features")}, indent=1))
     for c, w in zip(CLASSES, lr.coef_):
         print(c.ljust(20), " ".join(f"{n}={v:+.2f}" for n, v in zip(FEATURE_NAMES, w)))
