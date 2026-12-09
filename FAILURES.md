@@ -90,6 +90,10 @@ claims in Part A are backed by real cases.
   typos.
 - **Known gaps:** scanned or image-only PDFs produce no text (no OCR); tables and multi-column layouts beyond two
   columns are untested; Hinglish is covered only for headings, the summary and project notes, not Devanagari script.
+- **Bullets come out as `(cid:127)`:** the PDF reader cannot name the bullet glyph, so every bullet line starts
+  with that code in the extracted text. The parser and the model work on that raw text (it is consistent across
+  training and test); the demo strips it from the evidence it shows (`predict.py::clean_evidence`). Mapping it to
+  "•" in the reader itself would change the training text, so it waits for the next retraining.
 - **Fix I would make:** OCR fallback (e.g. Tesseract) when a PDF has no text layer, and a test set of a few
   dozen real, consented resumes.
 

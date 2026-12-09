@@ -20,6 +20,8 @@ MATCHER = Matcher(os.environ.get("ROZGAR_MODEL_DIR", "models"), device="cpu",
 def run(pdf, resume_text, jd_text):
     if not jd_text or not jd_text.strip():
         raise gr.Error("Paste a job description.")
+    if "\n" not in jd_text and "\\n" in jd_text:   # text copied from a JSON file: "\n" written out literally
+        jd_text = jd_text.replace("\\n", "\n")
     if pdf is None and not (resume_text or "").strip():
         raise gr.Error("Upload a resume PDF (or paste resume text).")
     t0 = time.perf_counter()

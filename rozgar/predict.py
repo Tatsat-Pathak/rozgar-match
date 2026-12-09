@@ -14,6 +14,7 @@ Train fusion:  uv run python -m rozgar.predict fit
 from __future__ import annotations
 
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -80,6 +81,14 @@ class Fusion:
         return cls(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
+_CID = re.compile(r"\(cid:\d+\)\s*")   # a PDF glyph the reader cannot name, usually a bullet "•"
+
+
+def clean_evidence(line: str) -> str:
+    """Evidence as shown to the user: without "(cid:127)" bullet codes. Still a piece of the resume text."""
+    return _CID.sub("", line).strip()
+
+
 def why_sentence(verdict: str, a, score: int) -> str:
     fails = [v["reason"] for v in a.eligible.values() if v["status"] == "fail"]
     req_missing = [m["skill"] for m in a.missing if m["priority"] == "required"]
@@ -134,7 +143,7 @@ class Matcher:
         out = {
             "score": score,
             "verdict": verdict,
-            "matched": a.matched,
+            "matched": [{**m, "evidence": clean_evidence(m["evidence"])} for m in a.matched],
             "missing": [m["skill"] for m in a.missing],
             "missing_detail": a.missing,
             "eligible": a.eligible,

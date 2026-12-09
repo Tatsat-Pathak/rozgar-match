@@ -7,3 +7,5 @@ models/ce_oof_train.json
 space_build/
 .pytest_cache/
 PROGRESS.md
+models_backup/
+results_backup/

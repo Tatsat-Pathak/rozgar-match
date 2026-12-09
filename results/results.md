@@ -34,4 +34,4 @@
 | TF-IDF cosine | 0.000 | 0.500 | 1.000 | 1.000 | 0.000 | 0.000 | 0.500 | 0.250 |
 | Zero-shot embedding (bge-small-en-v1.5) | 0.500 | 0.000 | 1.000 | 0.000 | 1.000 | 0.750 | 0.250 | 0.750 |
 
-End-to-end latency (PDF → JSON, CPU, 2 threads, n=25): p50 0.36s, p95 0.57s, max 0.59s.
+End-to-end latency (PDF → JSON, CPU, 2 threads, n=25): p50 0.45s, p95 0.55s, max 0.73s.

@@ -25,7 +25,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-HF_MODEL_REPO = os.environ.get("ROZGAR_HF_MODEL", "REPLACE_ME/rozgar-match-model")
+HF_MODEL_REPO = os.environ.get("ROZGAR_HF_MODEL", "TatsatPathak/rozgar-match-model")
 MANIFEST = Path("data/MANIFEST.sha256")
 
 
@@ -79,7 +79,7 @@ def main():
         sh("-m", "rozgar.gen_resumes", "--n", "260", "--seed", "7")
         sh("-m", "rozgar.pairs")
         sh("-m", "rozgar.adversarial")
-        sh("-m", "rozgar.train_ce")
+        sh("-m", "rozgar.train_ce", "--epochs", "8") # same settings as the released model (models/rozgar-ce/training_info.json)
         sh("-m", "rozgar.predict", "fit")
     else:
         check_manifest()
