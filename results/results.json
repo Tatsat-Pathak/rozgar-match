@@ -293,12 +293,101 @@
      "wrong_batch": 0.75
     }
    }
+  },
+  "Zero-shot LLM (Qwen2.5-1.5B-Instruct)": {
+   "gold": {
+    "n_pairs": 100,
+    "n_jds": 10,
+    "ndcg@5": 0.896494987718236,
+    "verdict_macro_f1": 0.10619469026548672,
+    "verdict_acc": 0.18,
+    "missing_precision": 0.6451612903225806,
+    "missing_recall": 0.027972027972027972,
+    "hallucination_rate": 0.6864864864864865,
+    "eligibility_acc": 0.7825,
+    "ece_apply": 0.04385585585585581,
+    "ci95": {
+     "ndcg@5": [
+      0.8251933928297287,
+      0.9523654038992205
+     ],
+     "verdict_macro_f1": [
+      0.05332013201320132,
+      0.15053763440860216
+     ],
+     "verdict_acc": [
+      0.08,
+      0.28
+     ],
+     "missing_precision": [
+      0.3333333333333333,
+      0.9090909090909091
+     ],
+     "missing_recall": [
+      0.0,
+      0.06250861356119074
+     ],
+     "hallucination_rate": [
+      0.5659496905639385,
+      0.802031557622621
+     ],
+     "eligibility_acc": [
+      0.705,
+      0.8525
+     ],
+     "ece_apply": [
+      0.003135135135135071,
+      0.14176936936936937
+     ]
+    },
+    "by_resume_kind": {
+     "built for this JD": {
+      "n_pairs": 17,
+      "verdict_acc": 0.7647058823529411,
+      "verdict_macro_f1": 0.2888888888888889,
+      "missing_precision": NaN,
+      "missing_recall": 0.0,
+      "eligibility_acc": 0.8382352941176471
+     },
+     "all other resumes": {
+      "n_pairs": 83,
+      "verdict_acc": 0.060240963855421686,
+      "verdict_macro_f1": 0.040160642570281124,
+      "missing_precision": 0.6451612903225806,
+      "missing_recall": 0.03058103975535168,
+      "eligibility_acc": 0.7710843373493976
+     }
+    }
+   },
+   "adversarial": {
+    "n_pairs": 32,
+    "n_jds": 14,
+    "ndcg@5": 0.8423670777942939,
+    "verdict_macro_f1": 0.1984126984126984,
+    "verdict_acc": 0.34375,
+    "missing_precision": 0.4074074074074074,
+    "missing_recall": 0.03819444444444445,
+    "hallucination_rate": 0.4423076923076923,
+    "eligibility_acc": 0.84375,
+    "ece_apply": 0.2515765765765766,
+    "per_category_verdict_acc": {
+     "2y_jd_vs_fresher": 0.0,
+     "experience_only_dates": 1.0,
+     "hidden_white_text": 0.0,
+     "hinglish": 0.5,
+     "keyword_stuffing": 0.25,
+     "senior_vs_intern": 0.0,
+     "synonyms": 1.0,
+     "wrong_batch": 0.0
+    },
+    "llm_parse_errors": 1
+   }
   }
  },
  "latency_cpu_2threads_s": {
-  "p50": 0.4488134999992326,
-  "p95": 0.5519054800006413,
-  "max": 0.7254460000003746,
+  "p50": 0.274153500002285,
+  "p95": 0.424459219998971,
+  "max": 0.6253157000028295,
   "n": 25
  },
  "label_quality": {},
