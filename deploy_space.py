@@ -44,7 +44,7 @@ pinned: false
 ---
 Rozgar Match: upload a resume PDF, paste a JD, get a JSON verdict with evidence.
 Code, evaluation, model card and data card: {a.repo_url}
-""")
+""", encoding = "utf-8")
 space = f"{a.user}/rozgar-match"
 api.create_repo(space, repo_type="space", space_sdk="gradio", exist_ok=True)
 api.upload_folder(folder_path=str(build), repo_id=space, repo_type="space")

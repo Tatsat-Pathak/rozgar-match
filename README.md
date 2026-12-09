@@ -2,7 +2,7 @@
 
 Reads a fresher's resume (PDF) and a job description and says, honestly, whether to apply.
 
-**Live demo:** TODO `https://huggingface.co/spaces/<user>/rozgar-match` · **Model:** TODO `https://huggingface.co/<user>/rozgar-match-model`
+**Live demo:** https://huggingface.co/spaces/TatsatPathak/rozgar-match · **Model:** https://huggingface.co/TatsatPathak/rozgar-match-model · **Code:** https://github.com/Tatsat-Pathak/rozgar-match
 
 ```json
 {
@@ -40,10 +40,14 @@ JD text ─────► parsed requirements (skills: required vs good-to-have
                temperature-scaled → P(apply / tweak / skip); score = 100·(P(apply) + ½·P(tweak))
 ```
 
-**Why not a fine-tuned 8B LLM?** A free CPU Space has 2 vCPUs: generating ~300 JSON tokens with even a 1.5B model
-takes 20–60 s, over the 10 s limit, and free-text generation can invent evidence. This pipeline answers in well under a
-second on CPU, and every "matched" item points to a verbatim resume line. The trained model (the cross-encoder) handles
-what rules can't: how well the whole resume fits the role, which drives ranking (NDCG) and the apply/tweak boundary.
+**Why not a fine-tuned 8B LLM?** A CPU Space has 2 vCPUs: generating ~300 JSON tokens with even a 1.5B model
+takes 20–60 s, over the 10 s limit, and free-text generation can invent evidence. This pipeline answers in about half
+a second on CPU, and every "matched" item points to a verbatim resume line.
+
+**What the trained model adds, measured honestly:** the cross-encoder was meant to capture overall fit beyond the
+skill list. In the ablation (results below) removing it changes **no gold verdict** and one adversarial verdict
+(Hinglish). Its weight in the fusion layer is about 0.2, against about 5.3 for required-skill coverage. Verdicts are
+driven by skill coverage and the eligibility rules; see [FAILURES.md](FAILURES.md) B9.
 
 ## Results
 
@@ -98,56 +102,79 @@ against gold verdict = apply (score-only baselines get an isotonic P(apply) fit 
 calibration uses). Hallucination rate: share of "matched" items whose evidence is not verbatim resume text or whose
 skill the gold label marks missing. "n/a" = the system does not produce that output.
 
-**Read these numbers with care** (TODO: update after hand labelling):
-- The training labels follow the same written rubric as the gold labels, and part of our model *is* that rubric
-  (eligibility rules, skill coverage). On gold, the model is graded against human judgement, which deviates from
-  the rubric on edge cases; that gap is the honest error. The ablation row shows what the trained cross-encoder adds.
-- The adversarial expected labels were written by the same person who designed the defences. Rozgar's hidden set is
-  the real test.
+**Read these numbers with care** (details in [FAILURES.md](FAILURES.md), Part B):
+- **Small gold set:** 100 hand-labelled pairs over 10 JDs. The intervals show how much the figures could move.
+- **Missing-skill precision/recall are partly built in:** the hand labels' skill ticks were pre-filled from the
+  generator's record, which comes from the same skill matcher the model uses; I corrected them where I disagreed.
+  They measure agreement with my labels, not reading skill on unseen resume styles.
+- **Adversarial macro-F1 (0.65) understates the result:** the adversarial labels have no "tweak", so the one wrong
+  "tweak" prediction gives that class an F1 of 0. Accuracy (31/32) is the fair figure there.
+- The training labels follow the same written rubric as the gold labels, so the model largely learns the rubric; on
+  gold it is graded against my judgement, which departs from the rubric on edge cases (degree field, self-contradicting
+  JDs). The adversarial expected labels were reviewed by the person who designed the defences.
 - Resumes are synthetic; real resumes are messier (tables, icons, scanned PDFs).
 
 ## Reproduce
 
 ```bash
-git clone <this repo> && cd rozgar-match
+git clone https://github.com/Tatsat-Pathak/rozgar-match && cd rozgar-match
 uv sync
-uv run python -m rozgar.reproduce          # checks data hashes, downloads the model, re-runs leakage + all evals
+uv run python -m rozgar.reproduce          # downloads the model from Hugging Face, re-runs leakage + all evaluations
 ```
-CPU is enough (≈5–10 min). The zero-shot LLM baseline needs a GPU and ~30 min, so its predictions are cached in
-`results/preds/llm_*.jsonl`; add `--run-llm` to regenerate them. `--from-scratch` regenerates the synthetic data
-from fixed seeds and retrains everything (GPU recommended; GPU non-determinism can move numbers in the 3rd decimal).
+`reproduce` only saves typing. The same steps by hand:
+```bash
+uv run python -m rozgar.leakage            # -> results/leakage_report.md
+uv run python -m rozgar.evaluate           # -> results/results.md and the table above (needs the model in models/)
+```
+CPU is enough (≈ 5–10 min). The zero-shot LLM baseline runs a 1.5B model locally (GPU recommended), so its predictions
+are saved in `results/preds/llm_*.jsonl` and reused; add `--run-llm` to regenerate them.
+
+`uv run python -m rozgar.reproduce --from-scratch` rebuilds the synthetic resumes, pairs and adversarial set from fixed
+seeds, retrains the cross-encoder (8 epochs, GPU) and the fusion layer, then evaluates. **Checked on 9 Dec:** the rebuilt
+data was identical to the committed data, and every quality number came out the same (GPU training moved individual
+scores by at most 1 point; only the latency line varies from run to run). Scraping and the JD split are not re-run: the site changes over time, so `data/jds.jsonl`
+and `data/splits_jd.json` are the fixed starting point. Hand labels (`data/gold.jsonl`, `data/adversarial_reviewed.jsonl`)
+are joined to the rebuilt pairs by pair id.
 
 ## Data
 
 See [DATA_CARD.md](DATA_CARD.md).
-- **JDs:** TODO N real entry-level JDs from public rozgarjobs.in pages (raw HTML snapshot in `data/raw_html/`, fetched TODO dates).
-- **Resumes:** 260 synthetic resumes (+32 adversarial) from `rozgar/gen_resumes.py`; no real person's data.
-- **Labels:** ~1,250 rubric-labelled train/val pairs; 110 hand-labelled gold pairs; 32 hand-reviewed adversarial pairs.
+- **JDs:** 230 real entry-level JDs from public rozgarjobs.in pages, fetched on 7 Dec 2026 (raw HTML in `data/raw_html/`).
+- **Resumes:** 260 synthetic resumes (150 train / 50 val / 60 gold) + 32 adversarial, from `rozgar/gen_resumes.py`;
+  no real person's data.
+- **Labels:** 1,098 train + 230 val pairs labelled by the written rubric; **100 gold pairs labelled by hand** (10 JDs ×
+  10 resumes) following [LABELLING_GUIDE.md](LABELLING_GUIDE.md); 32 adversarial pairs reviewed by hand.
 - **Adversarial set:** keyword stuffing, hidden white/1-pt text, synonyms, experience only as dates, "2+ years" vs
-  fresher, wrong batch, Hinglish, senior vs intern (4 each).
+  fresher, wrong batch, Hinglish, senior vs intern (4 each), over the 12 held-out JDs.
 
 ## Leakage (rule 6)
 
-1. **Group split:** each JD and each resume belongs to exactly one of train / val / gold / adversarial.
-2. **Near-duplicate JDs** (a company re-posting a role: word-5-gram Jaccard ≥ 0.8) are clustered *before* the split;
-   any training-side JD that near-duplicates a held-out JD is dropped (`data/splits.json`).
-3. **Check:** `python -m rozgar.leakage` → ID overlap, lexical Jaccard of every held-out text against every
-   training text, embedding cosine (bge-small), and a train-to-train control. Report: [results/leakage_report.md](results/leakage_report.md).
+1. **Group split:** each JD and each resume belongs to exactly one of train / val / gold / adversarial
+   (`data/splits_jd.json`: 183 / 23 / 12 / 12 JDs; `data/splits_resume.json`). A resume written around a JD stays in
+   that JD's split.
+2. **Groups kept together:** JDs from the same company and near-duplicate JDs (word-5-gram Jaccard ≥ 0.8) form one
+   group that goes to a single split (23 such groups).
+3. **Check:** `python -m rozgar.leakage` → ID overlap, split integrity, lexical Jaccard of every held-out text against
+   every training text, embedding cosine (bge-small), and a train-to-train control per kind (JDs, resumes).
+   Result: **PASS**, report in [results/leakage_report.md](results/leakage_report.md).
 
 ## Compute and cost
 
-TODO fill from `models/rozgar-ce/training_info.json`:
-- Training: laptop RTX 5050 (8 GB), cross-encoder 3 OOF folds + final ≈ TODO min; fusion < 1 min on CPU.
-- LLM baseline inference: ≈ TODO min on the same GPU.
-- Demo: Hugging Face Spaces free CPU (2 vCPU, 16 GB).
-- **Total cost: ₹0** (TODO: add any API spend if an API LLM was used to help write synthetic data — none was used in the
-  current generator, which is template-based).
+- **Training:** laptop RTX 5050 (8 GB). Cross-encoder, 3 out-of-fold models + the final model, 8 epochs each:
+  5.4 min in total. Fusion layer: under 1 minute on CPU.
+- **Inference:** about 0.3–0.5 s per resume on 2 CPU threads (see the latency line under the results).
+- **LLM baseline:** Qwen2.5-1.5B-Instruct run locally on the same GPU, no API.
+- **Demo hosting:** Hugging Face Space on CPU basic, which now needs a Hugging Face PRO subscription ($9/month).
+- **Total cost:** $9 (one month of Hugging Face PRO for the demo). No paid API was used for training, data or inference.
 
 ## Use of AI tools
 
-TODO keep accurate: Code was written with an AI coding assistant (Claude); I reviewed, ran and can explain every part.
-No paid LLM API is called at inference. No API LLM was used to create training data (the resume generator is
-template-based; labels are rubric-based or hand-made).
+- **Code:** written with an AI coding assistant (Claude). I directed it, reviewed and ran everything, and can explain
+  every part.
+- **Synthetic resume content:** the content bank `data/resume_bank.json` (projects, roles, certifications, colleges)
+  was written with the same assistant; all people, colleges and companies in it are fictional. The generator combines
+  those entries from templates; no LLM API is called when generating resumes, labels or predictions.
+- **Labels:** the 100 gold labels and the 32 adversarial reviews were made by me, by hand, in `label_tool.py`.
 
 ## Repo map
 
@@ -165,4 +192,6 @@ template-based; labels are rubric-based or hand-made).
 | `rozgar/reproduce.py` | the one command |
 | `app.py`, `deploy_space.py` | demo and deployment |
 | `label_tool.py` | hand-labelling UI |
-| `MODEL_CARD.md`, `DATA_CARD.md`, `FAILURES.md`, `LABELLING_GUIDE.md` | docs |
+| `tools/` | checks (`check_bank.py`, `check_resumes.py`) and `worst_cases.py` for FAILURES.md |
+| `results/` | predictions of every system, results table, leakage report |
+| `MODEL_CARD.md`, `DATA_CARD.md`, `FAILURES.md`, `LABELLING_GUIDE.md`, `RUNBOOK.md` | docs |

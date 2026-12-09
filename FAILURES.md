@@ -105,8 +105,10 @@ claims in Part A are backed by real cases.
 
 ### 11. One labeller
 - **What happens:** all gold labels are mine; there is no second annotator to measure agreement.
-- **Mitigation:** blind labelling with the rubric hidden until saved, the agreement statistics in
-  `label_tool.py stats`, and a blind re-label of 20 pairs (`label_tool.py relabel`) to measure my own consistency.
+- **Mitigation:** eligibility, verdict and score were set blind (the rubric's suggestion stays hidden until saved),
+  two review passes over all 100 pairs against the JD text and the resumes, and the agreement statistics in
+  `label_tool.py stats`. A blind re-label of some pairs (`label_tool.py relabel`) to measure my own consistency was
+  planned but not done before the deadline.
 
 ---
 
