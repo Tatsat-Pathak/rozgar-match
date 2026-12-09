@@ -1,0 +1,93 @@
+{
+ "id_overlap": {
+  "jd_ids": [],
+  "resume_ids": [],
+  "pair_ids": [],
+  "train_pairs_using_held_out_jd": 0,
+  "train_pairs_using_held_out_resume": 0
+ },
+ "split_integrity": {
+  "jd_in_two_splits": [],
+  "resume_in_two_splits": [],
+  "resume_target_jd_in_other_split": [],
+  "pair_mixes_sides": []
+ },
+ "lexical": {
+  "threshold": 0.8,
+  "n_checked": 111,
+  "flagged": [],
+  "max": 0.4518,
+  "top5": [
+   {
+    "held_out": "res:R0226",
+    "nearest_train": "res:R0196",
+    "jaccard": 0.4518
+   },
+   {
+    "held_out": "res:R0244",
+    "nearest_train": "res:R0094",
+    "jaccard": 0.3788
+   },
+   {
+    "held_out": "res:R0223",
+    "nearest_train": "res:R0068",
+    "jaccard": 0.3698
+   },
+   {
+    "held_out": "res:R0227",
+    "nearest_train": "res:R0083",
+    "jaccard": 0.3665
+   },
+   {
+    "held_out": "res:R0241",
+    "nearest_train": "res:R0163",
+    "jaccard": 0.3246
+   }
+  ],
+  "median_by_kind": {
+   "jds": {
+    "held_to_train": 0.0311,
+    "train_to_train_control": 0.0441
+   },
+   "resumes": {
+    "held_to_train": 0.2201,
+    "train_to_train_control": 0.254
+   }
+  }
+ },
+ "semantic": {
+  "threshold": 0.95,
+  "model": "BAAI/bge-small-en-v1.5",
+  "n_checked": 111,
+  "flagged": [],
+  "max": 0.8878,
+  "top5": [
+   {
+    "held_out": "res:A0019",
+    "nearest_train": "res:R0045",
+    "cosine": 0.8878
+   },
+   {
+    "held_out": "res:A0032",
+    "nearest_train": "res:R0146",
+    "cosine": 0.8778
+   },
+   {
+    "held_out": "res:A0020",
+    "nearest_train": "res:R0011",
+    "cosine": 0.8769
+   },
+   {
+    "held_out": "res:R0230",
+    "nearest_train": "res:R0025",
+    "cosine": 0.8754
+   },
+   {
+    "held_out": "res:A0009",
+    "nearest_train": "res:R0152",
+    "cosine": 0.8745
+   }
+  ]
+ },
+ "verdict": "PASS: no leakage found"
+}
