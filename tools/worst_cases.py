@@ -5,8 +5,11 @@ Usage: uv run python tools/worst_cases.py [--n 10]
 """
 import argparse
 import json
+import sys
+from pathlib import Path
 
-from rozgar.io_utils import read_jsonl
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # run from the repo root: rozgar/ is importable
+from rozgar.io_utils import read_jsonl  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--n", type=int, default=10)
