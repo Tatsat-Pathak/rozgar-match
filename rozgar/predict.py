@@ -109,14 +109,14 @@ class Matcher:
                 ablate_ce: bool = False) -> dict:
         """resume: path to a PDF, PDF bytes/file object, or plain text."""
         ref = ref or date.today()
-        hidden = 0
+        hidden, hidden_txt = 0, ""
         if isinstance(resume, str) and not resume.lower().endswith(".pdf"):
             lines = text_to_lines(resume)
         else:
             pt = pdf_to_lines(resume)
-            lines, hidden = pt.lines, pt.hidden_chars
+            lines, hidden, hidden_txt = pt.lines, pt.hidden_chars, pt.hidden_sample
         pj = parse_jd_text(jd) if isinstance(jd, str) else jd
-        a = analyse(lines, pj, hidden, ref)
+        a = analyse(lines, pj, hidden, ref, hidden_text=hidden_txt)
         ce = float(self.ce.logits([jd_compact(pj)], ["\n".join(lines)])[0])
         feats = {"ce": _sigmoid(ce), **a.feats}
         if ablate_ce:  # ablation: replace the cross-encoder signal by its training mean

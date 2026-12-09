@@ -550,7 +550,7 @@ def _summary(rng, fam, m, stage, shown, exp_done, proj_done) -> str:
     return " ".join(parts)
 
 
-def render_rich(m: ResumeMeta, rng: random.Random) -> list[tuple[str, list[str]]]:
+def render_rich(m: ResumeMeta, rng: random.Random, force_summary: bool | None = None) -> list[tuple[str, list[str]]]:
     """A full one-page fresher resume built from the content bank. Ground truth is computed afterwards from the text."""
     from .skills import extract_resume_skills
     bank = load_bank()
@@ -579,6 +579,8 @@ def render_rich(m: ResumeMeta, rng: random.Random) -> list[tuple[str, list[str]]
              else ("graduate" if not m.jobs else
                    f"{'engineer' if m.family in TECH else 'professional'} with {max(1, m.ft_months // 12)}+ years of experience"))
     st["summary"] = rng.random() < 0.85   # most real fresher resumes open with a summary / objective
+    if force_summary is not None:         # adversarial.py only; the random draw above still happens, so no other resume changes
+        st["summary"] = force_summary
     summary_at = len(secs)          # the summary is written last (it quotes the experience and projects) and put here
 
     # ---- education

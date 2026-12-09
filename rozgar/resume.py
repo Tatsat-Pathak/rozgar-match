@@ -88,7 +88,7 @@ def pdf_to_lines(path_or_file) -> PdfText:
             for ch in page.chars:
                 if _is_hidden(ch, pw, ph):
                     hidden += 1
-                    if len(hidden_txt) < 200:
+                    if len(hidden_txt) < 3000:   # enough to name the skills hidden in it (features.py warning)
                         hidden_txt.append(ch["text"])
             clean = page.filter(lambda o: o.get("object_type") != "char" or not _is_hidden(o, pw, ph))
             gutter = _column_split(clean)

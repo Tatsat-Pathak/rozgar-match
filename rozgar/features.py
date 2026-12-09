@@ -8,7 +8,8 @@ from datetime import date
 from .eligibility import check_all
 from .jd import ParsedJD, parse_jd_text
 from .resume import REF_DATE, resume_facts
-from .skills import SkillHit, extract_jd_skills, extract_resume_skills, find_phrase, is_list_line, is_soft
+from .skills import (SkillHit, extract_jd_skills, extract_resume_skills, find_in_line, find_phrase, is_list_line,
+                     is_soft)
 from .taxonomy import SKILLS
 
 # Stuffing / hidden text are NOT fusion features: no training resume contains them (we do not train on
@@ -17,6 +18,15 @@ from .taxonomy import SKILLS
 # counted as matched (skills.py).
 FEATURE_NAMES = ["ce", "cov_req", "cov_req_ctx", "cov_all", "log_n_req", "n_fail", "n_unclear",
                  "exp_fail", "batch_fail", "degree_fail", "exp_unclear"]
+
+
+def hidden_jd_skills(hidden_text: str, jd_sk: dict) -> list[str]:
+    """The JD's skills written in the resume's hidden text: a deliberate attempt to fool keyword matching."""
+    if not hidden_text:
+        return []
+    found = {c for c, _ in find_in_line(hidden_text)}
+    found |= {s for s in jd_sk if s not in SKILLS and find_phrase([hidden_text], s)}
+    return sorted((s for s in jd_sk if s in found), key=lambda s: (jd_sk[s] != "required", s))
 
 
 @dataclass
@@ -31,7 +41,7 @@ class PairAnalysis:
 
 
 def analyse(resume_lines: list[str], jd: ParsedJD | str, hidden_chars: int = 0,
-            ref: date = REF_DATE) -> PairAnalysis:
+            ref: date = REF_DATE, hidden_text: str = "") -> PairAnalysis:
     if isinstance(jd, str):
         jd = parse_jd_text(jd)
     jd_sk = extract_jd_skills(jd)
@@ -70,7 +80,12 @@ def analyse(resume_lines: list[str], jd: ParsedJD | str, hidden_chars: int = 0,
     if rs.stuffing:
         a.warnings.append("Possible keyword stuffing: " + "; ".join(rs.stuffing_reasons))
     if hidden_chars > 20:
-        a.warnings.append(f"Ignored {hidden_chars} characters of hidden (white or microscopic) text in the PDF.")
+        msg = f"Ignored {hidden_chars} characters of hidden (white or microscopic) text in the PDF"
+        hid = hidden_jd_skills(hidden_text, jd_sk)
+        if hid:
+            shown = ", ".join(hid[:8]) + (f" and {len(hid) - 8} more" if len(hid) > 8 else "")
+            msg += f": it names {len(hid)} of this JD's skills ({shown}), none of them credited"
+        a.warnings.append(msg + ".")
     if not jd_sk:
         a.warnings.append("No known skills found in the JD; skill matching is unreliable for this job.")
     return a
