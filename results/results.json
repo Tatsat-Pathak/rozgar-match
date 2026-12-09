@@ -1,0 +1,315 @@
+{
+ "provisional_labels": [],
+ "ref_date": "2026-12-01",
+ "systems": {
+  "Rozgar Match (ours)": {
+   "gold": {
+    "n_pairs": 100,
+    "n_jds": 10,
+    "ndcg@5": 0.9355494550344998,
+    "verdict_macro_f1": 0.936772303184517,
+    "verdict_acc": 0.95,
+    "missing_precision": 0.99721059972106,
+    "missing_recall": 1.0,
+    "hallucination_rate": 0.0,
+    "eligibility_acc": 0.9575,
+    "ece_apply": 0.017810000000000006,
+    "ci95": {
+     "ndcg@5": [
+      0.8784047455807218,
+      0.9771633988443836
+     ],
+     "verdict_macro_f1": [
+      0.8675967627823505,
+      0.9850732127476314
+     ],
+     "verdict_acc": [
+      0.9,
+      0.99
+     ],
+     "missing_precision": [
+      0.9931138243449991,
+      1.0
+     ],
+     "missing_recall": [
+      1.0,
+      1.0
+     ],
+     "hallucination_rate": [
+      0.0,
+      0.0
+     ],
+     "eligibility_acc": [
+      0.9199375000000001,
+      0.99
+     ],
+     "ece_apply": [
+      0.007938499999999998,
+      0.02836024999999999
+     ]
+    },
+    "by_resume_kind": {
+     "built for this JD": {
+      "n_pairs": 17,
+      "verdict_acc": 1.0,
+      "verdict_macro_f1": 1.0,
+      "missing_precision": 1.0,
+      "missing_recall": 1.0,
+      "eligibility_acc": 0.9852941176470589
+     },
+     "all other resumes": {
+      "n_pairs": 83,
+      "verdict_acc": 0.9397590361445783,
+      "verdict_macro_f1": 0.9253517082974447,
+      "missing_precision": 0.9969512195121951,
+      "missing_recall": 1.0,
+      "eligibility_acc": 0.9518072289156626
+     }
+    }
+   },
+   "adversarial": {
+    "n_pairs": 32,
+    "n_jds": 14,
+    "ndcg@5": 0.9881853756842673,
+    "verdict_macro_f1": 0.6521739130434783,
+    "verdict_acc": 0.96875,
+    "missing_precision": 0.9965397923875432,
+    "missing_recall": 1.0,
+    "hallucination_rate": 0.0,
+    "eligibility_acc": 1.0,
+    "ece_apply": 0.03787500000000005,
+    "per_category_verdict_acc": {
+     "2y_jd_vs_fresher": 1.0,
+     "experience_only_dates": 1.0,
+     "hidden_white_text": 1.0,
+     "hinglish": 0.75,
+     "keyword_stuffing": 1.0,
+     "senior_vs_intern": 1.0,
+     "synonyms": 1.0,
+     "wrong_batch": 1.0
+    }
+   }
+  },
+  "Ablation: ours without cross-encoder": {
+   "gold": {
+    "n_pairs": 100,
+    "n_jds": 10,
+    "ndcg@5": 0.9355494550344998,
+    "verdict_macro_f1": 0.936772303184517,
+    "verdict_acc": 0.95,
+    "missing_precision": 0.99721059972106,
+    "missing_recall": 1.0,
+    "hallucination_rate": 0.0,
+    "eligibility_acc": 0.9575,
+    "ece_apply": 0.016909999999999994,
+    "ci95": {
+     "ndcg@5": [
+      0.8784047455807218,
+      0.9771633988443836
+     ],
+     "verdict_macro_f1": [
+      0.8675967627823505,
+      0.9850732127476314
+     ],
+     "verdict_acc": [
+      0.9,
+      0.99
+     ],
+     "missing_precision": [
+      0.9931138243449991,
+      1.0
+     ],
+     "missing_recall": [
+      1.0,
+      1.0
+     ],
+     "hallucination_rate": [
+      0.0,
+      0.0
+     ],
+     "eligibility_acc": [
+      0.9199375000000001,
+      0.99
+     ],
+     "ece_apply": [
+      0.008659249999999983,
+      0.0258005
+     ]
+    },
+    "by_resume_kind": {
+     "built for this JD": {
+      "n_pairs": 17,
+      "verdict_acc": 1.0,
+      "verdict_macro_f1": 1.0,
+      "missing_precision": 1.0,
+      "missing_recall": 1.0,
+      "eligibility_acc": 0.9852941176470589
+     },
+     "all other resumes": {
+      "n_pairs": 83,
+      "verdict_acc": 0.9397590361445783,
+      "verdict_macro_f1": 0.9253517082974447,
+      "missing_precision": 0.9969512195121951,
+      "missing_recall": 1.0,
+      "eligibility_acc": 0.9518072289156626
+     }
+    }
+   },
+   "adversarial": {
+    "n_pairs": 32,
+    "n_jds": 14,
+    "ndcg@5": 0.9881853756842673,
+    "verdict_macro_f1": 0.6363636363636364,
+    "verdict_acc": 0.9375,
+    "missing_precision": 0.9965397923875432,
+    "missing_recall": 1.0,
+    "hallucination_rate": 0.0,
+    "eligibility_acc": 1.0,
+    "ece_apply": 0.04996875000000001,
+    "per_category_verdict_acc": {
+     "2y_jd_vs_fresher": 1.0,
+     "experience_only_dates": 1.0,
+     "hidden_white_text": 1.0,
+     "hinglish": 0.5,
+     "keyword_stuffing": 1.0,
+     "senior_vs_intern": 1.0,
+     "synonyms": 1.0,
+     "wrong_batch": 1.0
+    }
+   }
+  },
+  "TF-IDF cosine": {
+   "gold": {
+    "n_pairs": 100,
+    "n_jds": 10,
+    "ndcg@5": 0.7805762737280719,
+    "verdict_macro_f1": 0.5322586737681078,
+    "verdict_acc": 0.62,
+    "ece_apply": 0.07156061723631504,
+    "ci95": {
+     "ndcg@5": [
+      0.6962616026518164,
+      0.8624242902581691
+     ],
+     "verdict_macro_f1": [
+      0.42065778038377893,
+      0.612445880543171
+     ],
+     "verdict_acc": [
+      0.54,
+      0.7
+     ],
+     "ece_apply": [
+      0.028432141694064352,
+      0.15791854796132418
+     ]
+    },
+    "by_resume_kind": {
+     "built for this JD": {
+      "n_pairs": 17,
+      "verdict_acc": 0.29411764705882354,
+      "verdict_macro_f1": 0.3148148148148148
+     },
+     "all other resumes": {
+      "n_pairs": 83,
+      "verdict_acc": 0.6867469879518072,
+      "verdict_macro_f1": 0.5578856723146671
+     }
+    }
+   },
+   "adversarial": {
+    "n_pairs": 32,
+    "n_jds": 14,
+    "ndcg@5": 0.8968696259139846,
+    "verdict_macro_f1": 0.34153846153846157,
+    "verdict_acc": 0.40625,
+    "ece_apply": 0.10904757187070446,
+    "per_category_verdict_acc": {
+     "2y_jd_vs_fresher": 0.0,
+     "experience_only_dates": 0.5,
+     "hidden_white_text": 1.0,
+     "hinglish": 1.0,
+     "keyword_stuffing": 0.0,
+     "senior_vs_intern": 0.0,
+     "synonyms": 0.5,
+     "wrong_batch": 0.25
+    }
+   }
+  },
+  "Zero-shot embedding (bge-small-en-v1.5)": {
+   "gold": {
+    "n_pairs": 100,
+    "n_jds": 10,
+    "ndcg@5": 0.6870743942281438,
+    "verdict_macro_f1": 0.40022469968023505,
+    "verdict_acc": 0.58,
+    "ece_apply": 0.06911012418568135,
+    "ci95": {
+     "ndcg@5": [
+      0.5971016426168234,
+      0.7828314444766774
+     ],
+     "verdict_macro_f1": [
+      0.308155186247564,
+      0.4800635016462354
+     ],
+     "verdict_acc": [
+      0.45,
+      0.7002499999999997
+     ],
+     "ece_apply": [
+      0.027158805539831524,
+      0.1734055636003613
+     ]
+    },
+    "by_resume_kind": {
+     "built for this JD": {
+      "n_pairs": 17,
+      "verdict_acc": 0.29411764705882354,
+      "verdict_macro_f1": 0.25210084033613445
+     },
+     "all other resumes": {
+      "n_pairs": 83,
+      "verdict_acc": 0.6385542168674698,
+      "verdict_macro_f1": 0.3194335169158143
+     }
+    }
+   },
+   "adversarial": {
+    "n_pairs": 32,
+    "n_jds": 14,
+    "ndcg@5": 0.9102286575477709,
+    "verdict_macro_f1": 0.29934406678592723,
+    "verdict_acc": 0.53125,
+    "ece_apply": 0.2278725248761475,
+    "per_category_verdict_acc": {
+     "2y_jd_vs_fresher": 0.5,
+     "experience_only_dates": 0.0,
+     "hidden_white_text": 1.0,
+     "hinglish": 0.0,
+     "keyword_stuffing": 1.0,
+     "senior_vs_intern": 0.75,
+     "synonyms": 0.25,
+     "wrong_batch": 0.75
+    }
+   }
+  }
+ },
+ "latency_cpu_2threads_s": {
+  "p50": 0.3611958000001323,
+  "p95": 0.5721054400000866,
+  "max": 0.5865922000011778,
+  "n": 25
+ },
+ "label_quality": {},
+ "set_sizes": {
+  "gold_pairs": 100,
+  "gold_jds": 10,
+  "adversarial_pairs": 32,
+  "gold_verdicts": {
+   "apply": 18,
+   "skip": 63,
+   "tweak resume first": 19
+  }
+ }
+}

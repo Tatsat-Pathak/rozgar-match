@@ -1,0 +1,100 @@
+{"pair_id": "319__R0247", "score": 67.11222839355469, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "319__R0240", "score": 69.32567596435547, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "319__R0219", "score": 71.78972625732422, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "319__R0259", "score": 64.86177062988281, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "319__R0224", "score": 77.9991455078125, "verdict": "apply", "p_apply": 0.4000000059604645, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "319__R0217", "score": 68.98697662353516, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "319__R0206", "score": 62.53420639038086, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "319__R0242", "score": 64.07499694824219, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "319__R0213", "score": 75.33056640625, "verdict": "apply", "p_apply": 0.4000000059604645, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "319__R0220", "score": 66.84249877929688, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "333__R0233", "score": 75.23320007324219, "verdict": "apply", "p_apply": 0.4000000059604645, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "333__R0244", "score": 71.67939758300781, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "333__R0205", "score": 73.08504486083984, "verdict": "tweak resume first", "p_apply": 0.2371465116739273, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "333__R0245", "score": 72.2528076171875, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "333__R0248", "score": 74.76408386230469, "verdict": "apply", "p_apply": 0.4000000059604645, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "333__R0231", "score": 61.46556854248047, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "333__R0207", "score": 72.50626373291016, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "333__R0202", "score": 59.243438720703125, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "333__R0255", "score": 67.0565414428711, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "333__R0229", "score": 74.4397964477539, "verdict": "apply", "p_apply": 0.4000000059604645, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "361__R0230", "score": 64.28973388671875, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "361__R0207", "score": 65.2059097290039, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "361__R0200", "score": 64.88127899169922, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "361__R0212", "score": 65.76398468017578, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "361__R0235", "score": 70.9853286743164, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "361__R0249", "score": 53.506065368652344, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "361__R0219", "score": 64.74848937988281, "verdict": "skip", "p_apply": 0.032157063484191895, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "361__R0244", "score": 65.94221496582031, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "361__R0250", "score": 64.9194107055664, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "361__R0224", "score": 63.54023361206055, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "398__R0252", "score": 66.73966979980469, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "398__R0210", "score": 66.60989379882812, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "398__R0211", "score": 69.69621276855469, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "398__R0209", "score": 62.43989562988281, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "398__R0225", "score": 61.480201721191406, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "398__R0222", "score": 66.69664764404297, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "398__R0232", "score": 64.09123229980469, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "398__R0256", "score": 64.51019287109375, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "398__R0255", "score": 63.7537956237793, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "398__R0247", "score": 64.0022201538086, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "461__R0234", "score": 67.0909194946289, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "461__R0257", "score": 72.32335662841797, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "461__R0228", "score": 69.42833709716797, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "461__R0214", "score": 71.19615173339844, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "461__R0247", "score": 60.38359451293945, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "461__R0221", "score": 61.78355407714844, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "461__R0218", "score": 59.91624450683594, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "461__R0256", "score": 62.3006591796875, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "461__R0225", "score": 58.31786346435547, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "461__R0206", "score": 60.825782775878906, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "560__R0241", "score": 72.79112243652344, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "560__R0221", "score": 70.95100402832031, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "560__R0237", "score": 72.02406311035156, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "560__R0251", "score": 66.36297607421875, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "560__R0249", "score": 66.56343841552734, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "560__R0240", "score": 65.67106628417969, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "560__R0200", "score": 65.00922393798828, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "560__R0216", "score": 69.54731750488281, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "560__R0223", "score": 64.30646514892578, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "560__R0238", "score": 66.56256103515625, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "573__R0236", "score": 76.38104248046875, "verdict": "apply", "p_apply": 0.4000000059604645, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "573__R0226", "score": 69.70977783203125, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "573__R0216", "score": 71.2574462890625, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "573__R0218", "score": 78.6437759399414, "verdict": "apply", "p_apply": 0.4000000059604645, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "573__R0206", "score": 71.17140197753906, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "573__R0230", "score": 65.00365447998047, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "573__R0201", "score": 64.64459991455078, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "573__R0253", "score": 64.16700744628906, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "573__R0229", "score": 67.15833282470703, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "573__R0227", "score": 58.796607971191406, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "598__R0253", "score": 74.34993743896484, "verdict": "apply", "p_apply": 0.3201597332954407, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "598__R0200", "score": 64.41913604736328, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "598__R0242", "score": 69.2260513305664, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "598__R0235", "score": 71.9293441772461, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "598__R0207", "score": 71.1120376586914, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "598__R0248", "score": 77.4571762084961, "verdict": "apply", "p_apply": 0.4000000059604645, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "598__R0233", "score": 76.0335464477539, "verdict": "apply", "p_apply": 0.4000000059604645, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "598__R0247", "score": 65.55277252197266, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "598__R0245", "score": 72.54432678222656, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "598__R0217", "score": 67.80786895751953, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "619__R0217", "score": 64.87562561035156, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "619__R0215", "score": 66.8084945678711, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "619__R0201", "score": 63.14352798461914, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "619__R0203", "score": 64.23641204833984, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "619__R0255", "score": 64.77975463867188, "verdict": "skip", "p_apply": 0.05969146639108658, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "619__R0256", "score": 60.619712829589844, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "619__R0232", "score": 62.50887680053711, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "619__R0240", "score": 65.84020233154297, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "619__R0239", "score": 58.00236892700195, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "619__R0246", "score": 59.4184455871582, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "621__R0232", "score": 72.3398666381836, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "621__R0238", "score": 69.6563949584961, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "621__R0219", "score": 75.83006286621094, "verdict": "apply", "p_apply": 0.4000000059604645, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "621__R0259", "score": 63.633453369140625, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "621__R0220", "score": 70.58533477783203, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "621__R0235", "score": 70.47412109375, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "621__R0205", "score": 64.9126205444336, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "621__R0233", "score": 66.88917541503906, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "621__R0230", "score": 66.20648956298828, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "621__R0218", "score": 69.0627670288086, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}

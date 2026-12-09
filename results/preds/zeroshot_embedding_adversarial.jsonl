@@ -1,0 +1,32 @@
+{"pair_id": "397__A0001", "score": 65.25039672851562, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "451__A0002", "score": 62.89234161376953, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "458__A0003", "score": 68.34062194824219, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "576__A0004", "score": 68.45195770263672, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "397__A0005", "score": 69.95687866210938, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "458__A0006", "score": 63.11591720581055, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "563__A0007", "score": 68.76246643066406, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "563__A0008", "score": 71.35435485839844, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "563__A0009", "score": 67.20576477050781, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "577__A0010", "score": 61.26393127441406, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "575__A0011", "score": 75.8551025390625, "verdict": "apply", "p_apply": 0.4000000059604645, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "643__A0012", "score": 63.22578048706055, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "451__A0013", "score": 69.89042663574219, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "589__A0014", "score": 69.4869613647461, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "451__A0015", "score": 68.70552062988281, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "577__A0016", "score": 69.36428833007812, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "589__A0017", "score": 62.35700225830078, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "643__A0018", "score": 63.277530670166016, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "667__A0019", "score": 66.51482391357422, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "644__A0020", "score": 73.71743774414062, "verdict": "tweak resume first", "p_apply": 0.30000001192092896, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "575__A0021", "score": 68.61144256591797, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "668__A0022", "score": 65.35428619384766, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "589__A0023", "score": 69.41213989257812, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "667__A0024", "score": 66.07879638671875, "verdict": "skip", "p_apply": 0.09375, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "644__A0025", "score": 63.576358795166016, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "668__A0026", "score": 60.46881103515625, "verdict": "skip", "p_apply": 0.0, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "576__A0027", "score": 70.75788879394531, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "397__A0028", "score": 71.91507720947266, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "643-exp2y__A0029", "score": 68.70687866210938, "verdict": "skip", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "577-batch2026__A0030", "score": 71.7424545288086, "verdict": "tweak resume first", "p_apply": 0.19512194395065308, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "644__A0031", "score": 73.70372772216797, "verdict": "tweak resume first", "p_apply": 0.30000001192092896, "matched": null, "missing": null, "eligible": null}
+{"pair_id": "576__A0032", "score": 68.18873596191406, "verdict": "skip", "p_apply": 0.1666666716337204, "matched": null, "missing": null, "eligible": null}

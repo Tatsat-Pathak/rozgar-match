@@ -50,9 +50,12 @@ def analyse(resume_lines: list[str], jd: ParsedJD | str, hidden_chars: int = 0,
     a = PairAnalysis(jd=jd, jd_skills=jd_sk)
     req = [s for s, p in jd_sk.items() if p == "required" and not is_soft(s)] or \
           [s for s, p in jd_sk.items() if p == "required"]
-    # skills outside the skill list (from the JD's Skills field) are matched by exact phrase
+    # skills outside the skill list (from the JD's Skills field) are matched by exact phrase,
+    # never on a keyword-dump line (same rule as the skill list: a dump is not evidence)
+    dump = set(rs.stuffed_lines)
+    phrase_lines = [l for l in resume_lines if l.strip() not in dump]
     for s in jd_sk:
-        if s not in SKILLS and s not in rs.hits and (ev := find_phrase(resume_lines, s)):
+        if s not in SKILLS and s not in rs.hits and (ev := find_phrase(phrase_lines, s)):
             rs.hits[s] = SkillHit(s, ev, not is_list_line(ev))
     for s in sorted(jd_sk, key=lambda x: (jd_sk[x] != "required", x)):
         if s in rs.hits:

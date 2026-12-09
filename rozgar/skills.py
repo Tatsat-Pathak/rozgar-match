@@ -98,6 +98,7 @@ class ResumeSkills:
     stuffing: bool = False
     stuffing_reasons: list[str] = field(default_factory=list)
     unverified: list[str] = field(default_factory=list)   # skills seen only in a keyword dump
+    stuffed_lines: list[str] = field(default_factory=list)   # the keyword-dump lines themselves (not evidence)
 
 
 STUFF_LINE_MIN = 18    # one line naming >= 18 skill keywords is a keyword dump
@@ -211,6 +212,7 @@ def extract_resume_skills(lines: list[str]) -> ResumeSkills:
             out.hits[canon].count += 1
 
     out.unverified = sorted({c for i in stuffed for c, _ in found[i]} - set(out.hits))
+    out.stuffed_lines = [clean[i] for i in sorted(stuffed)]
     # warning only; does not change matching. Counted in keyword-style lines only: a real resume names its
     # main skill in many sentences (an operations resume says "operations" a lot), which is not stuffing.
     list_counts = Counter(c for l, f in zip(clean, found) if is_list_line(l) and not _is_prose(l) for c, _ in f)
@@ -281,6 +283,10 @@ def open_vocab_item(item: str) -> str | None:
     return t
 
 
+# place names that contain a skill word: "Tamil Nadu State Board" does not mean the person knows Tamil
+_PLACE_NAMES = re.compile(r"\btamil\s+nadu\b", re.I)
+
+
 def find_phrase(lines: list[str], phrase: str) -> str | None:
     """First resume line containing the phrase as whole words (any case); that line is the evidence."""
     if phrase.isupper() and len(phrase) <= 5:
@@ -289,7 +295,7 @@ def find_phrase(lines: list[str], phrase: str) -> str | None:
     else:
         pat = _compile(phrase.lower())
     for line in lines:
-        if line.strip() and pat.search(_mask_urls(line)):
+        if line.strip() and pat.search(_PLACE_NAMES.sub(" ", _mask_urls(line))):
             return line.strip()
     return None
 
