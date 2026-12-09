@@ -202,3 +202,21 @@ those 5 pairs and no training pair, so the fusion layer did not need refitting. 
   the fair figure for that set.
 - **The gold set is small:** 100 pairs over 10 JDs. The bootstrap intervals in the results table (e.g. verdict
   macro-F1 0.94, 95 % CI 0.87–0.99) show how much the figures could move on other JDs.
+
+### B10. Tested on a real resume: what synthetic data did not show
+On 9 Dec I ran the live demo on my own resume (a real one-page PDF) against a real AI/ML internship
+JD copied from LinkedIn. The verdict was right (apply, 98) and most evidence lines were real project or job lines, but
+the test showed gaps the synthetic resumes and the rozgarjobs.in JDs never exposed:
+
+| What happened | Why | Fix I would make |
+|---|---|---|
+| Machine Learning's evidence was the headline under my name, "AI/ML Engineer Intern" | the first sentence-like line containing an alias ("ML") is taken; the parser does not know the top lines are a header | rank evidence: project and job bullets first, then the summary, then the skills section; never the header block |
+| Git's evidence was a link label, "GitHub: Automated-Diabetic-Retinopathy-Detection-System" | "GitHub" is an alias of Git; web addresses are ignored, but a link's display text is not | skip "GitHub: …" / "Live Demo: …" link-label lines as evidence when another line shows the skill |
+| The demo labelled most evidence "project, job or certificate", including a wrapped line of my skills list and the summary | the label in `app.py` looks at one line at a time (commas and short items), not at the section it sits in | label by section heading (Technical Skills vs Projects vs Experience vs Summary) |
+| "Possible keyword stuffing: Data Visualization" | Plotly, Matplotlib and Seaborn all map to that one skill, so it looked "repeated many times" | count repetitions of the words actually written, not of the canonical skill |
+| "TensorFlow" listed as missing | the JD says "PyTorch **or** TensorFlow"; the parser reads an "or" list as needing every item | treat "A or B" as one requirement met by either |
+| "Video Editing" listed as missing | a LinkedIn JD has no Skills field, so skills are taken from all of its text, including the company description ("an AI video editing platform") | without a Skills field, read requirements only from the "what we are looking for" part |
+
+None of these changed the verdict or credited a skill the resume does not show, but they make the explanation less
+trustworthy. They are the first things to fix before real users, and they show why a real-resume test set is the
+most important missing piece of the evaluation.
