@@ -1,0 +1,6 @@
+# PDFs, model weights and images are binary: git must never convert their line endings.
+# (reportlab writes PDFs as plain text, so git would otherwise treat them as text and corrupt them on Windows.)
+*.pdf binary
+*.safetensors binary
+*.png binary
+*.jpg binary
