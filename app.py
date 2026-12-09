@@ -28,6 +28,15 @@ def _md(text: str) -> str:
     return re.sub(r"([\\`*_{}\[\]<>#|~])", r"\\\1", text)
 
 
+def evidence_kind(line: str) -> str:
+    """Where the evidence sits: a skills-style list ("Languages: SQL, Go, Python") or a sentence about using the skill
+    (a project, a job, a certificate). A job title line like "Java Developer Intern | Company | dates" is not a list."""
+    items = [p.strip() for p in line.split(",")]
+    prefixed = re.match(r"^[\w &/+.-]{2,30}:\s", line) and len(items) >= 3
+    short_items = len(items) >= 3 and all(len(p.split()) <= 3 for p in items if p)
+    return "skills list" if prefixed or short_items else "project, job or certificate"
+
+
 def _short(text: str, n: int = 140) -> str:
     text = " ".join(text.split())
     return text if len(text) <= n else text[:n - 1].rstrip() + "…"
@@ -51,7 +60,8 @@ def summary_md(out: dict) -> str:
     matched = out.get("matched", [])
     lines.append(f"### Skills your resume shows ({len(matched)})")
     if matched:
-        lines += [f"- **{_md(m['skill'])}** — “{_md(_short(m['evidence']))}”" for m in matched]
+        lines += [f"- **{_md(m['skill'])}** — “{_md(_short(m['evidence']))}” · *{evidence_kind(m['evidence'])}*"
+                  for m in matched]
     else:
         lines.append("- none of this job's skills")
     lines.append("")
